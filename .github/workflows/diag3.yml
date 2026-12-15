@@ -1,0 +1,14 @@
+name: diag-macos-variants
+on:
+  workflow_dispatch:
+jobs:
+  m15:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - run: echo "macos-15 ok"
+  mlatest:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "macos-latest ok"
