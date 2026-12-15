@@ -130,9 +130,16 @@ PY
 echo "==> 6/10 列出可用 scheme（诊断用）"
 xcodebuild -workspace "${WORKSPACE}" -list || true
 
-echo "==> 7/10 预构建依赖框架（GGTalk target 未声明显式依赖，需先产出 BUILT_PRODUCTS_DIR 中的框架）"
+echo "==> 7/10 预构建依赖框架（冒烟测试：提前暴露依赖框架自身的编译错误）"
+# 注意：预构建与 archive 必须使用【不同的】derivedDataPath。
+# 共用时 Xcode 会认为 Pods 产物（CryptoSwift.framework 等）已是最新，
+# archive 阶段不再把它们产出到 ArchiveIntermediates/.../UninstalledProducts/iphoneos/，
+# 导致 [CP] Embed Pods Frameworks 报：
+#   rsync: ../../../IntermediateBuildFilesPath/UninstalledProducts/iphoneos/CryptoSwift.framework:
+#   (l)stat: No such file or directory  (child exited with status 23)
+PRE_DERIVED_DATA="build/DerivedDataPre"
 DERIVED_DATA="build/DerivedData"
-rm -rf "${ARCHIVE_PATH}" "${DERIVED_DATA}"
+rm -rf "${ARCHIVE_PATH}" "${PRE_DERIVED_DATA}" "${DERIVED_DATA}"
 : > build/xcodebuild.log
 for dep_scheme in TalkBase TalkCommon GGTalkGUI; do
   echo "    -> ${dep_scheme}"
@@ -141,7 +148,7 @@ for dep_scheme in TalkBase TalkCommon GGTalkGUI; do
     -scheme "${dep_scheme}" \
     -configuration "${CONFIGURATION}" \
     -destination 'generic/platform=iOS' \
-    -derivedDataPath "${DERIVED_DATA}" \
+    -derivedDataPath "${PRE_DERIVED_DATA}" \
     CODE_SIGNING_ALLOWED=NO \
     CODE_SIGNING_REQUIRED=NO \
     CODE_SIGN_IDENTITY="" \
