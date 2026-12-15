@@ -1,0 +1,6 @@
+name: diag
+
+on:/n  workflow_dispatch:/n/njobs:/n  t:/n    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:/n      - name: hello
+        run: echo "diag ok"
