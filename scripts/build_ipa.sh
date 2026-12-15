@@ -20,12 +20,12 @@ INFO_PLIST="GGTalkSolution/GGTalk/GGTalk/Info.plist"
 
 mkdir -p build dist
 
-echo "==> 1/8 写入服务器配置 ${SERVER_IP}:${SERVER_PORT} (OMCS ${OMCS_PORT})"
+echo "==> 1/9 写入服务器配置 ${SERVER_IP}:${SERVER_PORT} (OMCS ${OMCS_PORT})"
 /usr/libexec/PlistBuddy -c "Set :'Address of Rapid Engine' ${SERVER_IP}" "${INFO_PLIST}"
 /usr/libexec/PlistBuddy -c "Set :'Port of Rapid Engine' ${SERVER_PORT}" "${INFO_PLIST}"
 /usr/libexec/PlistBuddy -c "Set :'Port of OMCS' ${OMCS_PORT}" "${INFO_PLIST}"
 
-echo "==> 2/8 校验 Pods 完整性"
+echo "==> 2/9 校验 Pods 完整性"
 if [ ! -d "GGTalkSolution/Pods" ]; then
   echo "错误：Pods 目录缺失。仓库应已包含 Pods；若确实缺失，请执行 pod install。" >&2
   exit 1
@@ -35,7 +35,7 @@ if ! diff -q "GGTalkSolution/Podfile.lock" "GGTalkSolution/Pods/Manifest.lock" >
   exit 1
 fi
 
-echo "==> 3/8 抬高 Pods 部署目标（Xcode 15+ 已移除 libarclite）"
+echo "==> 3/9 抬高 Pods 部署目标（Xcode 15+ 已移除 libarclite）"
 # Xcode 15 起 SDK 不再包含 libarclite，部署目标低于 12.0 的 Pod 会在链接时报
 # "SDK does not contain 'libarclite'"。Pods.xcodeproj 内含 8.0/8.3/9.0/10.0 的旧值，
 # 这里统一抬到 12.0。主工程本身已是 12.0+，不受影响。
@@ -50,10 +50,64 @@ else
   echo "    未找到 ${PODS_PBX}，跳过"
 fi
 
-echo "==> 4/8 列出可用 scheme（诊断用）"
+echo "==> 4/9 校验系统库 tbd 引用（老 SDK 版本号在 Xcode 16 已移除）"
+# 工程历史引用 usr/lib/libiconv.2.4.0.tbd、libbz2.1.0.tbd、libz.1.2.5.tbd，
+# iOS 18 SDK 中这些带版本号的 tbd 已不存在，链接阶段会报
+# "ld: library 'iconv.2.4.0' not found"。这里按当前 SDK 实际存在的文件名回写工程。
+python3 - <<'PY'
+import glob, os, re, subprocess, sys
+
+try:
+    sdk = subprocess.check_output(["xcrun", "--sdk", "iphoneos", "--show-sdk-path"], text=True).strip()
+except Exception as e:
+    print("    无法获取 SDK 路径，跳过校验：%s" % e)
+    sys.exit(0)
+
+libdir = os.path.join(sdk, "usr", "lib")
+pbx = "GGTalkSolution/GGTalk/GGTalk.xcodeproj/project.pbxproj"
+if not os.path.isdir(libdir) or not os.path.isfile(pbx):
+    print("    SDK 或工程文件缺失，跳过校验")
+    sys.exit(0)
+
+src = open(pbx, encoding="utf-8").read()
+changed = False
+for base in ("iconv", "bz2", "z"):
+    pattern = re.compile(r"usr/lib/lib%s[0-9.]*\.tbd" % re.escape(base))
+    refs = sorted(set(pattern.findall(src)))
+    if not refs:
+        continue
+    # 候选顺序：优先无版本号，其次 SDK 中实际存在的任意版本
+    candidates = ["usr/lib/lib%s.tbd" % base]
+    candidates += sorted(
+        "usr/lib/" + os.path.basename(p)
+        for p in glob.glob(os.path.join(libdir, "lib%s*.tbd" % base))
+    )
+    picked = next((c for c in candidates if os.path.exists(os.path.join(sdk, c))), None)
+    if picked is None:
+        print("    !! SDK 中找不到 lib%s 的 tbd，保留原引用 %s" % (base, refs))
+        continue
+    for ref in refs:
+        if ref == picked:
+            continue
+        # 同时替换 name = xxx.tbd 形式，保持工程可读
+        old_name = os.path.basename(ref)
+        new_name = os.path.basename(picked)
+        src = src.replace("path = %s;" % ref, "path = %s;" % picked)
+        src = src.replace("name = %s;" % old_name, "name = %s;" % new_name)
+        changed = True
+        print("    %s -> %s" % (ref, picked))
+
+if changed:
+    open(pbx, "w", encoding="utf-8").write(src)
+    print("    已按当前 SDK 修正 tbd 引用")
+else:
+    print("    tbd 引用与当前 SDK 一致，无需修改")
+PY
+
+echo "==> 5/9 列出可用 scheme（诊断用）"
 xcodebuild -workspace "${WORKSPACE}" -list || true
 
-echo "==> 5/8 预构建依赖框架（GGTalk target 未声明显式依赖，需先产出 BUILT_PRODUCTS_DIR 中的框架）"
+echo "==> 6/9 预构建依赖框架（GGTalk target 未声明显式依赖，需先产出 BUILT_PRODUCTS_DIR 中的框架）"
 DERIVED_DATA="build/DerivedData"
 rm -rf "${ARCHIVE_PATH}" "${DERIVED_DATA}"
 : > build/xcodebuild.log
@@ -79,7 +133,7 @@ for dep_scheme in TalkBase TalkCommon GGTalkGUI; do
     }
 done
 
-echo "==> 6/8 编译归档（禁用代码签名）"
+echo "==> 7/9 编译归档（禁用代码签名）"
 # Xcode 14+ 默认开启 -Werror=return-type，而工程源码（Event2ListViewBridge.m 的
 # addFriendTouched:）在「已是好友」分支未 return，老编译器只警告、新编译器报错。
 # 这里降级为警告，不改动源码语义，避免引入行为变化。
@@ -110,7 +164,7 @@ if [ ! -d "${APP_PATH}" ]; then
   exit 1
 fi
 
-echo "==> 7/8 伪签名（越狱设备 + AppSync Unified 场景）"
+echo "==> 8/9 伪签名（越狱设备 + AppSync Unified 场景）"
 if command -v ldid >/dev/null 2>&1; then
   ldid -S "${APP_PATH}/GGTalk"
   while IFS= read -r fw; do
@@ -126,7 +180,7 @@ else
   codesign --force --sign - --deep "${APP_PATH}" || true
 fi
 
-echo "==> 8/8 打包 IPA"
+echo "==> 9/9 打包 IPA"
 rm -rf "${EXPORT_DIR}"
 mkdir -p "${EXPORT_DIR}/Payload"
 cp -R "${APP_PATH}" "${EXPORT_DIR}/Payload/"
