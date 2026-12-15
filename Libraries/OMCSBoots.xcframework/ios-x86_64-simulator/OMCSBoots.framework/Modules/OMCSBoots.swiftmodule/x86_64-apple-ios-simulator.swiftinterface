@@ -1,0 +1,141 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.7 (swiftlang-5.7.0.127.4 clang-1400.0.29.50)
+// swift-module-flags: -target x86_64-apple-ios10.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -module-name OMCSBoots
+// swift-module-flags-ignorable: -enable-bare-slash-regex
+import CoreGraphics
+import Foundation
+import MetalKit
+@_exported import OMCSBoots
+import SnapKit
+import SnapKitExtend
+import Swift
+import Toast_Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+@_inheritsConvenienceInitializers @objc public class OMCSColor : ObjectiveC.NSObject {
+  @objc public static var white: UIKit.UIColor {
+    @objc get
+  }
+  @objc public static var label: UIKit.UIColor {
+    @objc get
+  }
+  @objc public static var systemBackground: UIKit.UIColor {
+    @objc get
+  }
+  @objc public static var systemGray2: UIKit.UIColor {
+    @objc get
+  }
+  @objc public static var systemGray5: UIKit.UIColor {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public protocol OperationDelegate {
+  @objc(muteValueChanged:) func muteValueChanged(changedValue: Swift.Bool)
+  @objc(speakerValueChanged:) func speakerValueChanged(spkOutput: Swift.Bool)
+  @objc func cameraIndexChanged()
+  @objc(cameraOnOffChanged:) func cameraOnOffChanged(onOff: Swift.Bool)
+  @objc func handupFired()
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class OperationView : UIKit.UIView {
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: OMCSBoots.OperationDelegate?
+  @objc(initializeWithMuteInd:speakInd:videoOutputInd:) @_Concurrency.MainActor(unsafe) public func initializeFor(muteInd: Swift.Bool, speakerInd: Swift.Bool, videoOutputInd: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc open class DefaultMemberNameGetter : ObjectiveC.NSObject, OMCSBoots.IMemberNameGetter {
+  @objc(getMemberName:) public func getMemberName(memberId: Swift.String) -> Swift.String
+  @objc(getHeaderImage:) public func getHeaderImage(memberId: Swift.String) -> UIKit.UIImage?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) open class SpeakerVideoPanel : UIKit.UIView, OMCSBoots.ISpeakerPanel {
+  @objc(touchesBegan:withEvent:) @_Concurrency.MainActor(unsafe) override dynamic open func touchesBegan(_ touches: Swift.Set<UIKit.UITouch>, with event: UIKit.UIEvent?)
+  @_Concurrency.MainActor(unsafe) @objc public var memberId: Swift.String? {
+    @objc get
+  }
+  @_Concurrency.MainActor(unsafe) public var showName: Swift.String? {
+    get
+  }
+  @_Concurrency.MainActor(unsafe) public func initialize(memberId: Swift.String, showName: Swift.String, userHeaderImage: UIKit.UIImage?)
+  @objc(switchOnCameraVideo:cameraSize:) @_Concurrency.MainActor(unsafe) public func switchOnCameraVideo(videoView: MetalKit.MTKView, cameraSize: CoreFoundation.CGSize)
+  @objc @_Concurrency.MainActor(unsafe) public func switchOffCameraVideo()
+  @objc(changeMicrophoneStatus:) @_Concurrency.MainActor(unsafe) public func changeMicrophoneStatus(muteFlag: Swift.Bool)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class FullRemoteDesktopViewController : UIKit.UIViewController {
+  @objc @_Concurrency.MainActor(unsafe) public var memberId: Swift.String?
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public func viewDidLoad()
+  @objc(attachDesktopView:desktopResolution:) @_Concurrency.MainActor(unsafe) public func attachDesktopView(desktopView: MetalKit.MTKView, desktopResolution: CoreFoundation.CGSize)
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: OMCSBoots.FullRemoteDesktopViewControllerDelegate?
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(nibName nibNameOrNil: Swift.String?, bundle nibBundleOrNil: Foundation.Bundle?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@objc public protocol FullRemoteDesktopViewControllerDelegate {
+  @objc optional func fullRemoteDesktopViewControllerDismissed(remoteDesktopView: MetalKit.MTKView, memberId: Swift.String)
+  @objc optional func resetScaleButtonTouched()
+  @objc optional func tryToOperateRemoteDesktop() -> Swift.Bool
+}
+@objc public protocol ISpeakerPanel {
+  @objc var memberId: Swift.String? { get }
+}
+@objc public protocol IMemberNameGetter {
+  @objc(getMemberName:) func getMemberName(memberId: Swift.String) -> Swift.String
+  @objc(getHeaderImage:) func getHeaderImage(memberId: Swift.String) -> UIKit.UIImage?
+}
+@_inheritsConvenienceInitializers @objc open class OMCSBootsUtility : ObjectiveC.NSObject {
+  @objc public static var screenBound: CoreFoundation.CGSize {
+    @objc get
+  }
+  @objc public static var tabbarHeight: CoreFoundation.CGFloat {
+    @objc get
+  }
+  @objc public static var isIphoneXOrLonger: Swift.Bool {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension Dispatch.DispatchQueue {
+  public static func runningInOMCSMainQueue(_ f: @escaping () -> Swift.Void)
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor(unsafe) open class MultiVideoChatContainerCell : UIKit.UICollectionViewCell {
+  @_Concurrency.MainActor(unsafe) public func setSpeakVideoModel(panel: OMCSBoots.SpeakerVideoPanel)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) open class MultiVideoChatContainer : UIKit.UICollectionView, UIKit.UICollectionViewDelegate, UIKit.UICollectionViewDataSource {
+  @objc(collectionView:numberOfItemsInSection:) @_Concurrency.MainActor(unsafe) public func collectionView(_ collectionView: UIKit.UICollectionView, numberOfItemsInSection section: Swift.Int) -> Swift.Int
+  @objc(collectionView:cellForItemAtIndexPath:) @_Concurrency.MainActor(unsafe) public func collectionView(_ collectionView: UIKit.UICollectionView, cellForItemAt indexPath: Foundation.IndexPath) -> UIKit.UICollectionViewCell
+  @objc(initWithFrame:collectionViewLayout:) @_Concurrency.MainActor(unsafe) override dynamic public init(frame: CoreFoundation.CGRect, collectionViewLayout layout: UIKit.UICollectionViewLayout)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc @_Concurrency.MainActor(unsafe) public func mySpeakPanel() -> OMCSBoots.SpeakerVideoPanel?
+  @objc(muteMyMicrophone:) @_Concurrency.MainActor(unsafe) public func muteMyMicrophone(muteValue: Swift.Bool)
+  @objc(handleRejectResponse:) @_Concurrency.MainActor(unsafe) public func handleRejectResponse(souruceUserId: Swift.String)
+  @objc(switchMyLocalCamera:myCameraVideoView:myCameraSize:) @_Concurrency.MainActor(unsafe) public func switchMyLocalCamera(onInd: Swift.Bool, myCameraVideoView: MetalKit.MTKView?, myCameraSize: CoreFoundation.CGSize)
+  @objc(getSpeakPanelByIndex:) @_Concurrency.MainActor(unsafe) public func getSpeakPanelByIndex(index: Swift.Int) -> OMCSBoots.SpeakerVideoPanel?
+  @objc(getSpeakPanelByUserId:) @_Concurrency.MainActor(unsafe) public func getSpeakPanelByUserId(userId: Swift.String) -> OMCSBoots.SpeakerVideoPanel?
+  @objc(setUserCameraVideoViewById:videoOpenFlag:cameraVideoView:cameraSize:) @_Concurrency.MainActor(unsafe) public func setUserCameraVideoView(userId: Swift.String, videoOpenFlag: Swift.Bool, cameraVideoView: MetalKit.MTKView?, cameraSize: CoreFoundation.CGSize)
+  @objc(setUserMicrophoneMuteStatus:muteFlag:) @_Concurrency.MainActor(unsafe) public func setUserMicrophoneMuteStatus(userId: Swift.String, muteFlag: Swift.Bool)
+  @objc(initialize:myUserId:hostUserId:nameGetter:) @_Concurrency.MainActor(unsafe) public func initialize(chatGroupId: Swift.String!, myUserId: Swift.String, hostUserId: Swift.String?, nameGetter: OMCSBoots.IMemberNameGetter!)
+  @objc @_Concurrency.MainActor(unsafe) public func hostSpeakPanel() -> OMCSBoots.SpeakerVideoPanel?
+  @_Concurrency.MainActor(unsafe) public func removedExitedMember(_ memberId: Swift.String)
+  @objc(addJoinedMember:) @_Concurrency.MainActor(unsafe) public func addJoinedMember(_ memberId: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class DesktopView : UIKit.UIView {
+  @objc @_Concurrency.MainActor(unsafe) public var fullDesktopShowingFlag: Swift.Bool
+  @objc @_Concurrency.MainActor(unsafe) public var fullRemoteDesktopViewController: OMCSBoots.FullRemoteDesktopViewController?
+  @objc @_Concurrency.MainActor(unsafe) public var destUserId: Swift.String! {
+    get
+  }
+  @objc(attachRemoteDesktopView:remoteDesktopView:desktopResolution:) @_Concurrency.MainActor(unsafe) public func attachRemoteDesktopView(userId: Swift.String, remoteDesktopView: MetalKit.MTKView, desktopResolution: CoreFoundation.CGSize)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}

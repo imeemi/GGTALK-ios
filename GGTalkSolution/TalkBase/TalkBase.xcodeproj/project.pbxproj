@@ -1,0 +1,979 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 52;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		21F4106925A0BCCE0080AC30 /* TalkBaseAggregate-OrayTalk */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 21F4106A25A0BCCE0080AC30 /* Build configuration list for PBXAggregateTarget "TalkBaseAggregate-OrayTalk" */;
+			buildPhases = (
+				21F4107025A0BCE30080AC30 /* Run Script */,
+			);
+			dependencies = (
+			);
+			name = "TalkBaseAggregate-OrayTalk";
+			productName = TalkBaseAggregate;
+		};
+		21FA8EEB2668199700C80F19 /* TalkBaseAggregate-TalkBase */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 21FA8EED2668199700C80F19 /* Build configuration list for PBXAggregateTarget "TalkBaseAggregate-TalkBase" */;
+			buildPhases = (
+				21FA8EEC2668199700C80F19 /* Run Script */,
+			);
+			dependencies = (
+			);
+			name = "TalkBaseAggregate-TalkBase";
+			productName = TalkBaseAggregate;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		21044CEE265575700016BDF8 /* BaseGlobalCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21044CED265575700016BDF8 /* BaseGlobalCache.swift */; };
+		21044CF0265582AE0016BDF8 /* OrganizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21044CEF265582AE0016BDF8 /* OrganizationManager.swift */; };
+		21044CF226558FCE0016BDF8 /* UserLocalPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21044CF126558FCE0016BDF8 /* UserLocalPersistence.swift */; };
+		21044CF4265590920016BDF8 /* OrayRecentEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21044CF3265590920016BDF8 /* OrayRecentEntity.swift */; };
+		21044CF62655923B0016BDF8 /* OrayParameter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21044CF52655923B0016BDF8 /* OrayParameter.swift */; };
+		21102A0C26ADCD1300B4B83C /* TalkCommon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21102A0B26ADCD1300B4B83C /* TalkCommon.framework */; };
+		2111751626650E80007C1FD3 /* TalkBaseHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2111751526650E80007C1FD3 /* TalkBaseHelper.swift */; };
+		2163C382269B724A00A85C2B /* CryptoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2163C381269B724A00A85C2B /* CryptoKit.framework */; };
+		216A2C392663FD200053C72A /* NoneChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216A2C382663FD200053C72A /* NoneChatViewController.swift */; };
+		216A2C3C2664016C0053C72A /* ClientHandler.h in Headers */ = {isa = PBXBuildFile; fileRef = 216A2C3A2664016C0053C72A /* ClientHandler.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		216A2C3D2664016C0053C72A /* ClientHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 216A2C3B2664016C0053C72A /* ClientHandler.m */; };
+		216A2C40266402240053C72A /* ResourceCenter.h in Headers */ = {isa = PBXBuildFile; fileRef = 216A2C3E266402240053C72A /* ResourceCenter.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		216A2C41266402240053C72A /* ResourceCenter.m in Sources */ = {isa = PBXBuildFile; fileRef = 216A2C3F266402240053C72A /* ResourceCenter.m */; };
+		216A2C43266406B10053C72A /* UIViewControllerProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 216A2C42266406B10053C72A /* UIViewControllerProtocols.swift */; };
+		217B75B32698D082006CA184 /* GGTalk.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 21A977F625B0AE470085A499 /* GGTalk.xcdatamodeld */; };
+		217B8105259F9002006A2315 /* FunctionOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217B8104259F9002006A2315 /* FunctionOptions.swift */; };
+		217B810B259FAA2B006A2315 /* GGTalkGroupBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217B810A259FAA2B006A2315 /* GGTalkGroupBase.swift */; };
+		217B8119259FAB32006A2315 /* OrayUnits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217B8118259FAB32006A2315 /* OrayUnits.swift */; };
+		21899CA7265FF3530055F2DA /* BaseGlobalCache.h in Headers */ = {isa = PBXBuildFile; fileRef = 21899CA5265FF3530055F2DA /* BaseGlobalCache.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21899CA8265FF3530055F2DA /* BaseGlobalCache.m in Sources */ = {isa = PBXBuildFile; fileRef = 21899CA6265FF3530055F2DA /* BaseGlobalCache.m */; };
+		21899CAB265FF4D00055F2DA /* UserLocalPersistence.h in Headers */ = {isa = PBXBuildFile; fileRef = 21899CA9265FF4D00055F2DA /* UserLocalPersistence.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21899CAC265FF4D00055F2DA /* UserLocalPersistence.m in Sources */ = {isa = PBXBuildFile; fileRef = 21899CAA265FF4D00055F2DA /* UserLocalPersistence.m */; };
+		21899CAF265FF5340055F2DA /* OrganizationBag.h in Headers */ = {isa = PBXBuildFile; fileRef = 21899CAD265FF5340055F2DA /* OrganizationBag.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21899CB0265FF5340055F2DA /* OrganizationBag.m in Sources */ = {isa = PBXBuildFile; fileRef = 21899CAE265FF5340055F2DA /* OrganizationBag.m */; };
+		21899CB2265FFC910055F2DA /* IBrige4Client.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CB1265FFC910055F2DA /* IBrige4Client.swift */; };
+		21899CB5266142B20055F2DA /* IClientOutter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CB4266142B20055F2DA /* IClientOutter.swift */; };
+		21899CB7266158000055F2DA /* TransferRecordModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CB6266158000055F2DA /* TransferRecordModel.swift */; };
+		21899CBA26617AFE0055F2DA /* ClientGlobalCache.h in Headers */ = {isa = PBXBuildFile; fileRef = 21899CB826617AFD0055F2DA /* ClientGlobalCache.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21899CBB26617AFE0055F2DA /* ClientGlobalCache.m in Sources */ = {isa = PBXBuildFile; fileRef = 21899CB926617AFE0055F2DA /* ClientGlobalCache.m */; };
+		21899CBE26617C380055F2DA /* ClientOutter.m in Sources */ = {isa = PBXBuildFile; fileRef = 21899CBC26617C360055F2DA /* ClientOutter.m */; };
+		21899CBF26617C380055F2DA /* ClientOutter.h in Headers */ = {isa = PBXBuildFile; fileRef = 21899CBD26617C370055F2DA /* ClientOutter.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21899CC926627E490055F2DA /* GGTalkOrganization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CC826627E490055F2DA /* GGTalkOrganization.swift */; };
+		21899CCB26627E820055F2DA /* GGTalkGroupEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CCA26627E820055F2DA /* GGTalkGroupEntity.swift */; };
+		21899CCD26627EA20055F2DA /* GGTalkUserEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CCC26627EA20055F2DA /* GGTalkUserEntity.swift */; };
+		21899CCF2662CFCC0055F2DA /* StringExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CCE2662CFCC0055F2DA /* StringExtension.swift */; };
+		21899CD12662D8130055F2DA /* ListViewNotifyDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CD02662D8130055F2DA /* ListViewNotifyDelegate.swift */; };
+		21899CD32662DB000055F2DA /* RecentListViewControllerNotify.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CD22662DB000055F2DA /* RecentListViewControllerNotify.swift */; };
+		21899CD52662DCEB0055F2DA /* NotifySupporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21899CD42662DCEB0055F2DA /* NotifySupporter.swift */; };
+		21911C4526593D13007C8B3A /* OrganizationManager.h in Headers */ = {isa = PBXBuildFile; fileRef = 21911C4326593D13007C8B3A /* OrganizationManager.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21911C4626593D13007C8B3A /* OrganizationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 21911C4426593D13007C8B3A /* OrganizationManager.m */; };
+		21911C49265A6A47007C8B3A /* UnhandleMessageBox.h in Headers */ = {isa = PBXBuildFile; fileRef = 21911C47265A6A47007C8B3A /* UnhandleMessageBox.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21911C4A265A6A47007C8B3A /* UnhandleMessageBox.m in Sources */ = {isa = PBXBuildFile; fileRef = 21911C48265A6A47007C8B3A /* UnhandleMessageBox.m */; };
+		21911C4E265AC25C007C8B3A /* LogonUserList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21911C4D265AC25C007C8B3A /* LogonUserList.swift */; };
+		21911C50265AD10A007C8B3A /* OrganizationBag_Swift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21911C4F265AD10A007C8B3A /* OrganizationBag_Swift.swift */; };
+		21A9770F25B05C010085A499 /* GGTalkUserBase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A9770E25B05C010085A499 /* GGTalkUserBase.swift */; };
+		21A9771A25B05CB90085A499 /* Protocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A9771925B05CB90085A499 /* Protocols.swift */; };
+		21A9773025B05D780085A499 /* TalkBaseInfoTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A9772F25B05D780085A499 /* TalkBaseInfoTypes.swift */; };
+		21A9773825B05D9C0085A499 /* Contracts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A9773725B05D9C0085A499 /* Contracts.swift */; };
+		21A9776F25B068090085A499 /* GlobalResourceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A9776E25B068090085A499 /* GlobalResourceManager.swift */; };
+		21A9778825B069710085A499 /* FileHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A9778725B069710085A499 /* FileHelper.swift */; };
+		21A977A625B069D90085A499 /* SystemSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A977A525B069D80085A499 /* SystemSettings.swift */; };
+		21A977DB25B0ADAA0085A499 /* ChatRecordPersister.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21A977DA25B0ADAA0085A499 /* ChatRecordPersister.swift */; };
+		21F0DC5B259E624B00BB7292 /* TalkBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21F0DC51259E624B00BB7292 /* TalkBase.framework */; };
+		21F0DC60259E624B00BB7292 /* TalkBaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F0DC5F259E624B00BB7292 /* TalkBaseTests.swift */; };
+		21F0DC7C259E65C600BB7292 /* ChatMessageRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F0DC7B259E65C600BB7292 /* ChatMessageRecord.swift */; };
+		21F0DC87259E693E00BB7292 /* Comment4OfflineFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F0DC86259E693E00BB7292 /* Comment4OfflineFile.swift */; };
+		21F40FE725A0A7880080AC30 /* OrayParameter.h in Headers */ = {isa = PBXBuildFile; fileRef = 21F40FE525A0A7880080AC30 /* OrayParameter.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21F40FE825A0A7880080AC30 /* OrayParameter.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F40FE625A0A7880080AC30 /* OrayParameter.m */; };
+		21F4128C25A221270080AC30 /* OrayParameter4.h in Headers */ = {isa = PBXBuildFile; fileRef = 21F4128A25A221270080AC30 /* OrayParameter4.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21F4128D25A221270080AC30 /* OrayParameter4.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F4128B25A221270080AC30 /* OrayParameter4.m */; };
+		21F4129325A221510080AC30 /* OrayParameter3.h in Headers */ = {isa = PBXBuildFile; fileRef = 21F4129125A221510080AC30 /* OrayParameter3.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		21F4129425A221510080AC30 /* OrayParameter3.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F4129225A221510080AC30 /* OrayParameter3.m */; };
+		21F4152925A3348C0080AC30 /* TalkBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 21F4152825A3348C0080AC30 /* TalkBase.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		3E562F9728B10A34002428B5 /* ESFrameworkBoots_M.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E562F9628B10A34002428B5 /* ESFrameworkBoots_M.xcframework */; };
+		3EF2A9FE2910D31D00286233 /* OMCSFramework.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EF2A9FD2910D31D00286233 /* OMCSFramework.xcframework */; };
+		3EFC440027D1571900E13970 /* ESFramework_M.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EFC43FF27D1571900E13970 /* ESFramework_M.xcframework */; };
+		5A212C8BB1EC3D3BD483DDD7 /* Pods_TalkBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F76C32133AB027ED8F8EE1C2 /* Pods_TalkBase.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		21F0DC5C259E624B00BB7292 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 21F0DC48259E624B00BB7292 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 21F0DC50259E624B00BB7292;
+			remoteInfo = TalkBase;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		20DE6CDF52248C7DE70FCF79 /* Pods-TalkBase.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TalkBase.debug.xcconfig"; path = "../../Pods/Target Support Files/Pods-TalkBase/Pods-TalkBase.debug.xcconfig"; sourceTree = "<group>"; };
+		21044CED265575700016BDF8 /* BaseGlobalCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseGlobalCache.swift; sourceTree = "<group>"; };
+		21044CEF265582AE0016BDF8 /* OrganizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizationManager.swift; sourceTree = "<group>"; };
+		21044CF126558FCE0016BDF8 /* UserLocalPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserLocalPersistence.swift; sourceTree = "<group>"; };
+		21044CF3265590920016BDF8 /* OrayRecentEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrayRecentEntity.swift; sourceTree = "<group>"; };
+		21044CF52655923B0016BDF8 /* OrayParameter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrayParameter.swift; sourceTree = "<group>"; };
+		21102A0B26ADCD1300B4B83C /* TalkCommon.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TalkCommon.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2111751526650E80007C1FD3 /* TalkBaseHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkBaseHelper.swift; sourceTree = "<group>"; };
+		2163C381269B724A00A85C2B /* CryptoKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CryptoKit.framework; path = System/Library/Frameworks/CryptoKit.framework; sourceTree = SDKROOT; };
+		2163C383269B745200A85C2B /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		216A2C382663FD200053C72A /* NoneChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoneChatViewController.swift; sourceTree = "<group>"; };
+		216A2C3A2664016C0053C72A /* ClientHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientHandler.h; sourceTree = "<group>"; };
+		216A2C3B2664016C0053C72A /* ClientHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientHandler.m; sourceTree = "<group>"; };
+		216A2C3E266402240053C72A /* ResourceCenter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ResourceCenter.h; sourceTree = "<group>"; };
+		216A2C3F266402240053C72A /* ResourceCenter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ResourceCenter.m; sourceTree = "<group>"; };
+		216A2C42266406B10053C72A /* UIViewControllerProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIViewControllerProtocols.swift; sourceTree = "<group>"; };
+		217B8104259F9002006A2315 /* FunctionOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FunctionOptions.swift; sourceTree = "<group>"; };
+		217B810A259FAA2B006A2315 /* GGTalkGroupBase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GGTalkGroupBase.swift; sourceTree = "<group>"; };
+		217B8118259FAB32006A2315 /* OrayUnits.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OrayUnits.swift; sourceTree = "<group>"; };
+		21899CA5265FF3530055F2DA /* BaseGlobalCache.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BaseGlobalCache.h; sourceTree = "<group>"; };
+		21899CA6265FF3530055F2DA /* BaseGlobalCache.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BaseGlobalCache.m; sourceTree = "<group>"; };
+		21899CA9265FF4D00055F2DA /* UserLocalPersistence.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UserLocalPersistence.h; sourceTree = "<group>"; };
+		21899CAA265FF4D00055F2DA /* UserLocalPersistence.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UserLocalPersistence.m; sourceTree = "<group>"; };
+		21899CAD265FF5340055F2DA /* OrganizationBag.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OrganizationBag.h; sourceTree = "<group>"; };
+		21899CAE265FF5340055F2DA /* OrganizationBag.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OrganizationBag.m; sourceTree = "<group>"; };
+		21899CB1265FFC910055F2DA /* IBrige4Client.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IBrige4Client.swift; sourceTree = "<group>"; };
+		21899CB4266142B20055F2DA /* IClientOutter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IClientOutter.swift; sourceTree = "<group>"; };
+		21899CB6266158000055F2DA /* TransferRecordModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferRecordModel.swift; sourceTree = "<group>"; };
+		21899CB826617AFD0055F2DA /* ClientGlobalCache.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientGlobalCache.h; sourceTree = "<group>"; };
+		21899CB926617AFE0055F2DA /* ClientGlobalCache.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientGlobalCache.m; sourceTree = "<group>"; };
+		21899CBC26617C360055F2DA /* ClientOutter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClientOutter.m; sourceTree = "<group>"; };
+		21899CBD26617C370055F2DA /* ClientOutter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClientOutter.h; sourceTree = "<group>"; };
+		21899CC826627E490055F2DA /* GGTalkOrganization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GGTalkOrganization.swift; sourceTree = "<group>"; };
+		21899CCA26627E820055F2DA /* GGTalkGroupEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GGTalkGroupEntity.swift; sourceTree = "<group>"; };
+		21899CCC26627EA20055F2DA /* GGTalkUserEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GGTalkUserEntity.swift; sourceTree = "<group>"; };
+		21899CCE2662CFCC0055F2DA /* StringExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StringExtension.swift; sourceTree = "<group>"; };
+		21899CD02662D8130055F2DA /* ListViewNotifyDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewNotifyDelegate.swift; sourceTree = "<group>"; };
+		21899CD22662DB000055F2DA /* RecentListViewControllerNotify.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentListViewControllerNotify.swift; sourceTree = "<group>"; };
+		21899CD42662DCEB0055F2DA /* NotifySupporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotifySupporter.swift; sourceTree = "<group>"; };
+		21911C4326593D13007C8B3A /* OrganizationManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OrganizationManager.h; path = TalkBase/OrganizationManager.h; sourceTree = SOURCE_ROOT; };
+		21911C4426593D13007C8B3A /* OrganizationManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = OrganizationManager.m; path = TalkBase/OrganizationManager.m; sourceTree = SOURCE_ROOT; };
+		21911C47265A6A47007C8B3A /* UnhandleMessageBox.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UnhandleMessageBox.h; sourceTree = "<group>"; };
+		21911C48265A6A47007C8B3A /* UnhandleMessageBox.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UnhandleMessageBox.m; sourceTree = "<group>"; };
+		21911C4D265AC25C007C8B3A /* LogonUserList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogonUserList.swift; sourceTree = "<group>"; };
+		21911C4F265AD10A007C8B3A /* OrganizationBag_Swift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrganizationBag_Swift.swift; sourceTree = "<group>"; };
+		21A9770E25B05C010085A499 /* GGTalkUserBase.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GGTalkUserBase.swift; sourceTree = "<group>"; };
+		21A9771925B05CB90085A499 /* Protocols.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Protocols.swift; sourceTree = "<group>"; };
+		21A9772F25B05D780085A499 /* TalkBaseInfoTypes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TalkBaseInfoTypes.swift; sourceTree = "<group>"; };
+		21A9773725B05D9C0085A499 /* Contracts.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Contracts.swift; sourceTree = "<group>"; };
+		21A9776E25B068090085A499 /* GlobalResourceManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GlobalResourceManager.swift; sourceTree = "<group>"; };
+		21A9778725B069710085A499 /* FileHelper.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FileHelper.swift; sourceTree = "<group>"; };
+		21A977A525B069D80085A499 /* SystemSettings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SystemSettings.swift; sourceTree = "<group>"; };
+		21A977DA25B0ADAA0085A499 /* ChatRecordPersister.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ChatRecordPersister.swift; sourceTree = "<group>"; };
+		21A977F725B0AE470085A499 /* OrayTalk.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = OrayTalk.xcdatamodel; sourceTree = "<group>"; };
+		21F0DC51259E624B00BB7292 /* TalkBase.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = TalkBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		21F0DC55259E624B00BB7292 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		21F0DC5A259E624B00BB7292 /* TalkBaseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TalkBaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		21F0DC5F259E624B00BB7292 /* TalkBaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkBaseTests.swift; sourceTree = "<group>"; };
+		21F0DC61259E624B00BB7292 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		21F0DC7B259E65C600BB7292 /* ChatMessageRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageRecord.swift; sourceTree = "<group>"; };
+		21F0DC86259E693E00BB7292 /* Comment4OfflineFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Comment4OfflineFile.swift; sourceTree = "<group>"; };
+		21F40FE525A0A7880080AC30 /* OrayParameter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OrayParameter.h; sourceTree = "<group>"; };
+		21F40FE625A0A7880080AC30 /* OrayParameter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OrayParameter.m; sourceTree = "<group>"; };
+		21F4128A25A221270080AC30 /* OrayParameter4.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OrayParameter4.h; sourceTree = "<group>"; };
+		21F4128B25A221270080AC30 /* OrayParameter4.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OrayParameter4.m; sourceTree = "<group>"; };
+		21F4129125A221510080AC30 /* OrayParameter3.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OrayParameter3.h; sourceTree = "<group>"; };
+		21F4129225A221510080AC30 /* OrayParameter3.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OrayParameter3.m; sourceTree = "<group>"; };
+		21F4152825A3348C0080AC30 /* TalkBase.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TalkBase.h; sourceTree = "<group>"; };
+		3E562F9628B10A34002428B5 /* ESFrameworkBoots_M.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ESFrameworkBoots_M.xcframework; path = ../../Libraries/ESFrameworkBoots_M/ESFrameworkBoots_M.xcframework; sourceTree = "<group>"; };
+		3EF2A9FD2910D31D00286233 /* OMCSFramework.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = OMCSFramework.xcframework; path = ../../Libraries/OMCSFramework.xcframework; sourceTree = "<group>"; };
+		3EFC43FF27D1571900E13970 /* ESFramework_M.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ESFramework_M.xcframework; path = /Users/lawrencezhang/Documents/Projects/OrayProjects/ESFrameworkBoots/../Libraries/ESFramework_M/ESFramework_M.xcframework; sourceTree = "<absolute>"; };
+		82DEC48F8056CE5676865A61 /* Pods-TalkBase.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TalkBase.release.xcconfig"; path = "../../Pods/Target Support Files/Pods-TalkBase/Pods-TalkBase.release.xcconfig"; sourceTree = "<group>"; };
+		F76C32133AB027ED8F8EE1C2 /* Pods_TalkBase.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_TalkBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		21F0DC4E259E624B00BB7292 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EF2A9FE2910D31D00286233 /* OMCSFramework.xcframework in Frameworks */,
+				3E562F9728B10A34002428B5 /* ESFrameworkBoots_M.xcframework in Frameworks */,
+				3EFC440027D1571900E13970 /* ESFramework_M.xcframework in Frameworks */,
+				21102A0C26ADCD1300B4B83C /* TalkCommon.framework in Frameworks */,
+				2163C382269B724A00A85C2B /* CryptoKit.framework in Frameworks */,
+				5A212C8BB1EC3D3BD483DDD7 /* Pods_TalkBase.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21F0DC57259E624B00BB7292 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21F0DC5B259E624B00BB7292 /* TalkBase.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		21A9771825B05C990085A499 /* OutterDefinitions */ = {
+			isa = PBXGroup;
+			children = (
+				21A9772F25B05D780085A499 /* TalkBaseInfoTypes.swift */,
+				21A9773725B05D9C0085A499 /* Contracts.swift */,
+				21A9771925B05CB90085A499 /* Protocols.swift */,
+			);
+			path = OutterDefinitions;
+			sourceTree = "<group>";
+		};
+		21A977F525B0AE470085A499 /* DBModel */ = {
+			isa = PBXGroup;
+			children = (
+				21A977F625B0AE470085A499 /* GGTalk.xcdatamodeld */,
+			);
+			path = DBModel;
+			sourceTree = "<group>";
+		};
+		21F0DC47259E624B00BB7292 = {
+			isa = PBXGroup;
+			children = (
+				21F0DC53259E624B00BB7292 /* TalkBase */,
+				21F0DC5E259E624B00BB7292 /* TalkBaseTests */,
+				21F0DC52259E624B00BB7292 /* Products */,
+				21F0DC8A259E6A6C00BB7292 /* Frameworks */,
+				B01110306B6643205397984C /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		21F0DC52259E624B00BB7292 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				21F0DC51259E624B00BB7292 /* TalkBase.framework */,
+				21F0DC5A259E624B00BB7292 /* TalkBaseTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		21F0DC53259E624B00BB7292 /* TalkBase */ = {
+			isa = PBXGroup;
+			children = (
+				216A2C3E266402240053C72A /* ResourceCenter.h */,
+				216A2C3F266402240053C72A /* ResourceCenter.m */,
+				216A2C3A2664016C0053C72A /* ClientHandler.h */,
+				216A2C3B2664016C0053C72A /* ClientHandler.m */,
+				21899CB826617AFD0055F2DA /* ClientGlobalCache.h */,
+				21899CB926617AFE0055F2DA /* ClientGlobalCache.m */,
+				21899CBD26617C370055F2DA /* ClientOutter.h */,
+				21899CBC26617C360055F2DA /* ClientOutter.m */,
+				21899CAD265FF5340055F2DA /* OrganizationBag.h */,
+				21899CAE265FF5340055F2DA /* OrganizationBag.m */,
+				21899CA9265FF4D00055F2DA /* UserLocalPersistence.h */,
+				21899CAA265FF4D00055F2DA /* UserLocalPersistence.m */,
+				21899CA5265FF3530055F2DA /* BaseGlobalCache.h */,
+				21899CA6265FF3530055F2DA /* BaseGlobalCache.m */,
+				21911C47265A6A47007C8B3A /* UnhandleMessageBox.h */,
+				21911C48265A6A47007C8B3A /* UnhandleMessageBox.m */,
+				21A977F525B0AE470085A499 /* DBModel */,
+				21A977A525B069D80085A499 /* SystemSettings.swift */,
+				21A9776E25B068090085A499 /* GlobalResourceManager.swift */,
+				21A9778725B069710085A499 /* FileHelper.swift */,
+				21A977DA25B0ADAA0085A499 /* ChatRecordPersister.swift */,
+				21A9771825B05C990085A499 /* OutterDefinitions */,
+				21A9770E25B05C010085A499 /* GGTalkUserBase.swift */,
+				217B8118259FAB32006A2315 /* OrayUnits.swift */,
+				21F0DC55259E624B00BB7292 /* Info.plist */,
+				21F0DC7B259E65C600BB7292 /* ChatMessageRecord.swift */,
+				21F0DC86259E693E00BB7292 /* Comment4OfflineFile.swift */,
+				217B8104259F9002006A2315 /* FunctionOptions.swift */,
+				217B810A259FAA2B006A2315 /* GGTalkGroupBase.swift */,
+				21F40FE525A0A7880080AC30 /* OrayParameter.h */,
+				21F40FE625A0A7880080AC30 /* OrayParameter.m */,
+				21F4128A25A221270080AC30 /* OrayParameter4.h */,
+				21F4128B25A221270080AC30 /* OrayParameter4.m */,
+				21F4129125A221510080AC30 /* OrayParameter3.h */,
+				21F4129225A221510080AC30 /* OrayParameter3.m */,
+				21F4152825A3348C0080AC30 /* TalkBase.h */,
+				21911C4326593D13007C8B3A /* OrganizationManager.h */,
+				21911C4426593D13007C8B3A /* OrganizationManager.m */,
+				21044CED265575700016BDF8 /* BaseGlobalCache.swift */,
+				21044CEF265582AE0016BDF8 /* OrganizationManager.swift */,
+				21044CF126558FCE0016BDF8 /* UserLocalPersistence.swift */,
+				21044CF3265590920016BDF8 /* OrayRecentEntity.swift */,
+				21044CF52655923B0016BDF8 /* OrayParameter.swift */,
+				21911C4D265AC25C007C8B3A /* LogonUserList.swift */,
+				21911C4F265AD10A007C8B3A /* OrganizationBag_Swift.swift */,
+				21899CB1265FFC910055F2DA /* IBrige4Client.swift */,
+				21899CB4266142B20055F2DA /* IClientOutter.swift */,
+				21899CB6266158000055F2DA /* TransferRecordModel.swift */,
+				21899CC826627E490055F2DA /* GGTalkOrganization.swift */,
+				21899CCA26627E820055F2DA /* GGTalkGroupEntity.swift */,
+				21899CCC26627EA20055F2DA /* GGTalkUserEntity.swift */,
+				21899CCE2662CFCC0055F2DA /* StringExtension.swift */,
+				21899CD02662D8130055F2DA /* ListViewNotifyDelegate.swift */,
+				21899CD22662DB000055F2DA /* RecentListViewControllerNotify.swift */,
+				21899CD42662DCEB0055F2DA /* NotifySupporter.swift */,
+				216A2C382663FD200053C72A /* NoneChatViewController.swift */,
+				216A2C42266406B10053C72A /* UIViewControllerProtocols.swift */,
+				2111751526650E80007C1FD3 /* TalkBaseHelper.swift */,
+			);
+			path = TalkBase;
+			sourceTree = "<group>";
+		};
+		21F0DC5E259E624B00BB7292 /* TalkBaseTests */ = {
+			isa = PBXGroup;
+			children = (
+				21F0DC5F259E624B00BB7292 /* TalkBaseTests.swift */,
+				21F0DC61259E624B00BB7292 /* Info.plist */,
+			);
+			path = TalkBaseTests;
+			sourceTree = "<group>";
+		};
+		21F0DC8A259E6A6C00BB7292 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3EF2A9FD2910D31D00286233 /* OMCSFramework.xcframework */,
+				3E562F9628B10A34002428B5 /* ESFrameworkBoots_M.xcframework */,
+				3EFC43FF27D1571900E13970 /* ESFramework_M.xcframework */,
+				21102A0B26ADCD1300B4B83C /* TalkCommon.framework */,
+				2163C383269B745200A85C2B /* Security.framework */,
+				2163C381269B724A00A85C2B /* CryptoKit.framework */,
+				F76C32133AB027ED8F8EE1C2 /* Pods_TalkBase.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B01110306B6643205397984C /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				20DE6CDF52248C7DE70FCF79 /* Pods-TalkBase.debug.xcconfig */,
+				82DEC48F8056CE5676865A61 /* Pods-TalkBase.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		21F0DC4C259E624B00BB7292 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21F4152925A3348C0080AC30 /* TalkBase.h in Headers */,
+				21899CBA26617AFE0055F2DA /* ClientGlobalCache.h in Headers */,
+				216A2C40266402240053C72A /* ResourceCenter.h in Headers */,
+				21899CAB265FF4D00055F2DA /* UserLocalPersistence.h in Headers */,
+				21F4129325A221510080AC30 /* OrayParameter3.h in Headers */,
+				21F40FE725A0A7880080AC30 /* OrayParameter.h in Headers */,
+				21899CBF26617C380055F2DA /* ClientOutter.h in Headers */,
+				21F4128C25A221270080AC30 /* OrayParameter4.h in Headers */,
+				21899CAF265FF5340055F2DA /* OrganizationBag.h in Headers */,
+				21911C4526593D13007C8B3A /* OrganizationManager.h in Headers */,
+				21911C49265A6A47007C8B3A /* UnhandleMessageBox.h in Headers */,
+				216A2C3C2664016C0053C72A /* ClientHandler.h in Headers */,
+				21899CA7265FF3530055F2DA /* BaseGlobalCache.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		21F0DC50259E624B00BB7292 /* TalkBase */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21F0DC65259E624C00BB7292 /* Build configuration list for PBXNativeTarget "TalkBase" */;
+			buildPhases = (
+				7735CA2394510500E28B6BD7 /* [CP] Check Pods Manifest.lock */,
+				21F0DC4C259E624B00BB7292 /* Headers */,
+				21F0DC4D259E624B00BB7292 /* Sources */,
+				21F0DC4E259E624B00BB7292 /* Frameworks */,
+				21F0DC4F259E624B00BB7292 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TalkBase;
+			productName = TalkBase;
+			productReference = 21F0DC51259E624B00BB7292 /* TalkBase.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		21F0DC59259E624B00BB7292 /* TalkBaseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21F0DC68259E624C00BB7292 /* Build configuration list for PBXNativeTarget "TalkBaseTests" */;
+			buildPhases = (
+				21F0DC56259E624B00BB7292 /* Sources */,
+				21F0DC57259E624B00BB7292 /* Frameworks */,
+				21F0DC58259E624B00BB7292 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				21F0DC5D259E624B00BB7292 /* PBXTargetDependency */,
+			);
+			name = TalkBaseTests;
+			productName = TalkBaseTests;
+			productReference = 21F0DC5A259E624B00BB7292 /* TalkBaseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		21F0DC48259E624B00BB7292 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1230;
+				LastUpgradeCheck = 1250;
+				TargetAttributes = {
+					21F0DC50259E624B00BB7292 = {
+						CreatedOnToolsVersion = 12.3;
+						LastSwiftMigration = 1230;
+					};
+					21F0DC59259E624B00BB7292 = {
+						CreatedOnToolsVersion = 12.3;
+					};
+					21F4106925A0BCCE0080AC30 = {
+						CreatedOnToolsVersion = 12.3;
+					};
+				};
+			};
+			buildConfigurationList = 21F0DC4B259E624B00BB7292 /* Build configuration list for PBXProject "TalkBase" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 21F0DC47259E624B00BB7292;
+			productRefGroup = 21F0DC52259E624B00BB7292 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				21F0DC50259E624B00BB7292 /* TalkBase */,
+				21F0DC59259E624B00BB7292 /* TalkBaseTests */,
+				21F4106925A0BCCE0080AC30 /* TalkBaseAggregate-OrayTalk */,
+				21FA8EEB2668199700C80F19 /* TalkBaseAggregate-TalkBase */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		21F0DC4F259E624B00BB7292 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21F0DC58259E624B00BB7292 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		21F4107025A0BCE30080AC30 /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nset -e\n\n# Setup\n#WORKSPACE=\"TalkBase.xcworkspace\"\nWORKSPACE=\"../OrayTalkWorkspace/OrayTalk/OrayTalk.xcworkspace\"\nFRAMEWORK_NAME=\"${PROJECT_NAME}\"\nINSTALL_DIR=${SRCROOT}/../Libraries/${FRAMEWORK_NAME}.xcframework\n#BUILD_DIR=\"${OBJROOT}/build\"\nCONFIGURATION=\"Release\"\nDEVICE_DIR=${BUILD_DIR}/Release-iphoneos/${FRAMEWORK_NAME}.framework\nSIMULATOR_DIR=${BUILD_DIR}/Release-iphonesimulator/${FRAMEWORK_NAME}.framework\nrm -rf \"${BUILD_DIR}\"\n\n# Build the framework for device and for simulator (using all needed architectures).\nxcodebuild -workspace \"${WORKSPACE}\" -scheme \"${FRAMEWORK_NAME}\" -configuration ${CONFIGURATION} -arch x86_64 only_active_arch=no defines_module=yes -sdk \"iphonesimulator\" build BUILD_DIR=\"${BUILD_DIR}\" OBJROOT=\"${OBJROOT}/DependantBuilds\" BUILD_ROOT=\"${BUILD_ROOT}\" SYMROOT=\"${SYMROOT}\"\n\nxcodebuild -workspace \"${WORKSPACE}\" -scheme \"${FRAMEWORK_NAME}\" -configuration ${CONFIGURATION} -arch arm64   only_active_arch=no defines_module=yes -sdk \"iphoneos\" build BUILD_DIR=\"${BUILD_DIR}\" OBJROOT=\"${OBJROOT}/DependantBuilds\" BUILD_ROOT=\"${BUILD_ROOT}\" SYMROOT=\"${SYMROOT}\"\n# Cleaning the oldest.\nif [ -d \"${INSTALL_DIR}\" ]\nthen\nrm -rf \"${INSTALL_DIR}\"\nfi\n\nxcodebuild -create-xcframework -framework ${DEVICE_DIR} -framework ${SIMULATOR_DIR} -output ${INSTALL_DIR}\n\n#open \"${BUILD_DIR}\"\nrm -r \"${BUILD_DIR}\"\nopen \"${INSTALL_DIR}/..\"\n";
+		};
+		21FA8EEC2668199700C80F19 /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nset -e\n\n# Setup\n#WORKSPACE=\"TalkBase.xcworkspace\"\nWORKSPACE=\"TalkBase.xcworkspace\"\nFRAMEWORK_NAME=\"${PROJECT_NAME}\"\nINSTALL_DIR=${SRCROOT}/../Libraries/${FRAMEWORK_NAME}.xcframework\n#BUILD_DIR=\"${OBJROOT}/build\"\nCONFIGURATION=\"Release\"\nDEVICE_DIR=${BUILD_DIR}/Release-iphoneos/${FRAMEWORK_NAME}.framework\nSIMULATOR_DIR=${BUILD_DIR}/Release-iphonesimulator/${FRAMEWORK_NAME}.framework\nrm -rf \"${BUILD_DIR}\"\n\n# Build the framework for device and for simulator (using all needed architectures).\nxcodebuild -workspace \"${WORKSPACE}\" -scheme \"${FRAMEWORK_NAME}\" -configuration ${CONFIGURATION} -arch x86_64 only_active_arch=no defines_module=yes -sdk \"iphonesimulator\" build BUILD_DIR=\"${BUILD_DIR}\" OBJROOT=\"${OBJROOT}/DependantBuilds\" BUILD_ROOT=\"${BUILD_ROOT}\" SYMROOT=\"${SYMROOT}\"\n\nxcodebuild -workspace \"${WORKSPACE}\" -scheme \"${FRAMEWORK_NAME}\" -configuration ${CONFIGURATION} -arch arm64   only_active_arch=no defines_module=yes -sdk \"iphoneos\" build BUILD_DIR=\"${BUILD_DIR}\" OBJROOT=\"${OBJROOT}/DependantBuilds\" BUILD_ROOT=\"${BUILD_ROOT}\" SYMROOT=\"${SYMROOT}\"\n# Cleaning the oldest.\nif [ -d \"${INSTALL_DIR}\" ]\nthen\nrm -rf \"${INSTALL_DIR}\"\nfi\n\nxcodebuild -create-xcframework -framework ${DEVICE_DIR} -framework ${SIMULATOR_DIR} -output ${INSTALL_DIR}\n\n#open \"${BUILD_DIR}\"\nrm -r \"${BUILD_DIR}\"\nopen \"${INSTALL_DIR}/..\"\n";
+		};
+		7735CA2394510500E28B6BD7 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-TalkBase-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		21F0DC4D259E624B00BB7292 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				217B75B32698D082006CA184 /* GGTalk.xcdatamodeld in Sources */,
+				21911C4E265AC25C007C8B3A /* LogonUserList.swift in Sources */,
+				216A2C41266402240053C72A /* ResourceCenter.m in Sources */,
+				21911C4626593D13007C8B3A /* OrganizationManager.m in Sources */,
+				21044CF4265590920016BDF8 /* OrayRecentEntity.swift in Sources */,
+				217B8119259FAB32006A2315 /* OrayUnits.swift in Sources */,
+				216A2C392663FD200053C72A /* NoneChatViewController.swift in Sources */,
+				21F4129425A221510080AC30 /* OrayParameter3.m in Sources */,
+				21A977DB25B0ADAA0085A499 /* ChatRecordPersister.swift in Sources */,
+				21899CAC265FF4D00055F2DA /* UserLocalPersistence.m in Sources */,
+				21899CD32662DB000055F2DA /* RecentListViewControllerNotify.swift in Sources */,
+				21899CBB26617AFE0055F2DA /* ClientGlobalCache.m in Sources */,
+				21899CB7266158000055F2DA /* TransferRecordModel.swift in Sources */,
+				21044CF0265582AE0016BDF8 /* OrganizationManager.swift in Sources */,
+				21899CA8265FF3530055F2DA /* BaseGlobalCache.m in Sources */,
+				21899CCF2662CFCC0055F2DA /* StringExtension.swift in Sources */,
+				21F40FE825A0A7880080AC30 /* OrayParameter.m in Sources */,
+				21899CB0265FF5340055F2DA /* OrganizationBag.m in Sources */,
+				21F0DC87259E693E00BB7292 /* Comment4OfflineFile.swift in Sources */,
+				21A9773025B05D780085A499 /* TalkBaseInfoTypes.swift in Sources */,
+				21A977A625B069D90085A499 /* SystemSettings.swift in Sources */,
+				21A9770F25B05C010085A499 /* GGTalkUserBase.swift in Sources */,
+				21A9773825B05D9C0085A499 /* Contracts.swift in Sources */,
+				21911C50265AD10A007C8B3A /* OrganizationBag_Swift.swift in Sources */,
+				21899CD52662DCEB0055F2DA /* NotifySupporter.swift in Sources */,
+				21044CF226558FCE0016BDF8 /* UserLocalPersistence.swift in Sources */,
+				216A2C43266406B10053C72A /* UIViewControllerProtocols.swift in Sources */,
+				21899CB2265FFC910055F2DA /* IBrige4Client.swift in Sources */,
+				217B8105259F9002006A2315 /* FunctionOptions.swift in Sources */,
+				21911C4A265A6A47007C8B3A /* UnhandleMessageBox.m in Sources */,
+				21899CD12662D8130055F2DA /* ListViewNotifyDelegate.swift in Sources */,
+				21044CF62655923B0016BDF8 /* OrayParameter.swift in Sources */,
+				21899CBE26617C380055F2DA /* ClientOutter.m in Sources */,
+				21899CCD26627EA20055F2DA /* GGTalkUserEntity.swift in Sources */,
+				21A9771A25B05CB90085A499 /* Protocols.swift in Sources */,
+				21899CB5266142B20055F2DA /* IClientOutter.swift in Sources */,
+				2111751626650E80007C1FD3 /* TalkBaseHelper.swift in Sources */,
+				21F4128D25A221270080AC30 /* OrayParameter4.m in Sources */,
+				21044CEE265575700016BDF8 /* BaseGlobalCache.swift in Sources */,
+				21F0DC7C259E65C600BB7292 /* ChatMessageRecord.swift in Sources */,
+				217B810B259FAA2B006A2315 /* GGTalkGroupBase.swift in Sources */,
+				216A2C3D2664016C0053C72A /* ClientHandler.m in Sources */,
+				21899CCB26627E820055F2DA /* GGTalkGroupEntity.swift in Sources */,
+				21899CC926627E490055F2DA /* GGTalkOrganization.swift in Sources */,
+				21A9776F25B068090085A499 /* GlobalResourceManager.swift in Sources */,
+				21A9778825B069710085A499 /* FileHelper.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21F0DC56259E624B00BB7292 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21F0DC60259E624B00BB7292 /* TalkBaseTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		21F0DC5D259E624B00BB7292 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 21F0DC50259E624B00BB7292 /* TalkBase */;
+			targetProxy = 21F0DC5C259E624B00BB7292 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		21F0DC63259E624C00BB7292 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = NO;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEFINES_MODULE = YES;
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries",
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries",
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				MACH_O_TYPE = mh_dylib;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_LDFLAGS = "";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		21F0DC64259E624C00BB7292 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = NO;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				ENABLE_BITCODE = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries",
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries",
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				MACH_O_TYPE = mh_dylib;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				OTHER_LDFLAGS = "";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		21F0DC66259E624C00BB7292 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 20DE6CDF52248C7DE70FCF79 /* Pods-TalkBase.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = NO;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\"",
+				);
+				INFOPLIST_FILE = TalkBase/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.TalkBase;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				USE_HEADERMAP = YES;
+				VALIDATE_WORKSPACE = YES;
+			};
+			name = Debug;
+		};
+		21F0DC67259E624C00BB7292 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 82DEC48F8056CE5676865A61 /* Pods-TalkBase.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = NO;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MagicalRecord\"",
+				);
+				INFOPLIST_FILE = TalkBase/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.TalkBase;
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				USE_HEADERMAP = YES;
+				VALIDATE_WORKSPACE = YES;
+			};
+			name = Release;
+		};
+		21F0DC69259E624C00BB7292 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				INFOPLIST_FILE = TalkBaseTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.TalkBaseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		21F0DC6A259E624C00BB7292 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				INFOPLIST_FILE = TalkBaseTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.TalkBaseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		21F4106B25A0BCCE0080AC30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		21F4106C25A0BCCE0080AC30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		21FA8EEE2668199700C80F19 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		21FA8EEF2668199700C80F19 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		21F0DC4B259E624B00BB7292 /* Build configuration list for PBXProject "TalkBase" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21F0DC63259E624C00BB7292 /* Debug */,
+				21F0DC64259E624C00BB7292 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		21F0DC65259E624C00BB7292 /* Build configuration list for PBXNativeTarget "TalkBase" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21F0DC66259E624C00BB7292 /* Debug */,
+				21F0DC67259E624C00BB7292 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		21F0DC68259E624C00BB7292 /* Build configuration list for PBXNativeTarget "TalkBaseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21F0DC69259E624C00BB7292 /* Debug */,
+				21F0DC6A259E624C00BB7292 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		21F4106A25A0BCCE0080AC30 /* Build configuration list for PBXAggregateTarget "TalkBaseAggregate-OrayTalk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21F4106B25A0BCCE0080AC30 /* Debug */,
+				21F4106C25A0BCCE0080AC30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		21FA8EED2668199700C80F19 /* Build configuration list for PBXAggregateTarget "TalkBaseAggregate-TalkBase" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21FA8EEE2668199700C80F19 /* Debug */,
+				21FA8EEF2668199700C80F19 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		21A977F625B0AE470085A499 /* GGTalk.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				21A977F725B0AE470085A499 /* OrayTalk.xcdatamodel */,
+			);
+			currentVersion = 21A977F725B0AE470085A499 /* OrayTalk.xcdatamodel */;
+			path = GGTalk.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 21F0DC48259E624B00BB7292 /* Project object */;
+}

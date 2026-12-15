@@ -1,0 +1,6 @@
+framework module Speex {
+  umbrella header "Speex.h"
+
+  export *
+  module * { export * }
+}

@@ -1,0 +1,11 @@
+framework module ESFrameworkBoots {
+  umbrella header "ESFrameworkBoots.h"
+
+  export *
+  module * { export * }
+}
+
+module ESFrameworkBoots.Swift {
+    header "ESFrameworkBoots-Swift.h"
+    requires objc
+}

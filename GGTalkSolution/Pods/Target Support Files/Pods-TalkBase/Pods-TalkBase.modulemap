@@ -1,0 +1,6 @@
+framework module Pods_TalkBase {
+  umbrella header "Pods-TalkBase-umbrella.h"
+
+  export *
+  module * { export * }
+}

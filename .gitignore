@@ -1,0 +1,56 @@
+# ============ 关键：不要忽略构建必需的依赖 ============
+# 本仓库随包提交 Pods 与 xcframework，CI 不执行 pod install。
+# 原工程 .gitignore 忽略 Pods 与 ESFramework.* / OMCSBoots.*，
+# 但 ESFramework.* 会误匹配 ESFramework_M.xcframework，
+# OMCSBoots.* 会误匹配构建必需的 OMCSBoots.xcframework。
+# 因此这里显式放行，避免 CI 检出后缺件。
+!GGTalkSolution/Pods/
+!GGTalkSolution/Pods/**
+!Libraries/ESFramework_M/
+!Libraries/ESFramework_M/**
+!Libraries/ESFrameworkBoots_M/
+!Libraries/ESFrameworkBoots_M/**
+!Libraries/OMCSBoots.xcframework/
+!Libraries/OMCSBoots.xcframework/**
+!Libraries/OMCSFramework.xcframework/
+!Libraries/OMCSFramework.xcframework/**
+!Libraries/OMCSFramework.bundle/
+!Libraries/OMCSFramework.bundle/**
+!Libraries/speex/
+!Libraries/speex/**
+!Libraries/**/*.xcframework/
+!Libraries/**/*.framework/
+
+# ============ Xcode ============
+.DS_Store
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata/
+*.xcuserdatad/
+profile
+*.moved-aside
+DerivedData/
+*.hmap
+*.xccheckout
+*.xcuserstate
+.idea/
+
+# ============ 构建产物 ============
+build/
+dist/
+*.ipa
+*.xcarchive
+*.dSYM
+*.log
+
+# ============ 其他 ============
+__MACOSX/
+*.rar
+*.zip
+Thumbs.db

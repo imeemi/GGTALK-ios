@@ -1,0 +1,4252 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "TopLevel",
+    "printedName": "TopLevel",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OMCSColor",
+        "printedName": "OMCSColor",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "white",
+            "printedName": "white",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UIColor",
+                "printedName": "UIKit.UIColor",
+                "usr": "c:objc(cs)UIColor"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cpy)white",
+            "mangledName": "$s9OMCSBoots9OMCSColorC5whiteSo7UIColorCvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIColor",
+                    "printedName": "UIKit.UIColor",
+                    "usr": "c:objc(cs)UIColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cm)white",
+                "mangledName": "$s9OMCSBoots9OMCSColorC5whiteSo7UIColorCvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "label",
+            "printedName": "label",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UIColor",
+                "printedName": "UIKit.UIColor",
+                "usr": "c:objc(cs)UIColor"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cpy)label",
+            "mangledName": "$s9OMCSBoots9OMCSColorC5labelSo7UIColorCvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIColor",
+                    "printedName": "UIKit.UIColor",
+                    "usr": "c:objc(cs)UIColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cm)label",
+                "mangledName": "$s9OMCSBoots9OMCSColorC5labelSo7UIColorCvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "systemBackground",
+            "printedName": "systemBackground",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UIColor",
+                "printedName": "UIKit.UIColor",
+                "usr": "c:objc(cs)UIColor"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cpy)systemBackground",
+            "mangledName": "$s9OMCSBoots9OMCSColorC16systemBackgroundSo7UIColorCvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIColor",
+                    "printedName": "UIKit.UIColor",
+                    "usr": "c:objc(cs)UIColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cm)systemBackground",
+                "mangledName": "$s9OMCSBoots9OMCSColorC16systemBackgroundSo7UIColorCvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "systemGray2",
+            "printedName": "systemGray2",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UIColor",
+                "printedName": "UIKit.UIColor",
+                "usr": "c:objc(cs)UIColor"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cpy)systemGray2",
+            "mangledName": "$s9OMCSBoots9OMCSColorC11systemGray2So7UIColorCvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIColor",
+                    "printedName": "UIKit.UIColor",
+                    "usr": "c:objc(cs)UIColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cm)systemGray2",
+                "mangledName": "$s9OMCSBoots9OMCSColorC11systemGray2So7UIColorCvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "systemGray5",
+            "printedName": "systemGray5",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UIColor",
+                "printedName": "UIKit.UIColor",
+                "usr": "c:objc(cs)UIColor"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cpy)systemGray5",
+            "mangledName": "$s9OMCSBoots9OMCSColorC11systemGray5So7UIColorCvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIColor",
+                    "printedName": "UIKit.UIColor",
+                    "usr": "c:objc(cs)UIColor"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(cm)systemGray5",
+                "mangledName": "$s9OMCSBoots9OMCSColorC11systemGray5So7UIColorCvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OMCSColor",
+                "printedName": "OMCSBoots.OMCSColor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor(im)init",
+            "mangledName": "$s9OMCSBoots9OMCSColorCACycfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)OMCSColor",
+        "mangledName": "$s9OMCSBoots9OMCSColorC",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "SnapKitExtend",
+        "printedName": "SnapKitExtend",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OperationDelegate",
+        "printedName": "OperationDelegate",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "muteValueChanged",
+            "printedName": "muteValueChanged(changedValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate(im)muteValueChanged:",
+            "mangledName": "$s9OMCSBoots17OperationDelegateP16muteValueChanged07changedE0ySb_tF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.OperationDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.OperationDelegate>",
+            "protocolReq": true,
+            "objc_name": "muteValueChanged:",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "speakerValueChanged",
+            "printedName": "speakerValueChanged(spkOutput:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate(im)speakerValueChanged:",
+            "mangledName": "$s9OMCSBoots17OperationDelegateP19speakerValueChanged9spkOutputySb_tF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.OperationDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.OperationDelegate>",
+            "protocolReq": true,
+            "objc_name": "speakerValueChanged:",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "cameraIndexChanged",
+            "printedName": "cameraIndexChanged()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate(im)cameraIndexChanged",
+            "mangledName": "$s9OMCSBoots17OperationDelegateP18cameraIndexChangedyyF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.OperationDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.OperationDelegate>",
+            "protocolReq": true,
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "cameraOnOffChanged",
+            "printedName": "cameraOnOffChanged(onOff:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate(im)cameraOnOffChanged:",
+            "mangledName": "$s9OMCSBoots17OperationDelegateP18cameraOnOffChanged02onF0ySb_tF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.OperationDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.OperationDelegate>",
+            "protocolReq": true,
+            "objc_name": "cameraOnOffChanged:",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handupFired",
+            "printedName": "handupFired()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate(im)handupFired",
+            "mangledName": "$s9OMCSBoots17OperationDelegateP11handupFiredyyF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.OperationDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.OperationDelegate>",
+            "protocolReq": true,
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate",
+        "mangledName": "$s9OMCSBoots17OperationDelegateP",
+        "moduleName": "OMCSBoots",
+        "genericSig": "<τ_0_0 : AnyObject>",
+        "sugared_genericSig": "<Self : AnyObject>",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OperationView",
+        "printedName": "OperationView",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "delegate",
+            "printedName": "delegate",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "WeakStorage",
+                "printedName": "OMCSBoots.OperationDelegate?"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OperationView(py)delegate",
+            "mangledName": "$s9OMCSBoots13OperationViewC8delegateAA0B8Delegate_pSgvp",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "HasInitialValue",
+              "Custom",
+              "HasStorage",
+              "ReferenceOwnership",
+              "AccessControl",
+              "ObjC"
+            ],
+            "ownership": 1,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OMCSBoots.OperationDelegate?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OperationDelegate",
+                        "printedName": "OMCSBoots.OperationDelegate",
+                        "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OperationView(im)delegate",
+                "mangledName": "$s9OMCSBoots13OperationViewC8delegateAA0B8Delegate_pSgvg",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OMCSBoots.OperationDelegate?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OperationDelegate",
+                        "printedName": "OMCSBoots.OperationDelegate",
+                        "usr": "c:@M@OMCSBoots@objc(pl)OperationDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OperationView(im)setDelegate:",
+                "mangledName": "$s9OMCSBoots13OperationViewC8delegateAA0B8Delegate_pSgvs",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:9OMCSBoots13OperationViewC8delegateAA0B8Delegate_pSgvM",
+                "mangledName": "$s9OMCSBoots13OperationViewC8delegateAA0B8Delegate_pSgvM",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "initializeFor",
+            "printedName": "initializeFor(muteInd:speakerInd:videoOutputInd:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)OperationView(im)initializeWithMuteInd:speakInd:videoOutputInd:",
+            "mangledName": "$s9OMCSBoots13OperationViewC13initializeFor7muteInd07speakerG0011videoOutputG0ySb_S2btF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "initializeWithMuteInd:speakInd:videoOutputInd:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)OperationView",
+        "mangledName": "$s9OMCSBoots13OperationViewC",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "Custom",
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)UIView",
+        "hasMissingDesignatedInitializers": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "__DefaultCustomPlaygroundQuickLookable",
+            "printedName": "__DefaultCustomPlaygroundQuickLookable",
+            "usr": "s:s38__DefaultCustomPlaygroundQuickLookableP",
+            "mangledName": "$ss38__DefaultCustomPlaygroundQuickLookableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ConstraintRelatableTarget",
+            "printedName": "ConstraintRelatableTarget",
+            "usr": "s:7SnapKit25ConstraintRelatableTargetP",
+            "mangledName": "$s7SnapKit25ConstraintRelatableTargetP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LayoutConstraintItem",
+            "printedName": "LayoutConstraintItem",
+            "usr": "s:7SnapKit20LayoutConstraintItemP",
+            "mangledName": "$s7SnapKit20LayoutConstraintItemP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "DefaultMemberNameGetter",
+        "printedName": "DefaultMemberNameGetter",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "getMemberName",
+            "printedName": "getMemberName(memberId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)DefaultMemberNameGetter(im)getMemberName:",
+            "mangledName": "$s9OMCSBoots23DefaultMemberNameGetterC03getcD08memberIdS2S_tF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "getMemberName:",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getHeaderImage",
+            "printedName": "getHeaderImage(memberId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UIKit.UIImage?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIImage",
+                    "printedName": "UIKit.UIImage",
+                    "usr": "c:objc(cs)UIImage"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)DefaultMemberNameGetter(im)getHeaderImage:",
+            "mangledName": "$s9OMCSBoots23DefaultMemberNameGetterC14getHeaderImage8memberIdSo7UIImageCSgSS_tF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "getHeaderImage:",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DefaultMemberNameGetter",
+                "printedName": "OMCSBoots.DefaultMemberNameGetter",
+                "usr": "c:@M@OMCSBoots@objc(cs)DefaultMemberNameGetter"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)DefaultMemberNameGetter(im)init",
+            "mangledName": "$s9OMCSBoots23DefaultMemberNameGetterCACycfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)DefaultMemberNameGetter",
+        "mangledName": "$s9OMCSBoots23DefaultMemberNameGetterC",
+        "moduleName": "OMCSBoots",
+        "isOpen": true,
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "IMemberNameGetter",
+            "printedName": "IMemberNameGetter",
+            "usr": "c:@M@OMCSBoots@objc(pl)IMemberNameGetter",
+            "mangledName": "$s9OMCSBoots17IMemberNameGetterP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "SnapKit",
+        "printedName": "SnapKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "MetalKit",
+        "printedName": "MetalKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SpeakerVideoPanel",
+        "printedName": "SpeakerVideoPanel",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "touchesBegan",
+            "printedName": "touchesBegan(_:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Set",
+                "printedName": "Swift.Set<UIKit.UITouch>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UITouch",
+                    "printedName": "UIKit.UITouch",
+                    "usr": "c:objc(cs)UITouch"
+                  }
+                ],
+                "usr": "s:Sh"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UIKit.UIEvent?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIEvent",
+                    "printedName": "UIKit.UIEvent",
+                    "usr": "c:objc(cs)UIEvent"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(im)touchesBegan:withEvent:",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC12touchesBegan_4withyShySo7UITouchCG_So7UIEventCSgtF",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "isOpen": true,
+            "objc_name": "touchesBegan:withEvent:",
+            "declAttributes": [
+              "Dynamic",
+              "Custom",
+              "Override",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "memberId",
+            "printedName": "memberId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(py)memberId",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC8memberIdSSSgvp",
+            "moduleName": "OMCSBoots",
+            "objc_name": "memberId",
+            "declAttributes": [
+              "ObjC",
+              "Custom",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(im)memberId",
+                "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC8memberIdSSSgvg",
+                "moduleName": "OMCSBoots",
+                "objc_name": "memberId",
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "showName",
+            "printedName": "showName",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:9OMCSBoots17SpeakerVideoPanelC8showNameSSSgvp",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC8showNameSSSgvp",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "Custom",
+              "HasInitialValue",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:9OMCSBoots17SpeakerVideoPanelC8showNameSSSgvg",
+                "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC8showNameSSSgvg",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "initialize",
+            "printedName": "initialize(memberId:showName:userHeaderImage:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UIKit.UIImage?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIImage",
+                    "printedName": "UIKit.UIImage",
+                    "usr": "c:objc(cs)UIImage"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9OMCSBoots17SpeakerVideoPanelC10initialize8memberId8showName15userHeaderImageySS_SSSo7UIImageCSgtF",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC10initialize8memberId8showName15userHeaderImageySS_SSSo7UIImageCSgtF",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "Custom",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "switchOnCameraVideo",
+            "printedName": "switchOnCameraVideo(videoView:cameraSize:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MTKView",
+                "printedName": "MetalKit.MTKView",
+                "usr": "c:objc(cs)MTKView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(im)switchOnCameraVideo:cameraSize:",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC014switchOnCameraC09videoView10cameraSizeySo7MTKViewC_So6CGSizeVtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "switchOnCameraVideo:cameraSize:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "switchOffCameraVideo",
+            "printedName": "switchOffCameraVideo()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(im)switchOffCameraVideo",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC015switchOffCameraC0yyF",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "changeMicrophoneStatus",
+            "printedName": "changeMicrophoneStatus(muteFlag:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(im)changeMicrophoneStatus:",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC22changeMicrophoneStatus8muteFlagySb_tF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "changeMicrophoneStatus:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(frame:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SpeakerVideoPanel",
+                "printedName": "OMCSBoots.SpeakerVideoPanel",
+                "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(im)initWithFrame:",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC5frameACSo6CGRectV_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithFrame:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.SpeakerVideoPanel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SpeakerVideoPanel",
+                    "printedName": "OMCSBoots.SpeakerVideoPanel",
+                    "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel(im)initWithCoder:",
+            "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC5coderACSgSo7NSCoderC_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithCoder:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Required"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel",
+        "mangledName": "$s9OMCSBoots17SpeakerVideoPanelC",
+        "moduleName": "OMCSBoots",
+        "isOpen": true,
+        "declAttributes": [
+          "Custom",
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)UIView",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "ISpeakerPanel",
+            "printedName": "ISpeakerPanel",
+            "usr": "c:@M@OMCSBoots@objc(pl)ISpeakerPanel",
+            "mangledName": "$s9OMCSBoots13ISpeakerPanelP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "__DefaultCustomPlaygroundQuickLookable",
+            "printedName": "__DefaultCustomPlaygroundQuickLookable",
+            "usr": "s:s38__DefaultCustomPlaygroundQuickLookableP",
+            "mangledName": "$ss38__DefaultCustomPlaygroundQuickLookableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ConstraintRelatableTarget",
+            "printedName": "ConstraintRelatableTarget",
+            "usr": "s:7SnapKit25ConstraintRelatableTargetP",
+            "mangledName": "$s7SnapKit25ConstraintRelatableTargetP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LayoutConstraintItem",
+            "printedName": "LayoutConstraintItem",
+            "usr": "s:7SnapKit20LayoutConstraintItemP",
+            "mangledName": "$s7SnapKit20LayoutConstraintItemP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "MetalKit",
+        "printedName": "MetalKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FullRemoteDesktopViewController",
+        "printedName": "FullRemoteDesktopViewController",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "memberId",
+            "printedName": "memberId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(py)memberId",
+            "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8memberIdSSSgvp",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "HasInitialValue",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)memberId",
+                "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8memberIdSSSgvg",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)setMemberId:",
+                "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8memberIdSSSgvs",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:9OMCSBoots31FullRemoteDesktopViewControllerC8memberIdSSSgvM",
+                "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8memberIdSSSgvM",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "viewDidLoad",
+            "printedName": "viewDidLoad()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)viewDidLoad",
+            "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC11viewDidLoadyyF",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "objc_name": "viewDidLoad",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Override",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "attachDesktopView",
+            "printedName": "attachDesktopView(desktopView:desktopResolution:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MTKView",
+                "printedName": "MetalKit.MTKView",
+                "usr": "c:objc(cs)MTKView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)attachDesktopView:desktopResolution:",
+            "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC06attachdE007desktopE00H10ResolutionySo7MTKViewC_So6CGSizeVtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "attachDesktopView:desktopResolution:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "delegate",
+            "printedName": "delegate",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "WeakStorage",
+                "printedName": "OMCSBoots.FullRemoteDesktopViewControllerDelegate?"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(py)delegate",
+            "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8delegateAA0bcdeF8Delegate_pSgvp",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "HasInitialValue",
+              "Custom",
+              "HasStorage",
+              "ReferenceOwnership",
+              "AccessControl",
+              "ObjC"
+            ],
+            "ownership": 1,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OMCSBoots.FullRemoteDesktopViewControllerDelegate?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FullRemoteDesktopViewControllerDelegate",
+                        "printedName": "OMCSBoots.FullRemoteDesktopViewControllerDelegate",
+                        "usr": "c:@M@OMCSBoots@objc(pl)FullRemoteDesktopViewControllerDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)delegate",
+                "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8delegateAA0bcdeF8Delegate_pSgvg",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OMCSBoots.FullRemoteDesktopViewControllerDelegate?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FullRemoteDesktopViewControllerDelegate",
+                        "printedName": "OMCSBoots.FullRemoteDesktopViewControllerDelegate",
+                        "usr": "c:@M@OMCSBoots@objc(pl)FullRemoteDesktopViewControllerDelegate"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)setDelegate:",
+                "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8delegateAA0bcdeF8Delegate_pSgvs",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:9OMCSBoots31FullRemoteDesktopViewControllerC8delegateAA0bcdeF8Delegate_pSgvM",
+                "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC8delegateAA0bcdeF8Delegate_pSgvM",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(nibName:bundle:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FullRemoteDesktopViewController",
+                "printedName": "OMCSBoots.FullRemoteDesktopViewController",
+                "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Bundle?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bundle",
+                    "printedName": "Foundation.Bundle",
+                    "usr": "c:objc(cs)NSBundle"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)initWithNibName:bundle:",
+            "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC7nibName6bundleACSSSg_So8NSBundleCSgtcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithNibName:bundle:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.FullRemoteDesktopViewController?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FullRemoteDesktopViewController",
+                    "printedName": "OMCSBoots.FullRemoteDesktopViewController",
+                    "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController(im)initWithCoder:",
+            "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC5coderACSgSo7NSCoderC_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithCoder:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Required"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController",
+        "mangledName": "$s9OMCSBoots31FullRemoteDesktopViewControllerC",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "Custom",
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)UIViewController",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "UIKit.UIViewController",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FullRemoteDesktopViewControllerDelegate",
+        "printedName": "FullRemoteDesktopViewControllerDelegate",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "fullRemoteDesktopViewControllerDismissed",
+            "printedName": "fullRemoteDesktopViewControllerDismissed(remoteDesktopView:memberId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MTKView",
+                "printedName": "MetalKit.MTKView",
+                "usr": "c:objc(cs)MTKView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)FullRemoteDesktopViewControllerDelegate(im)fullRemoteDesktopViewControllerDismissedWithRemoteDesktopView:memberId:",
+            "mangledName": "$s9OMCSBoots39FullRemoteDesktopViewControllerDelegateP04fullcdeF9Dismissed06remotedE08memberIdySo7MTKViewC_SStF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.FullRemoteDesktopViewControllerDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.FullRemoteDesktopViewControllerDelegate>",
+            "protocolReq": true,
+            "objc_name": "fullRemoteDesktopViewControllerDismissedWithRemoteDesktopView:memberId:",
+            "declAttributes": [
+              "Optional",
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "resetScaleButtonTouched",
+            "printedName": "resetScaleButtonTouched()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)FullRemoteDesktopViewControllerDelegate(im)resetScaleButtonTouched",
+            "mangledName": "$s9OMCSBoots39FullRemoteDesktopViewControllerDelegateP23resetScaleButtonTouchedyyF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.FullRemoteDesktopViewControllerDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.FullRemoteDesktopViewControllerDelegate>",
+            "protocolReq": true,
+            "declAttributes": [
+              "Optional",
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "tryToOperateRemoteDesktop",
+            "printedName": "tryToOperateRemoteDesktop()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)FullRemoteDesktopViewControllerDelegate(im)tryToOperateRemoteDesktop",
+            "mangledName": "$s9OMCSBoots39FullRemoteDesktopViewControllerDelegateP012tryToOperatecD0SbyF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.FullRemoteDesktopViewControllerDelegate>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.FullRemoteDesktopViewControllerDelegate>",
+            "protocolReq": true,
+            "declAttributes": [
+              "Optional",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "c:@M@OMCSBoots@objc(pl)FullRemoteDesktopViewControllerDelegate",
+        "mangledName": "$s9OMCSBoots39FullRemoteDesktopViewControllerDelegateP",
+        "moduleName": "OMCSBoots",
+        "genericSig": "<τ_0_0 : AnyObject>",
+        "sugared_genericSig": "<Self : AnyObject>",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ISpeakerPanel",
+        "printedName": "ISpeakerPanel",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "memberId",
+            "printedName": "memberId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(pl)ISpeakerPanel(py)memberId",
+            "mangledName": "$s9OMCSBoots13ISpeakerPanelP8memberIdSSSgvp",
+            "moduleName": "OMCSBoots",
+            "protocolReq": true,
+            "declAttributes": [
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(pl)ISpeakerPanel(im)memberId",
+                "mangledName": "$s9OMCSBoots13ISpeakerPanelP8memberIdSSSgvg",
+                "moduleName": "OMCSBoots",
+                "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.ISpeakerPanel>",
+                "sugared_genericSig": "<Self where Self : OMCSBoots.ISpeakerPanel>",
+                "protocolReq": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "reqNewWitnessTableEntry": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "c:@M@OMCSBoots@objc(pl)ISpeakerPanel",
+        "mangledName": "$s9OMCSBoots13ISpeakerPanelP",
+        "moduleName": "OMCSBoots",
+        "genericSig": "<τ_0_0 : AnyObject>",
+        "sugared_genericSig": "<Self : AnyObject>",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "IMemberNameGetter",
+        "printedName": "IMemberNameGetter",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "getMemberName",
+            "printedName": "getMemberName(memberId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)IMemberNameGetter(im)getMemberName:",
+            "mangledName": "$s9OMCSBoots17IMemberNameGetterP09getMemberC08memberIdS2S_tF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.IMemberNameGetter>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.IMemberNameGetter>",
+            "protocolReq": true,
+            "objc_name": "getMemberName:",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getHeaderImage",
+            "printedName": "getHeaderImage(memberId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "UIKit.UIImage?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UIImage",
+                    "printedName": "UIKit.UIImage",
+                    "usr": "c:objc(cs)UIImage"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(pl)IMemberNameGetter(im)getHeaderImage:",
+            "mangledName": "$s9OMCSBoots17IMemberNameGetterP14getHeaderImage8memberIdSo7UIImageCSgSS_tF",
+            "moduleName": "OMCSBoots",
+            "genericSig": "<τ_0_0 where τ_0_0 : OMCSBoots.IMemberNameGetter>",
+            "sugared_genericSig": "<Self where Self : OMCSBoots.IMemberNameGetter>",
+            "protocolReq": true,
+            "objc_name": "getHeaderImage:",
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "c:@M@OMCSBoots@objc(pl)IMemberNameGetter",
+        "mangledName": "$s9OMCSBoots17IMemberNameGetterP",
+        "moduleName": "OMCSBoots",
+        "genericSig": "<τ_0_0 : AnyObject>",
+        "sugared_genericSig": "<Self : AnyObject>",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "CoreGraphics",
+        "printedName": "CoreGraphics",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "OMCSBootsUtility",
+        "printedName": "OMCSBootsUtility",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "screenBound",
+            "printedName": "screenBound",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility(cpy)screenBound",
+            "mangledName": "$s9OMCSBoots0A7UtilityC11screenBoundSo6CGSizeVvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGSize",
+                    "printedName": "CoreFoundation.CGSize",
+                    "usr": "c:@S@CGSize"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility(cm)screenBound",
+                "mangledName": "$s9OMCSBoots0A7UtilityC11screenBoundSo6CGSizeVvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "tabbarHeight",
+            "printedName": "tabbarHeight",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CGFloat",
+                "printedName": "CoreGraphics.CGFloat",
+                "usr": "s:14CoreFoundation7CGFloatV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility(cpy)tabbarHeight",
+            "mangledName": "$s9OMCSBoots0A7UtilityC12tabbarHeight12CoreGraphics7CGFloatVvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CGFloat",
+                    "printedName": "CoreGraphics.CGFloat",
+                    "usr": "s:14CoreFoundation7CGFloatV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility(cm)tabbarHeight",
+                "mangledName": "$s9OMCSBoots0A7UtilityC12tabbarHeight12CoreGraphics7CGFloatVvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "isIphoneXOrLonger",
+            "printedName": "isIphoneXOrLonger",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility(cpy)isIphoneXOrLonger",
+            "mangledName": "$s9OMCSBoots0A7UtilityC17isIphoneXOrLongerSbvpZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "ObjC"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility(cm)isIphoneXOrLonger",
+                "mangledName": "$s9OMCSBoots0A7UtilityC17isIphoneXOrLongerSbvgZ",
+                "moduleName": "OMCSBoots",
+                "static": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OMCSBootsUtility",
+                "printedName": "OMCSBoots.OMCSBootsUtility",
+                "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility(im)init",
+            "mangledName": "$s9OMCSBoots0A7UtilityCACycfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)OMCSBootsUtility",
+        "mangledName": "$s9OMCSBoots0A7UtilityC",
+        "moduleName": "OMCSBoots",
+        "isOpen": true,
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "MetalKit",
+        "printedName": "MetalKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "Toast_Swift",
+        "printedName": "Toast_Swift",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "MultiVideoChatContainerCell",
+        "printedName": "MultiVideoChatContainerCell",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "setSpeakVideoModel",
+            "printedName": "setSpeakVideoModel(panel:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SpeakerVideoPanel",
+                "printedName": "OMCSBoots.SpeakerVideoPanel",
+                "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9OMCSBoots27MultiVideoChatContainerCellC08setSpeakC5Model5panelyAA07SpeakerC5PanelC_tF",
+            "mangledName": "$s9OMCSBoots27MultiVideoChatContainerCellC08setSpeakC5Model5panelyAA07SpeakerC5PanelC_tF",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "Custom",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(frame:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "MultiVideoChatContainerCell",
+                "printedName": "OMCSBoots.MultiVideoChatContainerCell",
+                "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainerCell"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainerCell(im)initWithFrame:",
+            "mangledName": "$s9OMCSBoots27MultiVideoChatContainerCellC5frameACSo6CGRectV_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithFrame:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.MultiVideoChatContainerCell?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "MultiVideoChatContainerCell",
+                    "printedName": "OMCSBoots.MultiVideoChatContainerCell",
+                    "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainerCell"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainerCell(im)initWithCoder:",
+            "mangledName": "$s9OMCSBoots27MultiVideoChatContainerCellC5coderACSgSo7NSCoderC_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithCoder:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Required"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainerCell",
+        "mangledName": "$s9OMCSBoots27MultiVideoChatContainerCellC",
+        "moduleName": "OMCSBoots",
+        "isOpen": true,
+        "declAttributes": [
+          "Custom",
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)UICollectionViewCell",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "UIKit.UICollectionViewCell",
+          "UIKit.UICollectionReusableView",
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "__DefaultCustomPlaygroundQuickLookable",
+            "printedName": "__DefaultCustomPlaygroundQuickLookable",
+            "usr": "s:s38__DefaultCustomPlaygroundQuickLookableP",
+            "mangledName": "$ss38__DefaultCustomPlaygroundQuickLookableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ConstraintRelatableTarget",
+            "printedName": "ConstraintRelatableTarget",
+            "usr": "s:7SnapKit25ConstraintRelatableTargetP",
+            "mangledName": "$s7SnapKit25ConstraintRelatableTargetP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LayoutConstraintItem",
+            "printedName": "LayoutConstraintItem",
+            "usr": "s:7SnapKit20LayoutConstraintItemP",
+            "mangledName": "$s7SnapKit20LayoutConstraintItemP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "MultiVideoChatContainer",
+        "printedName": "MultiVideoChatContainer",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "collectionView",
+            "printedName": "collectionView(_:numberOfItemsInSection:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UICollectionView",
+                "printedName": "UIKit.UICollectionView",
+                "usr": "c:objc(cs)UICollectionView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)collectionView:numberOfItemsInSection:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC14collectionView_22numberOfItemsInSectionSiSo012UICollectionG0C_SitF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "collectionView:numberOfItemsInSection:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "collectionView",
+            "printedName": "collectionView(_:cellForItemAt:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UICollectionViewCell",
+                "printedName": "UIKit.UICollectionViewCell",
+                "usr": "c:objc(cs)UICollectionViewCell"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UICollectionView",
+                "printedName": "UIKit.UICollectionView",
+                "usr": "c:objc(cs)UICollectionView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexPath",
+                "printedName": "Foundation.IndexPath",
+                "usr": "s:10Foundation9IndexPathV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)collectionView:cellForItemAtIndexPath:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC14collectionView_13cellForItemAtSo012UICollectionG4CellCSo0lG0C_10Foundation9IndexPathVtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "collectionView:cellForItemAtIndexPath:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(frame:collectionViewLayout:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "MultiVideoChatContainer",
+                "printedName": "OMCSBoots.MultiVideoChatContainer",
+                "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UICollectionViewLayout",
+                "printedName": "UIKit.UICollectionViewLayout",
+                "usr": "c:objc(cs)UICollectionViewLayout"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)initWithFrame:collectionViewLayout:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC5frame20collectionViewLayoutACSo6CGRectV_So012UICollectionhI0Ctcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "objc_name": "initWithFrame:collectionViewLayout:",
+            "declAttributes": [
+              "Dynamic",
+              "Custom",
+              "Override",
+              "AccessControl",
+              "ObjC"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.MultiVideoChatContainer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "MultiVideoChatContainer",
+                    "printedName": "OMCSBoots.MultiVideoChatContainer",
+                    "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)initWithCoder:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC5coderACSgSo7NSCoderC_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "objc_name": "initWithCoder:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "AccessControl",
+              "Required"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "mySpeakPanel",
+            "printedName": "mySpeakPanel()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.SpeakerVideoPanel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SpeakerVideoPanel",
+                    "printedName": "OMCSBoots.SpeakerVideoPanel",
+                    "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)mySpeakPanel",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC12mySpeakPanelAA07SpeakercH0CSgyF",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "muteMyMicrophone",
+            "printedName": "muteMyMicrophone(muteValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)muteMyMicrophone:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC16muteMyMicrophone0F5ValueySb_tF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "muteMyMicrophone:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handleRejectResponse",
+            "printedName": "handleRejectResponse(souruceUserId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)handleRejectResponse:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC20handleRejectResponse13souruceUserIdySS_tF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "handleRejectResponse:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "switchMyLocalCamera",
+            "printedName": "switchMyLocalCamera(onInd:myCameraVideoView:myCameraSize:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "MetalKit.MTKView?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "MTKView",
+                    "printedName": "MetalKit.MTKView",
+                    "usr": "c:objc(cs)MTKView"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)switchMyLocalCamera:myCameraVideoView:myCameraSize:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC19switchMyLocalCamera5onInd02myiC4View0lI4SizeySb_So7MTKViewCSgSo6CGSizeVtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "switchMyLocalCamera:myCameraVideoView:myCameraSize:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getSpeakPanelByIndex",
+            "printedName": "getSpeakPanelByIndex(index:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.SpeakerVideoPanel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SpeakerVideoPanel",
+                    "printedName": "OMCSBoots.SpeakerVideoPanel",
+                    "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)getSpeakPanelByIndex:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC20getSpeakPanelByIndex5indexAA07SpeakercH0CSgSi_tF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "getSpeakPanelByIndex:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "getSpeakPanelByUserId",
+            "printedName": "getSpeakPanelByUserId(userId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.SpeakerVideoPanel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SpeakerVideoPanel",
+                    "printedName": "OMCSBoots.SpeakerVideoPanel",
+                    "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)getSpeakPanelByUserId:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC21getSpeakPanelByUserId04userK0AA07SpeakercH0CSgSS_tF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "getSpeakPanelByUserId:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setUserCameraVideoView",
+            "printedName": "setUserCameraVideoView(userId:videoOpenFlag:cameraVideoView:cameraSize:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "MetalKit.MTKView?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "MTKView",
+                    "printedName": "MetalKit.MTKView",
+                    "usr": "c:objc(cs)MTKView"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)setUserCameraVideoViewById:videoOpenFlag:cameraVideoView:cameraSize:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC013setUserCameraC4View6userId13videoOpenFlag06cameracI00O4SizeySS_SbSo7MTKViewCSgSo6CGSizeVtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "setUserCameraVideoViewById:videoOpenFlag:cameraVideoView:cameraSize:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setUserMicrophoneMuteStatus",
+            "printedName": "setUserMicrophoneMuteStatus(userId:muteFlag:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)setUserMicrophoneMuteStatus:muteFlag:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC27setUserMicrophoneMuteStatus6userId8muteFlagySS_SbtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "setUserMicrophoneMuteStatus:muteFlag:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "initialize",
+            "printedName": "initialize(chatGroupId:myUserId:hostUserId:nameGetter:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ImplicitlyUnwrappedOptional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ImplicitlyUnwrappedOptional",
+                "printedName": "OMCSBoots.IMemberNameGetter?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IMemberNameGetter",
+                    "printedName": "OMCSBoots.IMemberNameGetter",
+                    "usr": "c:@M@OMCSBoots@objc(pl)IMemberNameGetter"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)initialize:myUserId:hostUserId:nameGetter:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC10initialize11chatGroupId06myUserI004hostkI010nameGetterySSSg_SSAiA011IMemberNameN0_pSgtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "initialize:myUserId:hostUserId:nameGetter:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hostSpeakPanel",
+            "printedName": "hostSpeakPanel()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.SpeakerVideoPanel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SpeakerVideoPanel",
+                    "printedName": "OMCSBoots.SpeakerVideoPanel",
+                    "usr": "c:@M@OMCSBoots@objc(cs)SpeakerVideoPanel"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)hostSpeakPanel",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC14hostSpeakPanelAA07SpeakercH0CSgyF",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removedExitedMember",
+            "printedName": "removedExitedMember(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:9OMCSBoots23MultiVideoChatContainerC19removedExitedMemberyySSF",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC19removedExitedMemberyySSF",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "Custom",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "addJoinedMember",
+            "printedName": "addJoinedMember(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer(im)addJoinedMember:",
+            "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC15addJoinedMemberyySSF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "addJoinedMember:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)MultiVideoChatContainer",
+        "mangledName": "$s9OMCSBoots23MultiVideoChatContainerC",
+        "moduleName": "OMCSBoots",
+        "isOpen": true,
+        "declAttributes": [
+          "Custom",
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)UICollectionView",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "UIKit.UICollectionView",
+          "UIKit.UIScrollView",
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "__DefaultCustomPlaygroundQuickLookable",
+            "printedName": "__DefaultCustomPlaygroundQuickLookable",
+            "usr": "s:s38__DefaultCustomPlaygroundQuickLookableP",
+            "mangledName": "$ss38__DefaultCustomPlaygroundQuickLookableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ConstraintRelatableTarget",
+            "printedName": "ConstraintRelatableTarget",
+            "usr": "s:7SnapKit25ConstraintRelatableTargetP",
+            "mangledName": "$s7SnapKit25ConstraintRelatableTargetP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LayoutConstraintItem",
+            "printedName": "LayoutConstraintItem",
+            "usr": "s:7SnapKit20LayoutConstraintItemP",
+            "mangledName": "$s7SnapKit20LayoutConstraintItemP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "MetalKit",
+        "printedName": "MetalKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "Import",
+        "name": "SnapKit",
+        "printedName": "SnapKit",
+        "declKind": "Import",
+        "moduleName": "OMCSBoots"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "DesktopView",
+        "printedName": "DesktopView",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "fullDesktopShowingFlag",
+            "printedName": "fullDesktopShowingFlag",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(py)fullDesktopShowingFlag",
+            "mangledName": "$s9OMCSBoots11DesktopViewC04fullB11ShowingFlagSbvp",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "HasInitialValue",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)fullDesktopShowingFlag",
+                "mangledName": "$s9OMCSBoots11DesktopViewC04fullB11ShowingFlagSbvg",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)setFullDesktopShowingFlag:",
+                "mangledName": "$s9OMCSBoots11DesktopViewC04fullB11ShowingFlagSbvs",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:9OMCSBoots11DesktopViewC04fullB11ShowingFlagSbvM",
+                "mangledName": "$s9OMCSBoots11DesktopViewC04fullB11ShowingFlagSbvM",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "fullRemoteDesktopViewController",
+            "printedName": "fullRemoteDesktopViewController",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.FullRemoteDesktopViewController?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FullRemoteDesktopViewController",
+                    "printedName": "OMCSBoots.FullRemoteDesktopViewController",
+                    "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(py)fullRemoteDesktopViewController",
+            "mangledName": "$s9OMCSBoots11DesktopViewC010fullRemotebC10ControllerAA04FullebcF0CSgvp",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "HasInitialValue",
+              "Custom",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OMCSBoots.FullRemoteDesktopViewController?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FullRemoteDesktopViewController",
+                        "printedName": "OMCSBoots.FullRemoteDesktopViewController",
+                        "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)fullRemoteDesktopViewController",
+                "mangledName": "$s9OMCSBoots11DesktopViewC010fullRemotebC10ControllerAA04FullebcF0CSgvg",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "OMCSBoots.FullRemoteDesktopViewController?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FullRemoteDesktopViewController",
+                        "printedName": "OMCSBoots.FullRemoteDesktopViewController",
+                        "usr": "c:@M@OMCSBoots@objc(cs)FullRemoteDesktopViewController"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)setFullRemoteDesktopViewController:",
+                "mangledName": "$s9OMCSBoots11DesktopViewC010fullRemotebC10ControllerAA04FullebcF0CSgvs",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:9OMCSBoots11DesktopViewC010fullRemotebC10ControllerAA04FullebcF0CSgvM",
+                "mangledName": "$s9OMCSBoots11DesktopViewC010fullRemotebC10ControllerAA04FullebcF0CSgvM",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "destUserId",
+            "printedName": "destUserId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ImplicitlyUnwrappedOptional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(py)destUserId",
+            "mangledName": "$s9OMCSBoots11DesktopViewC10destUserIdSSSgvp",
+            "moduleName": "OMCSBoots",
+            "declAttributes": [
+              "HasInitialValue",
+              "Custom",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ImplicitlyUnwrappedOptional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)destUserId",
+                "mangledName": "$s9OMCSBoots11DesktopViewC10destUserIdSSSgvg",
+                "moduleName": "OMCSBoots",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "attachRemoteDesktopView",
+            "printedName": "attachRemoteDesktopView(userId:remoteDesktopView:desktopResolution:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "MTKView",
+                "printedName": "MetalKit.MTKView",
+                "usr": "c:objc(cs)MTKView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGSize",
+                "printedName": "CoreFoundation.CGSize",
+                "usr": "c:@S@CGSize"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)attachRemoteDesktopView:remoteDesktopView:desktopResolution:",
+            "mangledName": "$s9OMCSBoots11DesktopViewC012attachRemotebC06userId06remotebC017desktopResolutionySS_So7MTKViewCSo6CGSizeVtF",
+            "moduleName": "OMCSBoots",
+            "objc_name": "attachRemoteDesktopView:remoteDesktopView:desktopResolution:",
+            "declAttributes": [
+              "Custom",
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(frame:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DesktopView",
+                "printedName": "OMCSBoots.DesktopView",
+                "usr": "c:@M@OMCSBoots@objc(cs)DesktopView"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CGRect",
+                "printedName": "CoreFoundation.CGRect",
+                "usr": "c:@S@CGRect"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)initWithFrame:",
+            "mangledName": "$s9OMCSBoots11DesktopViewC5frameACSo6CGRectV_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithFrame:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "OMCSBoots.DesktopView?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DesktopView",
+                    "printedName": "OMCSBoots.DesktopView",
+                    "usr": "c:@M@OMCSBoots@objc(cs)DesktopView"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@OMCSBoots@objc(cs)DesktopView(im)initWithCoder:",
+            "mangledName": "$s9OMCSBoots11DesktopViewC5coderACSgSo7NSCoderC_tcfc",
+            "moduleName": "OMCSBoots",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "initWithCoder:",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Custom",
+              "Required"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@OMCSBoots@objc(cs)DesktopView",
+        "mangledName": "$s9OMCSBoots11DesktopViewC",
+        "moduleName": "OMCSBoots",
+        "declAttributes": [
+          "Custom",
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)UIView",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "UIKit.UIView",
+          "UIKit.UIResponder",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "__DefaultCustomPlaygroundQuickLookable",
+            "printedName": "__DefaultCustomPlaygroundQuickLookable",
+            "usr": "s:s38__DefaultCustomPlaygroundQuickLookableP",
+            "mangledName": "$ss38__DefaultCustomPlaygroundQuickLookableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "ConstraintRelatableTarget",
+            "printedName": "ConstraintRelatableTarget",
+            "usr": "s:7SnapKit25ConstraintRelatableTargetP",
+            "mangledName": "$s7SnapKit25ConstraintRelatableTargetP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LayoutConstraintItem",
+            "printedName": "LayoutConstraintItem",
+            "usr": "s:7SnapKit20LayoutConstraintItemP",
+            "mangledName": "$s7SnapKit20LayoutConstraintItemP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "DispatchQueue",
+        "printedName": "DispatchQueue",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "runningInOMCSMainQueue",
+            "printedName": "runningInOMCSMainQueue(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So17OS_dispatch_queueC9OMCSBootsE22runningInOMCSMainQueueyyyycFZ",
+            "mangledName": "$sSo17OS_dispatch_queueC9OMCSBootsE22runningInOMCSMainQueueyyyycFZ",
+            "moduleName": "OMCSBoots",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)OS_dispatch_queue",
+        "moduleName": "Dispatch",
+        "isOpen": true,
+        "objc_name": "OS_dispatch_queue",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)OS_dispatch_object",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "Dispatch.DispatchObject",
+          "os_object.OS_object",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Scheduler",
+            "printedName": "Scheduler",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "SchedulerTimeType",
+                "printedName": "SchedulerTimeType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SchedulerTimeType",
+                    "printedName": "Dispatch.DispatchQueue.SchedulerTimeType",
+                    "usr": "s:So17OS_dispatch_queueC8DispatchE17SchedulerTimeTypeV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SchedulerOptions",
+                "printedName": "SchedulerOptions",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SchedulerOptions",
+                    "printedName": "Dispatch.DispatchQueue.SchedulerOptions",
+                    "usr": "s:So17OS_dispatch_queueC8DispatchE16SchedulerOptionsV"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:7Combine9SchedulerP",
+            "mangledName": "$s7Combine9SchedulerP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/SpeakerVideoPanel.swift",
+      "kind": "StringLiteral",
+      "offset": 1815,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/FullRemoteDesktopViewController.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3321,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/OMCSBootsUtility.swift",
+      "kind": "StringLiteral",
+      "offset": 317,
+      "length": 16,
+      "value": "\"Oray.OMCSBoots\""
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/OMCSBootsUtility.swift",
+      "kind": "StringLiteral",
+      "offset": 411,
+      "length": 18,
+      "value": "\"OMCSBoots.bundle\""
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/OMCSBootsUtility.swift",
+      "kind": "StringLiteral",
+      "offset": 439,
+      "length": 2,
+      "value": "\"\""
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/MultiVideoChatContainer.swift",
+      "kind": "IntegerLiteral",
+      "offset": 6358,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/MultiVideoChatContainer.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6395,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/MultiVideoChatContainer.swift",
+      "kind": "Array",
+      "offset": 6561,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/MultiVideoChatContainer.swift",
+      "kind": "StringLiteral",
+      "offset": 7394,
+      "length": 28,
+      "value": "\"speakerVideoCellIdentifier\""
+    },
+    {
+      "filePath": "\/Users\/lawrencezhang\/Documents\/Projects\/OrayProjects\/OMCSBoots\/OMCSBoots\/DesktopView.swift",
+      "kind": "BooleanLiteral",
+      "offset": 305,
+      "length": 5,
+      "value": "false"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:GGTalk/GGTalk.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:GGTalkGUI/GGTalkGUI.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Podfile">
+   </FileRef>
+   <FileRef
+      location = "group:TalkCommon/TalkCommon.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:TalkBase/TalkBase.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Pods/Pods.xcodeproj">
+   </FileRef>
+</Workspace>

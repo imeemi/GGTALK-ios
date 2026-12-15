@@ -1,0 +1,11 @@
+framework module OMCSBoots {
+  umbrella header "OMCSBoots.h"
+
+  export *
+  module * { export * }
+}
+
+module OMCSBoots.Swift {
+  header "OMCSBoots-Swift.h"
+  requires objc
+}

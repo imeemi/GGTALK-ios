@@ -1,0 +1,11 @@
+framework module TalkBase {
+  umbrella header "TalkBase.h"
+
+  export *
+  module * { export * }
+}
+
+module TalkBase.Swift {
+    header "TalkBase-Swift.h"
+    requires objc
+}

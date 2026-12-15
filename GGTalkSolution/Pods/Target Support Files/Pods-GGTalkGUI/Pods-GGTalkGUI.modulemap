@@ -1,0 +1,6 @@
+framework module Pods_GGTalkGUI {
+  umbrella header "Pods-GGTalkGUI-umbrella.h"
+
+  export *
+  module * { export * }
+}

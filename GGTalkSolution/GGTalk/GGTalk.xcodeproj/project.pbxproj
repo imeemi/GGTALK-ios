@@ -1,0 +1,1482 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 52;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		10248E18237BB2150081D3DE /* ForgetPwdViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 10248E17237BB2150081D3DE /* ForgetPwdViewController.m */; };
+		103B285123683F13000E10EE /* UpdateNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 103B285023683F13000E10EE /* UpdateNameViewController.m */; };
+		103B285423691724000E10EE /* UpdateSignNameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 103B285323691724000E10EE /* UpdateSignNameViewController.m */; };
+		1066C8D923759A72004503D8 /* FindFirendViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1066C8D823759A72004503D8 /* FindFirendViewController.m */; };
+		108420A2236A8BAF00239BA9 /* UpdateData4TextViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 108420A1236A8BAF00239BA9 /* UpdateData4TextViewController.m */; };
+		108449372386748B005235B9 /* DissolutionGroupViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 108449362386748B005235B9 /* DissolutionGroupViewController.m */; };
+		1085BD7B2384C30700867E32 /* ChangePhoneViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1085BD7A2384C30700867E32 /* ChangePhoneViewController.m */; };
+		10BAE6DA2376A3F300E734E5 /* ApplyFriendViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 10BAE6D92376A3F200E734E5 /* ApplyFriendViewController.m */; };
+		10C069EF236FFA23001FBB75 /* ChooseGroupTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 10C069EE236FFA23001FBB75 /* ChooseGroupTableViewController.m */; };
+		2100CCF520736C7E00C060D2 /* UIViewController+RESideMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 2100CCF020736C7D00C060D2 /* UIViewController+RESideMenu.m */; };
+		2100CCF620736C7E00C060D2 /* RECommonFunctions.m in Sources */ = {isa = PBXBuildFile; fileRef = 2100CCF120736C7D00C060D2 /* RECommonFunctions.m */; };
+		2100CCF720736C7E00C060D2 /* RESideMenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 2100CCF220736C7E00C060D2 /* RESideMenu.m */; };
+		2100CCFA20736C9D00C060D2 /* LeftMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2100CCF920736C9D00C060D2 /* LeftMenuViewController.m */; };
+		2101C9B420B46A9900AF38A2 /* SearchViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2101C9B320B46A9900AF38A2 /* SearchViewController.m */; };
+		2108E21E2250C4FF0043520B /* MediaCommunicationChatViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2108E21D2250C4FF0043520B /* MediaCommunicationChatViewController.m */; };
+		210B3476216D1AB600D32CE5 /* Photos.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 210B3474216D1A9000D32CE5 /* Photos.framework */; };
+		210B3477216D1ADD00D32CE5 /* AssetsLibrary.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 210B3472216D1A6900D32CE5 /* AssetsLibrary.framework */; };
+		21102A1026ADCF0000B4B83C /* TalkCommon.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 21102A0D26ADCEE900B4B83C /* TalkCommon.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		211C69AA21A5D4CE0078227B /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 211C69A921A5D4CE0078227B /* Accelerate.framework */; };
+		211C69AC21A5D5160078227B /* VideoToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 211C69AB21A5D5160078227B /* VideoToolbox.framework */; };
+		211C6FD026FA188000695809 /* FriendChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 211C6FCF26FA188000695809 /* FriendChatViewController.swift */; };
+		21213EE320ADD77F003EC26B /* ModifyPasswordViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21213EE220ADD77F003EC26B /* ModifyPasswordViewController.m */; };
+		2125DC52268B5FB7002D4A97 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2125DC50268B5FB6002D4A97 /* Metal.framework */; };
+		2125DC53268B5FB7002D4A97 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2125DC51268B5FB6002D4A97 /* MetalKit.framework */; };
+		2125DC55268B5FC4002D4A97 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2125DC54268B5FC4002D4A97 /* CoreGraphics.framework */; };
+		213FBCAF209795FD00B8F4E1 /* XPModalAnimatedTransitioning.m in Sources */ = {isa = PBXBuildFile; fileRef = 213FBCA4209795FC00B8F4E1 /* XPModalAnimatedTransitioning.m */; };
+		213FBCB0209795FD00B8F4E1 /* XPModalPercentDrivenInteractiveTransition.m in Sources */ = {isa = PBXBuildFile; fileRef = 213FBCA6209795FC00B8F4E1 /* XPModalPercentDrivenInteractiveTransition.m */; };
+		213FBCB1209795FD00B8F4E1 /* XPModalTransitioningDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 213FBCA7209795FC00B8F4E1 /* XPModalTransitioningDelegate.m */; };
+		213FBCB2209795FD00B8F4E1 /* UIViewController+XPModal.m in Sources */ = {isa = PBXBuildFile; fileRef = 213FBCAA209795FC00B8F4E1 /* UIViewController+XPModal.m */; };
+		213FBCB3209795FD00B8F4E1 /* XPModalPresentationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 213FBCAC209795FC00B8F4E1 /* XPModalPresentationController.m */; };
+		213FBCB4209795FD00B8F4E1 /* XPModalConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = 213FBCAD209795FD00B8F4E1 /* XPModalConfiguration.m */; };
+		213FBCB72097A05500B8F4E1 /* ModifyUserCommentViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 213FBCB62097A05500B8F4E1 /* ModifyUserCommentViewController.m */; };
+		2144E65523379F8E00521B2A /* AddFriendRequestViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2144E65423379F8E00521B2A /* AddFriendRequestViewController.m */; };
+		2144E65B233806AF00521B2A /* UIButton(Badge).m in Sources */ = {isa = PBXBuildFile; fileRef = 2144E65A233806AF00521B2A /* UIButton(Badge).m */; };
+		214E814F1ECB644800D7662A /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 214E814E1ECB644800D7662A /* CoreData.framework */; };
+		2153CDD01FE16D5700674299 /* Event2ChatFormBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 2153CDCF1FE16D5700674299 /* Event2ChatFormBridge.m */; };
+		21573F321FC317440090D02F /* DefaultLastWorsComputer.m in Sources */ = {isa = PBXBuildFile; fileRef = 21573F311FC317440090D02F /* DefaultLastWorsComputer.m */; };
+		2157EFEC1FD1575D00AC77E5 /* Event2ListViewBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 2157EFEB1FD1575D00AC77E5 /* Event2ListViewBridge.m */; };
+		215B3E2725860FC0006950A1 /* GroupMemberVideoChatSelectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 215B3E2625860FC0006950A1 /* GroupMemberVideoChatSelectionViewController.m */; };
+		215E33731FC08B2000F7029B /* GroupListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 215E33721FC08B2000F7029B /* GroupListViewController.m */; };
+		2163C37F269B710100A85C2B /* CryptoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2163C37D269B705500A85C2B /* CryptoKit.framework */; };
+		2175E1D62342125E006816A8 /* AddGroupRequestListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2175E1D52342125E006816A8 /* AddGroupRequestListViewController.m */; };
+		2175E1E223424CFF006816A8 /* GroupMembersForAtViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 2175E1E123424CFF006816A8 /* GroupMembersForAtViewController.m */; };
+		2176B73C2371C3F400C2F790 /* CoreAudio.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2176B73A2371C2F700C2F790 /* CoreAudio.framework */; };
+		217C9D02265055B900448E17 /* libiconv.2.4.0.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 217C9D01265055B900448E17 /* libiconv.2.4.0.tbd */; };
+		217C9D04265055C300448E17 /* libbz2.1.0.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 217C9D03265055C300448E17 /* libbz2.1.0.tbd */; };
+		217C9D06265055CD00448E17 /* libz.1.2.5.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 217C9D05265055CD00448E17 /* libz.1.2.5.tbd */; };
+		217D7AF31FB60B310084F00A /* Header.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 217D7AF21FB60B310084F00A /* Header.bundle */; };
+		217D7AF71FB6F8CB0084F00A /* Resources.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 217D7AF61FB6F8CB0084F00A /* Resources.bundle */; };
+		218A184F22AC1A6E005DA958 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 218A184E22AC1A6E005DA958 /* CoreServices.framework */; };
+		218BF6D81EF0322100CFFBE6 /* ContactsListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 218BF6D71EF0322100CFFBE6 /* ContactsListViewController.m */; };
+		218EFAB6258DD4DE00677C33 /* Empty.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218EFAB5258DD4DE00677C33 /* Empty.swift */; };
+		219458A62384663F00441C98 /* GGTalkLoginUtility.m in Sources */ = {isa = PBXBuildFile; fileRef = 219458A52384663F00441C98 /* GGTalkLoginUtility.m */; };
+		219479311FD08DEB00DE94ED /* DefaultLastWordsComputer.m in Sources */ = {isa = PBXBuildFile; fileRef = 219479301FD08DEB00DE94ED /* DefaultLastWordsComputer.m */; };
+		21A2B00D1E4B7F62004C1A89 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 21A2B00C1E4B7F62004C1A89 /* main.m */; };
+		21A2B0101E4B7F62004C1A89 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 21A2B00F1E4B7F62004C1A89 /* AppDelegate.m */; };
+		21A2B01B1E4B7F62004C1A89 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 21A2B01A1E4B7F62004C1A89 /* Assets.xcassets */; };
+		21A2B01E1E4B7F62004C1A89 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 21A2B01C1E4B7F62004C1A89 /* LaunchScreen.storyboard */; };
+		21A2B0291E4B7F62004C1A89 /* OrayTalkTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 21A2B0281E4B7F62004C1A89 /* OrayTalkTests.m */; };
+		21A2B0341E4B7F62004C1A89 /* GGTalkUITests.m in Sources */ = {isa = PBXBuildFile; fileRef = 21A2B0331E4B7F62004C1A89 /* GGTalkUITests.m */; };
+		21A5E4C92177895600791A9C /* InviteUserIntoGroupViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21A5E4C82177895600791A9C /* InviteUserIntoGroupViewController.m */; };
+		21AE527D1EC4DF600022FE28 /* RecentChatListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21AE527C1EC4DF600022FE28 /* RecentChatListViewController.m */; };
+		21B2188E2354D51F004B7ACB /* UserInformationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B2188D2354D51F004B7ACB /* UserInformationViewController.m */; };
+		21B218912355E8EE004B7ACB /* CreateModifyGroupViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B218902355E8ED004B7ACB /* CreateModifyGroupViewController.m */; };
+		21B2189423563785004B7ACB /* GroupDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B2189323563785004B7ACB /* GroupDetailViewController.m */; };
+		21B3682220A637E60034A3B4 /* PhotoPickerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3681D20A637E60034A3B4 /* PhotoPickerController.m */; };
+		21B3682320A637E60034A3B4 /* ImagePickerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3681F20A637E60034A3B4 /* ImagePickerController.m */; };
+		21B3682420A637E60034A3B4 /* AlbumPickerController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3682120A637E60034A3B4 /* AlbumPickerController.m */; };
+		21B3682820A638010034A3B4 /* UIImage+scale.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3682720A638010034A3B4 /* UIImage+scale.m */; };
+		21B3682C20A6381F0034A3B4 /* VPImageCropperViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3682B20A6381F0034A3B4 /* VPImageCropperViewController.m */; };
+		21B3683320A638380034A3B4 /* AssetModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3683020A638380034A3B4 /* AssetModel.m */; };
+		21B3683420A638380034A3B4 /* AlbumModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3683120A638380034A3B4 /* AlbumModel.m */; };
+		21B3683820A638590034A3B4 /* ImageManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3683720A638590034A3B4 /* ImageManager.m */; };
+		21B3683E20A638700034A3B4 /* AlbumPickerCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3683A20A6386F0034A3B4 /* AlbumPickerCell.m */; };
+		21B3683F20A638700034A3B4 /* PhotoCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 21B3683D20A638700034A3B4 /* PhotoCollectionViewCell.m */; };
+		21B403B91FB8216D00C35559 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21B403B81FB8216300C35559 /* AVFoundation.framework */; };
+		21B63DB9206C15FD009CD2F2 /* NSArray(GGTalk).m in Sources */ = {isa = PBXBuildFile; fileRef = 21B63DB8206C15FD009CD2F2 /* NSArray(GGTalk).m */; };
+		21C47E3D2652E879008A9C96 /* TalkBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21C47E322652E200008A9C96 /* TalkBase.framework */; };
+		21C47E3E2652E879008A9C96 /* TalkBase.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 21C47E322652E200008A9C96 /* TalkBase.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		21CF121723093E5A007BA44A /* UnitListSelectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21CF121623093E5A007BA44A /* UnitListSelectionViewController.m */; };
+		21E2FFBB1EC19455004E8366 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21E2FFBA1EC19455004E8366 /* RootViewController.m */; };
+		21E95744257AB21400068BD7 /* ApplyGroupViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21E95743257AB21400068BD7 /* ApplyGroupViewController.m */; };
+		21E9F97421739A8D007DC00D /* CreateGroupViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21E9F97221739A8D007DC00D /* CreateGroupViewController.m */; };
+		21E9F9772173A4BB007DC00D /* ModifyGroupInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21E9F9762173A4BB007DC00D /* ModifyGroupInfoViewController.m */; };
+		21EA6A06269EE32E00DC1248 /* ESFramework_M.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 21FA8EE52668160400C80F19 /* ESFramework_M.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		21EB782D1EC783100084EBEB /* GGTalkBaseViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21EB782C1EC783100084EBEB /* GGTalkBaseViewController.m */; };
+		21EFCFFC27001BCF00FCFD30 /* GroupChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21EFCFFB27001BCF00FCFD30 /* GroupChatViewController.swift */; };
+		21F2414C23391AF100D9CA6C /* AddFriendRequestListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F2414B23391AF100D9CA6C /* AddFriendRequestListViewController.m */; };
+		21F2B7CC1FDD89C80036E623 /* ChatFormControllerManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F2B7CB1FDD89C80036E623 /* ChatFormControllerManager.m */; };
+		21F53EDB1EE5945300DCAD90 /* GGTalkUITabBarController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F53EDA1EE5945300DCAD90 /* GGTalkUITabBarController.m */; };
+		21F5DE08208D07A9004A4145 /* UserDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F5DE07208D07A9004A4145 /* UserDetailViewController.m */; };
+		21F9CC1A20EBE8AF00F005A8 /* GroupInfoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 21F9CC1920EBE8AF00F005A8 /* GroupInfoViewController.m */; };
+		21FA8EDE26680A1E00C80F19 /* GroupMediaCommunicationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21FA8EDD26680A1E00C80F19 /* GroupMediaCommunicationViewController.swift */; };
+		3E562F9F28B68BEE002428B5 /* ESFrameworkBoots_M.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E562F9828B10A85002428B5 /* ESFrameworkBoots_M.xcframework */; };
+		3E562FA028B68BEE002428B5 /* ESFrameworkBoots_M.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3E562F9828B10A85002428B5 /* ESFrameworkBoots_M.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3E562FA128B68C2F002428B5 /* GGTalkGUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3E7EDF4128AD370E00EDB318 /* GGTalkGUI.framework */; };
+		3E562FA228B68C2F002428B5 /* GGTalkGUI.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3E7EDF4128AD370E00EDB318 /* GGTalkGUI.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3EF2AA012910D39200286233 /* OMCSBoots.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EF2A9FF2910D36D00286233 /* OMCSBoots.xcframework */; };
+		3EF2AA022910D39200286233 /* OMCSBoots.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3EF2A9FF2910D36D00286233 /* OMCSBoots.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3EF2AA042910D3ED00286233 /* OMCSFramework.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3EF2AA032910D3EC00286233 /* OMCSFramework.xcframework */; };
+		3EF2AA052910D3ED00286233 /* OMCSFramework.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 3EF2AA032910D3EC00286233 /* OMCSFramework.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		3EFC440527D1586F00E13970 /* ESFramework_M.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21FA8EE52668160400C80F19 /* ESFramework_M.xcframework */; };
+		3EFC440827D158DD00E13970 /* TalkCommon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21102A0D26ADCEE900B4B83C /* TalkCommon.framework */; };
+		3EFD15AF28CE73FC00C60C24 /* start_logo@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 3EFD15AC28CE73FC00C60C24 /* start_logo@3x.png */; };
+		3EFD15B028CE73FC00C60C24 /* start_logo.png in Resources */ = {isa = PBXBuildFile; fileRef = 3EFD15AD28CE73FC00C60C24 /* start_logo.png */; };
+		3EFD15B128CE73FC00C60C24 /* start_logo@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 3EFD15AE28CE73FC00C60C24 /* start_logo@2x.png */; };
+		3EFDEC8528FEEA3C0061D373 /* libogg.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21B15E59252255FD000F649A /* libogg.framework */; };
+		3EFDEC8728FEEA4D0061D373 /* Speex.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 21B15E5A252255FD000F649A /* Speex.framework */; };
+		6924CC993CC3620AA4C7B00F /* Pods_GGTalk.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 769233AEA6225D1FD7284E35 /* Pods_GGTalk.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		21A2B0251E4B7F62004C1A89 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 21A2B0001E4B7F62004C1A89 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 21A2B0071E4B7F62004C1A89;
+			remoteInfo = OrayTalk;
+		};
+		21A2B0301E4B7F62004C1A89 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 21A2B0001E4B7F62004C1A89 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 21A2B0071E4B7F62004C1A89;
+			remoteInfo = OrayTalk;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		21C8735B258E471A00675791 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				21EA6A06269EE32E00DC1248 /* ESFramework_M.xcframework in Embed Frameworks */,
+				3EF2AA022910D39200286233 /* OMCSBoots.xcframework in Embed Frameworks */,
+				3EF2AA052910D3ED00286233 /* OMCSFramework.xcframework in Embed Frameworks */,
+				3E562FA228B68C2F002428B5 /* GGTalkGUI.framework in Embed Frameworks */,
+				21102A1026ADCF0000B4B83C /* TalkCommon.framework in Embed Frameworks */,
+				3E562FA028B68BEE002428B5 /* ESFrameworkBoots_M.xcframework in Embed Frameworks */,
+				21C47E3E2652E879008A9C96 /* TalkBase.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		10248E16237BB2150081D3DE /* ForgetPwdViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ForgetPwdViewController.h; sourceTree = "<group>"; };
+		10248E17237BB2150081D3DE /* ForgetPwdViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ForgetPwdViewController.m; sourceTree = "<group>"; };
+		103B284F23683F12000E10EE /* UpdateNameViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UpdateNameViewController.h; sourceTree = "<group>"; };
+		103B285023683F13000E10EE /* UpdateNameViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UpdateNameViewController.m; sourceTree = "<group>"; };
+		103B285223691724000E10EE /* UpdateSignNameViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UpdateSignNameViewController.h; sourceTree = "<group>"; };
+		103B285323691724000E10EE /* UpdateSignNameViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UpdateSignNameViewController.m; sourceTree = "<group>"; };
+		1066C8D723759A72004503D8 /* FindFirendViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FindFirendViewController.h; sourceTree = "<group>"; };
+		1066C8D823759A72004503D8 /* FindFirendViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FindFirendViewController.m; sourceTree = "<group>"; };
+		108420A0236A8BAF00239BA9 /* UpdateData4TextViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UpdateData4TextViewController.h; sourceTree = "<group>"; };
+		108420A1236A8BAF00239BA9 /* UpdateData4TextViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UpdateData4TextViewController.m; sourceTree = "<group>"; };
+		108449352386748B005235B9 /* DissolutionGroupViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DissolutionGroupViewController.h; sourceTree = "<group>"; };
+		108449362386748B005235B9 /* DissolutionGroupViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DissolutionGroupViewController.m; sourceTree = "<group>"; };
+		1085BD792384C30700867E32 /* ChangePhoneViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChangePhoneViewController.h; sourceTree = "<group>"; };
+		1085BD7A2384C30700867E32 /* ChangePhoneViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ChangePhoneViewController.m; sourceTree = "<group>"; };
+		10BAE6D82376A3F200E734E5 /* ApplyFriendViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ApplyFriendViewController.h; sourceTree = "<group>"; };
+		10BAE6D92376A3F200E734E5 /* ApplyFriendViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ApplyFriendViewController.m; sourceTree = "<group>"; };
+		10C069ED236FFA23001FBB75 /* ChooseGroupTableViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChooseGroupTableViewController.h; sourceTree = "<group>"; };
+		10C069EE236FFA23001FBB75 /* ChooseGroupTableViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ChooseGroupTableViewController.m; sourceTree = "<group>"; };
+		2100CCEF20736C7D00C060D2 /* RECommonFunctions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = RECommonFunctions.h; path = RESideMenu/RECommonFunctions.h; sourceTree = "<group>"; };
+		2100CCF020736C7D00C060D2 /* UIViewController+RESideMenu.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIViewController+RESideMenu.m"; path = "RESideMenu/UIViewController+RESideMenu.m"; sourceTree = "<group>"; };
+		2100CCF120736C7D00C060D2 /* RECommonFunctions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = RECommonFunctions.m; path = RESideMenu/RECommonFunctions.m; sourceTree = "<group>"; };
+		2100CCF220736C7E00C060D2 /* RESideMenu.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = RESideMenu.m; path = RESideMenu/RESideMenu.m; sourceTree = "<group>"; };
+		2100CCF320736C7E00C060D2 /* RESideMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = RESideMenu.h; path = RESideMenu/RESideMenu.h; sourceTree = "<group>"; };
+		2100CCF420736C7E00C060D2 /* UIViewController+RESideMenu.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIViewController+RESideMenu.h"; path = "RESideMenu/UIViewController+RESideMenu.h"; sourceTree = "<group>"; };
+		2100CCF820736C9D00C060D2 /* LeftMenuViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LeftMenuViewController.h; sourceTree = "<group>"; };
+		2100CCF920736C9D00C060D2 /* LeftMenuViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LeftMenuViewController.m; sourceTree = "<group>"; };
+		2101C9B220B46A9900AF38A2 /* SearchViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SearchViewController.h; sourceTree = "<group>"; };
+		2101C9B320B46A9900AF38A2 /* SearchViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SearchViewController.m; sourceTree = "<group>"; };
+		2108E21C2250C4FF0043520B /* MediaCommunicationChatViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MediaCommunicationChatViewController.h; sourceTree = "<group>"; };
+		2108E21D2250C4FF0043520B /* MediaCommunicationChatViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MediaCommunicationChatViewController.m; sourceTree = "<group>"; };
+		210B3472216D1A6900D32CE5 /* AssetsLibrary.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AssetsLibrary.framework; path = System/Library/Frameworks/AssetsLibrary.framework; sourceTree = SDKROOT; };
+		210B3474216D1A9000D32CE5 /* Photos.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Photos.framework; path = System/Library/Frameworks/Photos.framework; sourceTree = SDKROOT; };
+		21102A0D26ADCEE900B4B83C /* TalkCommon.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TalkCommon.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		211C69A921A5D4CE0078227B /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = System/Library/Frameworks/Accelerate.framework; sourceTree = SDKROOT; };
+		211C69AB21A5D5160078227B /* VideoToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = VideoToolbox.framework; path = System/Library/Frameworks/VideoToolbox.framework; sourceTree = SDKROOT; };
+		211C6FCF26FA188000695809 /* FriendChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendChatViewController.swift; sourceTree = "<group>"; };
+		21213EE120ADD77F003EC26B /* ModifyPasswordViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModifyPasswordViewController.h; sourceTree = "<group>"; };
+		21213EE220ADD77F003EC26B /* ModifyPasswordViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ModifyPasswordViewController.m; sourceTree = "<group>"; };
+		2125DC50268B5FB6002D4A97 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		2125DC51268B5FB6002D4A97 /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		2125DC54268B5FC4002D4A97 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		21297238238AC78A00898BF4 /* ESFramework.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = ESFramework.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2129723A238AF37300898BF4 /* OMCSFramework.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = OMCSFramework.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		213FBCA3209795FC00B8F4E1 /* XPModalPresentationController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = XPModalPresentationController.h; path = "Modal-ObjC/XPModalPresentationController.h"; sourceTree = "<group>"; };
+		213FBCA4209795FC00B8F4E1 /* XPModalAnimatedTransitioning.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XPModalAnimatedTransitioning.m; path = "Modal-ObjC/XPModalAnimatedTransitioning.m"; sourceTree = "<group>"; };
+		213FBCA5209795FC00B8F4E1 /* XPModalAnimatedTransitioning.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = XPModalAnimatedTransitioning.h; path = "Modal-ObjC/XPModalAnimatedTransitioning.h"; sourceTree = "<group>"; };
+		213FBCA6209795FC00B8F4E1 /* XPModalPercentDrivenInteractiveTransition.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XPModalPercentDrivenInteractiveTransition.m; path = "Modal-ObjC/XPModalPercentDrivenInteractiveTransition.m"; sourceTree = "<group>"; };
+		213FBCA7209795FC00B8F4E1 /* XPModalTransitioningDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XPModalTransitioningDelegate.m; path = "Modal-ObjC/XPModalTransitioningDelegate.m"; sourceTree = "<group>"; };
+		213FBCA8209795FC00B8F4E1 /* UIViewController+XPModal.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIViewController+XPModal.h"; path = "Modal-ObjC/UIViewController+XPModal.h"; sourceTree = "<group>"; };
+		213FBCA9209795FC00B8F4E1 /* XPModalConfiguration.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = XPModalConfiguration.h; path = "Modal-ObjC/XPModalConfiguration.h"; sourceTree = "<group>"; };
+		213FBCAA209795FC00B8F4E1 /* UIViewController+XPModal.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIViewController+XPModal.m"; path = "Modal-ObjC/UIViewController+XPModal.m"; sourceTree = "<group>"; };
+		213FBCAB209795FC00B8F4E1 /* XPModalPercentDrivenInteractiveTransition.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = XPModalPercentDrivenInteractiveTransition.h; path = "Modal-ObjC/XPModalPercentDrivenInteractiveTransition.h"; sourceTree = "<group>"; };
+		213FBCAC209795FC00B8F4E1 /* XPModalPresentationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XPModalPresentationController.m; path = "Modal-ObjC/XPModalPresentationController.m"; sourceTree = "<group>"; };
+		213FBCAD209795FD00B8F4E1 /* XPModalConfiguration.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XPModalConfiguration.m; path = "Modal-ObjC/XPModalConfiguration.m"; sourceTree = "<group>"; };
+		213FBCAE209795FD00B8F4E1 /* XPModalTransitioningDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = XPModalTransitioningDelegate.h; path = "Modal-ObjC/XPModalTransitioningDelegate.h"; sourceTree = "<group>"; };
+		213FBCB52097A05500B8F4E1 /* ModifyUserCommentViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModifyUserCommentViewController.h; sourceTree = "<group>"; };
+		213FBCB62097A05500B8F4E1 /* ModifyUserCommentViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ModifyUserCommentViewController.m; sourceTree = "<group>"; };
+		2144E65323379F8E00521B2A /* AddFriendRequestViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AddFriendRequestViewController.h; sourceTree = "<group>"; };
+		2144E65423379F8E00521B2A /* AddFriendRequestViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AddFriendRequestViewController.m; sourceTree = "<group>"; };
+		2144E659233806AF00521B2A /* UIButton(Badge).h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "UIButton(Badge).h"; sourceTree = "<group>"; };
+		2144E65A233806AF00521B2A /* UIButton(Badge).m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIButton(Badge).m"; sourceTree = "<group>"; };
+		214E814E1ECB644800D7662A /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		2153CDCE1FE16D5700674299 /* Event2ChatFormBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Event2ChatFormBridge.h; sourceTree = "<group>"; };
+		2153CDCF1FE16D5700674299 /* Event2ChatFormBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Event2ChatFormBridge.m; sourceTree = "<group>"; };
+		21573F301FC317440090D02F /* DefaultLastWorsComputer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DefaultLastWorsComputer.h; sourceTree = "<group>"; };
+		21573F311FC317440090D02F /* DefaultLastWorsComputer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DefaultLastWorsComputer.m; sourceTree = "<group>"; };
+		2157EFEA1FD1575D00AC77E5 /* Event2ListViewBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Event2ListViewBridge.h; sourceTree = "<group>"; };
+		2157EFEB1FD1575D00AC77E5 /* Event2ListViewBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Event2ListViewBridge.m; sourceTree = "<group>"; };
+		215B3E2525860FC0006950A1 /* GroupMemberVideoChatSelectionViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GroupMemberVideoChatSelectionViewController.h; sourceTree = "<group>"; };
+		215B3E2625860FC0006950A1 /* GroupMemberVideoChatSelectionViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GroupMemberVideoChatSelectionViewController.m; sourceTree = "<group>"; };
+		215E33711FC08B2000F7029B /* GroupListViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GroupListViewController.h; sourceTree = "<group>"; };
+		215E33721FC08B2000F7029B /* GroupListViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GroupListViewController.m; sourceTree = "<group>"; };
+		2163C37D269B705500A85C2B /* CryptoKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CryptoKit.framework; path = System/Library/Frameworks/CryptoKit.framework; sourceTree = SDKROOT; };
+		2175E1D42342125E006816A8 /* AddGroupRequestListViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AddGroupRequestListViewController.h; sourceTree = "<group>"; };
+		2175E1D52342125E006816A8 /* AddGroupRequestListViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AddGroupRequestListViewController.m; sourceTree = "<group>"; };
+		2175E1E023424CFF006816A8 /* GroupMembersForAtViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GroupMembersForAtViewController.h; sourceTree = "<group>"; };
+		2175E1E123424CFF006816A8 /* GroupMembersForAtViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GroupMembersForAtViewController.m; sourceTree = "<group>"; };
+		2176B73A2371C2F700C2F790 /* CoreAudio.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreAudio.framework; path = System/Library/Frameworks/CoreAudio.framework; sourceTree = SDKROOT; };
+		217C9D01265055B900448E17 /* libiconv.2.4.0.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libiconv.2.4.0.tbd; path = usr/lib/libiconv.2.4.0.tbd; sourceTree = SDKROOT; };
+		217C9D03265055C300448E17 /* libbz2.1.0.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libbz2.1.0.tbd; path = usr/lib/libbz2.1.0.tbd; sourceTree = SDKROOT; };
+		217C9D05265055CD00448E17 /* libz.1.2.5.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.1.2.5.tbd; path = usr/lib/libz.1.2.5.tbd; sourceTree = SDKROOT; };
+		217D7AF21FB60B310084F00A /* Header.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Header.bundle; sourceTree = "<group>"; };
+		217D7AF61FB6F8CB0084F00A /* Resources.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Resources.bundle; sourceTree = "<group>"; };
+		218A184E22AC1A6E005DA958 /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
+		218BF6D61EF0322100CFFBE6 /* ContactsListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContactsListViewController.h; sourceTree = "<group>"; };
+		218BF6D71EF0322100CFFBE6 /* ContactsListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ContactsListViewController.m; sourceTree = "<group>"; };
+		218EFAB4258DD4DD00677C33 /* GGTalk-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "GGTalk-Bridging-Header.h"; sourceTree = "<group>"; };
+		218EFAB5258DD4DE00677C33 /* Empty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Empty.swift; sourceTree = "<group>"; };
+		219458A42384663F00441C98 /* GGTalkLoginUtility.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GGTalkLoginUtility.h; sourceTree = "<group>"; };
+		219458A52384663F00441C98 /* GGTalkLoginUtility.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GGTalkLoginUtility.m; sourceTree = "<group>"; };
+		2194792F1FD08DEB00DE94ED /* DefaultLastWordsComputer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DefaultLastWordsComputer.h; sourceTree = "<group>"; };
+		219479301FD08DEB00DE94ED /* DefaultLastWordsComputer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DefaultLastWordsComputer.m; sourceTree = "<group>"; };
+		21A2B0081E4B7F62004C1A89 /* GGTalk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GGTalk.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		21A2B00C1E4B7F62004C1A89 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		21A2B00E1E4B7F62004C1A89 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		21A2B00F1E4B7F62004C1A89 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		21A2B01A1E4B7F62004C1A89 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		21A2B01D1E4B7F62004C1A89 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		21A2B01F1E4B7F62004C1A89 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		21A2B0241E4B7F62004C1A89 /* GGTalkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GGTalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		21A2B0281E4B7F62004C1A89 /* OrayTalkTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OrayTalkTests.m; sourceTree = "<group>"; };
+		21A2B02A1E4B7F62004C1A89 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		21A2B02F1E4B7F62004C1A89 /* GGTalkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GGTalkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		21A2B0331E4B7F62004C1A89 /* GGTalkUITests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GGTalkUITests.m; sourceTree = "<group>"; };
+		21A2B0351E4B7F62004C1A89 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		21A5E4C72177895600791A9C /* InviteUserIntoGroupViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = InviteUserIntoGroupViewController.h; sourceTree = "<group>"; };
+		21A5E4C82177895600791A9C /* InviteUserIntoGroupViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = InviteUserIntoGroupViewController.m; sourceTree = "<group>"; };
+		21AE527B1EC4DF600022FE28 /* RecentChatListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RecentChatListViewController.h; sourceTree = "<group>"; };
+		21AE527C1EC4DF600022FE28 /* RecentChatListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RecentChatListViewController.m; sourceTree = "<group>"; };
+		21B15E59252255FD000F649A /* libogg.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = libogg.framework; path = ../../Libraries/speex/libogg.framework; sourceTree = "<group>"; };
+		21B15E5A252255FD000F649A /* Speex.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Speex.framework; path = ../../Libraries/speex/Speex.framework; sourceTree = "<group>"; };
+		21B2188C2354D51F004B7ACB /* UserInformationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UserInformationViewController.h; sourceTree = "<group>"; };
+		21B2188D2354D51F004B7ACB /* UserInformationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UserInformationViewController.m; sourceTree = "<group>"; };
+		21B2188F2355E8ED004B7ACB /* CreateModifyGroupViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CreateModifyGroupViewController.h; sourceTree = "<group>"; };
+		21B218902355E8ED004B7ACB /* CreateModifyGroupViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CreateModifyGroupViewController.m; sourceTree = "<group>"; };
+		21B2189223563785004B7ACB /* GroupDetailViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GroupDetailViewController.h; sourceTree = "<group>"; };
+		21B2189323563785004B7ACB /* GroupDetailViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GroupDetailViewController.m; sourceTree = "<group>"; };
+		21B3681C20A637E60034A3B4 /* PhotoPickerController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PhotoPickerController.h; path = ProtraitPicker/Controller/PhotoPickerController.h; sourceTree = "<group>"; };
+		21B3681D20A637E60034A3B4 /* PhotoPickerController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = PhotoPickerController.m; path = ProtraitPicker/Controller/PhotoPickerController.m; sourceTree = "<group>"; };
+		21B3681E20A637E60034A3B4 /* ImagePickerController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ImagePickerController.h; path = ProtraitPicker/Controller/ImagePickerController.h; sourceTree = "<group>"; };
+		21B3681F20A637E60034A3B4 /* ImagePickerController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ImagePickerController.m; path = ProtraitPicker/Controller/ImagePickerController.m; sourceTree = "<group>"; };
+		21B3682020A637E60034A3B4 /* AlbumPickerController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AlbumPickerController.h; path = ProtraitPicker/Controller/AlbumPickerController.h; sourceTree = "<group>"; };
+		21B3682120A637E60034A3B4 /* AlbumPickerController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AlbumPickerController.m; path = ProtraitPicker/Controller/AlbumPickerController.m; sourceTree = "<group>"; };
+		21B3682620A638010034A3B4 /* UIImage+scale.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIImage+scale.h"; path = "ProtraitPicker/lib/UIImage+scale.h"; sourceTree = "<group>"; };
+		21B3682720A638010034A3B4 /* UIImage+scale.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "UIImage+scale.m"; path = "ProtraitPicker/lib/UIImage+scale.m"; sourceTree = "<group>"; };
+		21B3682A20A6381F0034A3B4 /* VPImageCropperViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VPImageCropperViewController.h; path = ProtraitPicker/lib/VPImageCropper/VPImageCropperViewController.h; sourceTree = "<group>"; };
+		21B3682B20A6381F0034A3B4 /* VPImageCropperViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = VPImageCropperViewController.m; path = ProtraitPicker/lib/VPImageCropper/VPImageCropperViewController.m; sourceTree = "<group>"; };
+		21B3682E20A638380034A3B4 /* AlbumModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AlbumModel.h; path = ProtraitPicker/Model/AlbumModel.h; sourceTree = "<group>"; };
+		21B3682F20A638380034A3B4 /* Asset.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = Asset.h; path = ProtraitPicker/Model/Asset.h; sourceTree = "<group>"; };
+		21B3683020A638380034A3B4 /* AssetModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AssetModel.m; path = ProtraitPicker/Model/AssetModel.m; sourceTree = "<group>"; };
+		21B3683120A638380034A3B4 /* AlbumModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AlbumModel.m; path = ProtraitPicker/Model/AlbumModel.m; sourceTree = "<group>"; };
+		21B3683220A638380034A3B4 /* AssetModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AssetModel.h; path = ProtraitPicker/Model/AssetModel.h; sourceTree = "<group>"; };
+		21B3683620A638590034A3B4 /* ImageManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ImageManager.h; path = ProtraitPicker/Utils/ImageManager.h; sourceTree = "<group>"; };
+		21B3683720A638590034A3B4 /* ImageManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = ImageManager.m; path = ProtraitPicker/Utils/ImageManager.m; sourceTree = "<group>"; };
+		21B3683A20A6386F0034A3B4 /* AlbumPickerCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AlbumPickerCell.m; path = ProtraitPicker/View/AlbumPickerCell.m; sourceTree = "<group>"; };
+		21B3683B20A6386F0034A3B4 /* AlbumPickerCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AlbumPickerCell.h; path = ProtraitPicker/View/AlbumPickerCell.h; sourceTree = "<group>"; };
+		21B3683C20A6386F0034A3B4 /* PhotoCollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PhotoCollectionViewCell.h; path = ProtraitPicker/View/PhotoCollectionViewCell.h; sourceTree = "<group>"; };
+		21B3683D20A638700034A3B4 /* PhotoCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = PhotoCollectionViewCell.m; path = ProtraitPicker/View/PhotoCollectionViewCell.m; sourceTree = "<group>"; };
+		21B403B81FB8216300C35559 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		21B63DB7206C15FD009CD2F2 /* NSArray(GGTalk).h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSArray(GGTalk).h"; sourceTree = "<group>"; };
+		21B63DB8206C15FD009CD2F2 /* NSArray(GGTalk).m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSArray(GGTalk).m"; sourceTree = "<group>"; };
+		21C47E322652E200008A9C96 /* TalkBase.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = TalkBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		21C8746525921F8800675791 /* libSystem.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libSystem.tbd; path = usr/lib/libSystem.tbd; sourceTree = SDKROOT; };
+		21CF121523093E5A007BA44A /* UnitListSelectionViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UnitListSelectionViewController.h; sourceTree = "<group>"; };
+		21CF121623093E5A007BA44A /* UnitListSelectionViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UnitListSelectionViewController.m; sourceTree = "<group>"; };
+		21E2FFB91EC19455004E8366 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
+		21E2FFBA1EC19455004E8366 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
+		21E95742257AB21400068BD7 /* ApplyGroupViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ApplyGroupViewController.h; sourceTree = "<group>"; };
+		21E95743257AB21400068BD7 /* ApplyGroupViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ApplyGroupViewController.m; sourceTree = "<group>"; };
+		21E9F97221739A8D007DC00D /* CreateGroupViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CreateGroupViewController.m; sourceTree = "<group>"; };
+		21E9F97321739A8D007DC00D /* CreateGroupViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CreateGroupViewController.h; sourceTree = "<group>"; };
+		21E9F9752173A4BB007DC00D /* ModifyGroupInfoViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ModifyGroupInfoViewController.h; sourceTree = "<group>"; };
+		21E9F9762173A4BB007DC00D /* ModifyGroupInfoViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ModifyGroupInfoViewController.m; sourceTree = "<group>"; };
+		21EB782B1EC783100084EBEB /* GGTalkBaseViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GGTalkBaseViewController.h; sourceTree = "<group>"; };
+		21EB782C1EC783100084EBEB /* GGTalkBaseViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GGTalkBaseViewController.m; sourceTree = "<group>"; };
+		21EFCFFB27001BCF00FCFD30 /* GroupChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupChatViewController.swift; sourceTree = "<group>"; };
+		21F2414A23391AF100D9CA6C /* AddFriendRequestListViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AddFriendRequestListViewController.h; sourceTree = "<group>"; };
+		21F2414B23391AF100D9CA6C /* AddFriendRequestListViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AddFriendRequestListViewController.m; sourceTree = "<group>"; };
+		21F2B7CA1FDD89C80036E623 /* ChatFormControllerManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChatFormControllerManager.h; sourceTree = "<group>"; };
+		21F2B7CB1FDD89C80036E623 /* ChatFormControllerManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ChatFormControllerManager.m; sourceTree = "<group>"; };
+		21F53ED91EE5945300DCAD90 /* GGTalkUITabBarController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GGTalkUITabBarController.h; sourceTree = "<group>"; };
+		21F53EDA1EE5945300DCAD90 /* GGTalkUITabBarController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GGTalkUITabBarController.m; sourceTree = "<group>"; };
+		21F5DE06208D07A9004A4145 /* UserDetailViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UserDetailViewController.h; sourceTree = "<group>"; };
+		21F5DE07208D07A9004A4145 /* UserDetailViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = UserDetailViewController.m; sourceTree = "<group>"; };
+		21F9CC1820EBE8AF00F005A8 /* GroupInfoViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GroupInfoViewController.h; sourceTree = "<group>"; };
+		21F9CC1920EBE8AF00F005A8 /* GroupInfoViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GroupInfoViewController.m; sourceTree = "<group>"; };
+		21FA8EDD26680A1E00C80F19 /* GroupMediaCommunicationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroupMediaCommunicationViewController.swift; sourceTree = "<group>"; };
+		21FA8EE52668160400C80F19 /* ESFramework_M.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ESFramework_M.xcframework; path = ../../Libraries/ESFramework_M/ESFramework_M.xcframework; sourceTree = "<group>"; };
+		3E562F9828B10A85002428B5 /* ESFrameworkBoots_M.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = ESFrameworkBoots_M.xcframework; path = ../../Libraries/ESFrameworkBoots_M/ESFrameworkBoots_M.xcframework; sourceTree = "<group>"; };
+		3E7EDF4128AD370E00EDB318 /* GGTalkGUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = GGTalkGUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3EF2A9FF2910D36D00286233 /* OMCSBoots.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = OMCSBoots.xcframework; path = ../../Libraries/OMCSBoots.xcframework; sourceTree = "<group>"; };
+		3EF2AA032910D3EC00286233 /* OMCSFramework.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = OMCSFramework.xcframework; path = ../../Libraries/OMCSFramework.xcframework; sourceTree = "<group>"; };
+		3EFD15AC28CE73FC00C60C24 /* start_logo@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "start_logo@3x.png"; sourceTree = "<group>"; };
+		3EFD15AD28CE73FC00C60C24 /* start_logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = start_logo.png; sourceTree = "<group>"; };
+		3EFD15AE28CE73FC00C60C24 /* start_logo@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "start_logo@2x.png"; sourceTree = "<group>"; };
+		4AF9D7298F80A10E1539F524 /* Pods-GGTalk.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GGTalk.debug.xcconfig"; path = "../../Pods/Target Support Files/Pods-GGTalk/Pods-GGTalk.debug.xcconfig"; sourceTree = "<group>"; };
+		769233AEA6225D1FD7284E35 /* Pods_GGTalk.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_GGTalk.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		90B6A278979A67F9D19A43E5 /* Pods-GGTalk.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GGTalk.release.xcconfig"; path = "../../Pods/Target Support Files/Pods-GGTalk/Pods-GGTalk.release.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		21A2B0051E4B7F62004C1A89 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EFC440827D158DD00E13970 /* TalkCommon.framework in Frameworks */,
+				3EFC440527D1586F00E13970 /* ESFramework_M.xcframework in Frameworks */,
+				2125DC55268B5FC4002D4A97 /* CoreGraphics.framework in Frameworks */,
+				3E562F9F28B68BEE002428B5 /* ESFrameworkBoots_M.xcframework in Frameworks */,
+				2125DC52268B5FB7002D4A97 /* Metal.framework in Frameworks */,
+				3EF2AA012910D39200286233 /* OMCSBoots.xcframework in Frameworks */,
+				3EFDEC8528FEEA3C0061D373 /* libogg.framework in Frameworks */,
+				2125DC53268B5FB7002D4A97 /* MetalKit.framework in Frameworks */,
+				217C9D06265055CD00448E17 /* libz.1.2.5.tbd in Frameworks */,
+				217C9D04265055C300448E17 /* libbz2.1.0.tbd in Frameworks */,
+				2163C37F269B710100A85C2B /* CryptoKit.framework in Frameworks */,
+				217C9D02265055B900448E17 /* libiconv.2.4.0.tbd in Frameworks */,
+				2176B73C2371C3F400C2F790 /* CoreAudio.framework in Frameworks */,
+				218A184F22AC1A6E005DA958 /* CoreServices.framework in Frameworks */,
+				211C69AC21A5D5160078227B /* VideoToolbox.framework in Frameworks */,
+				3EF2AA042910D3ED00286233 /* OMCSFramework.xcframework in Frameworks */,
+				3E562FA128B68C2F002428B5 /* GGTalkGUI.framework in Frameworks */,
+				211C69AA21A5D4CE0078227B /* Accelerate.framework in Frameworks */,
+				210B3477216D1ADD00D32CE5 /* AssetsLibrary.framework in Frameworks */,
+				21C47E3D2652E879008A9C96 /* TalkBase.framework in Frameworks */,
+				210B3476216D1AB600D32CE5 /* Photos.framework in Frameworks */,
+				3EFDEC8728FEEA4D0061D373 /* Speex.framework in Frameworks */,
+				21B403B91FB8216D00C35559 /* AVFoundation.framework in Frameworks */,
+				214E814F1ECB644800D7662A /* CoreData.framework in Frameworks */,
+				6924CC993CC3620AA4C7B00F /* Pods_GGTalk.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21A2B0211E4B7F62004C1A89 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21A2B02C1E4B7F62004C1A89 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2100CCEE20736C4400C060D2 /* RESideMenu */ = {
+			isa = PBXGroup;
+			children = (
+				2100CCEF20736C7D00C060D2 /* RECommonFunctions.h */,
+				2100CCF120736C7D00C060D2 /* RECommonFunctions.m */,
+				2100CCF320736C7E00C060D2 /* RESideMenu.h */,
+				2100CCF220736C7E00C060D2 /* RESideMenu.m */,
+				2100CCF420736C7E00C060D2 /* UIViewController+RESideMenu.h */,
+				2100CCF020736C7D00C060D2 /* UIViewController+RESideMenu.m */,
+			);
+			name = RESideMenu;
+			sourceTree = "<group>";
+		};
+		2129723D238AFAD300898BF4 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				2129723A238AF37300898BF4 /* OMCSFramework.framework */,
+				21297238238AC78A00898BF4 /* ESFramework.framework */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		213FBCA2209795C800B8F4E1 /* Modal */ = {
+			isa = PBXGroup;
+			children = (
+				213FBCA8209795FC00B8F4E1 /* UIViewController+XPModal.h */,
+				213FBCAA209795FC00B8F4E1 /* UIViewController+XPModal.m */,
+				213FBCA5209795FC00B8F4E1 /* XPModalAnimatedTransitioning.h */,
+				213FBCA4209795FC00B8F4E1 /* XPModalAnimatedTransitioning.m */,
+				213FBCA9209795FC00B8F4E1 /* XPModalConfiguration.h */,
+				213FBCAD209795FD00B8F4E1 /* XPModalConfiguration.m */,
+				213FBCAB209795FC00B8F4E1 /* XPModalPercentDrivenInteractiveTransition.h */,
+				213FBCA6209795FC00B8F4E1 /* XPModalPercentDrivenInteractiveTransition.m */,
+				213FBCA3209795FC00B8F4E1 /* XPModalPresentationController.h */,
+				213FBCAC209795FC00B8F4E1 /* XPModalPresentationController.m */,
+				213FBCAE209795FD00B8F4E1 /* XPModalTransitioningDelegate.h */,
+				213FBCA7209795FC00B8F4E1 /* XPModalTransitioningDelegate.m */,
+			);
+			name = Modal;
+			sourceTree = "<group>";
+		};
+		219131021EEDAC45006292AB /* UIComponents */ = {
+			isa = PBXGroup;
+			children = (
+				21F2B7CA1FDD89C80036E623 /* ChatFormControllerManager.h */,
+				21F2B7CB1FDD89C80036E623 /* ChatFormControllerManager.m */,
+				2144E659233806AF00521B2A /* UIButton(Badge).h */,
+				2144E65A233806AF00521B2A /* UIButton(Badge).m */,
+			);
+			name = UIComponents;
+			sourceTree = "<group>";
+		};
+		21A2AFFF1E4B7F62004C1A89 = {
+			isa = PBXGroup;
+			children = (
+				21A2B00A1E4B7F62004C1A89 /* GGTalk */,
+				21A2B0321E4B7F62004C1A89 /* GGTalkUITests */,
+				21A2B0091E4B7F62004C1A89 /* Products */,
+				21A2B04A1E4B852F004C1A89 /* Frameworks */,
+				2129723D238AFAD300898BF4 /* Recovered References */,
+				866A7741CA2E24F1B7B9F7C5 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		21A2B0091E4B7F62004C1A89 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				21A2B0081E4B7F62004C1A89 /* GGTalk.app */,
+				21A2B0241E4B7F62004C1A89 /* GGTalkTests.xctest */,
+				21A2B02F1E4B7F62004C1A89 /* GGTalkUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		21A2B00A1E4B7F62004C1A89 /* GGTalk */ = {
+			isa = PBXGroup;
+			children = (
+				21B3681020A636D50034A3B4 /* ProtraitPicker */,
+				213FBCA2209795C800B8F4E1 /* Modal */,
+				2100CCEE20736C4400C060D2 /* RESideMenu */,
+				219131021EEDAC45006292AB /* UIComponents */,
+				21A2B04D1E4B8554004C1A89 /* Definitions */,
+				21A2B00E1E4B7F62004C1A89 /* AppDelegate.h */,
+				21A2B00F1E4B7F62004C1A89 /* AppDelegate.m */,
+				21A2B01A1E4B7F62004C1A89 /* Assets.xcassets */,
+				21A2B01C1E4B7F62004C1A89 /* LaunchScreen.storyboard */,
+				21A2B01F1E4B7F62004C1A89 /* Info.plist */,
+				21A2B00B1E4B7F62004C1A89 /* Supporting Files */,
+				21E2FFB91EC19455004E8366 /* RootViewController.h */,
+				21E2FFBA1EC19455004E8366 /* RootViewController.m */,
+				219458A42384663F00441C98 /* GGTalkLoginUtility.h */,
+				219458A52384663F00441C98 /* GGTalkLoginUtility.m */,
+				10248E16237BB2150081D3DE /* ForgetPwdViewController.h */,
+				10248E17237BB2150081D3DE /* ForgetPwdViewController.m */,
+				211C6FCF26FA188000695809 /* FriendChatViewController.swift */,
+				21EFCFFB27001BCF00FCFD30 /* GroupChatViewController.swift */,
+				21AE527B1EC4DF600022FE28 /* RecentChatListViewController.h */,
+				21AE527C1EC4DF600022FE28 /* RecentChatListViewController.m */,
+				21EB782B1EC783100084EBEB /* GGTalkBaseViewController.h */,
+				21EB782C1EC783100084EBEB /* GGTalkBaseViewController.m */,
+				21F53ED91EE5945300DCAD90 /* GGTalkUITabBarController.h */,
+				21F53EDA1EE5945300DCAD90 /* GGTalkUITabBarController.m */,
+				218BF6D61EF0322100CFFBE6 /* ContactsListViewController.h */,
+				218BF6D71EF0322100CFFBE6 /* ContactsListViewController.m */,
+				215E33711FC08B2000F7029B /* GroupListViewController.h */,
+				215E33721FC08B2000F7029B /* GroupListViewController.m */,
+				2194792F1FD08DEB00DE94ED /* DefaultLastWordsComputer.h */,
+				219479301FD08DEB00DE94ED /* DefaultLastWordsComputer.m */,
+				2157EFEA1FD1575D00AC77E5 /* Event2ListViewBridge.h */,
+				2157EFEB1FD1575D00AC77E5 /* Event2ListViewBridge.m */,
+				2153CDCE1FE16D5700674299 /* Event2ChatFormBridge.h */,
+				2153CDCF1FE16D5700674299 /* Event2ChatFormBridge.m */,
+				21B63DB7206C15FD009CD2F2 /* NSArray(GGTalk).h */,
+				21B63DB8206C15FD009CD2F2 /* NSArray(GGTalk).m */,
+				2100CCF820736C9D00C060D2 /* LeftMenuViewController.h */,
+				2100CCF920736C9D00C060D2 /* LeftMenuViewController.m */,
+				21F5DE06208D07A9004A4145 /* UserDetailViewController.h */,
+				21F5DE07208D07A9004A4145 /* UserDetailViewController.m */,
+				213FBCB52097A05500B8F4E1 /* ModifyUserCommentViewController.h */,
+				213FBCB62097A05500B8F4E1 /* ModifyUserCommentViewController.m */,
+				217D7AF21FB60B310084F00A /* Header.bundle */,
+				217D7AF61FB6F8CB0084F00A /* Resources.bundle */,
+				21E9F97321739A8D007DC00D /* CreateGroupViewController.h */,
+				21E9F97221739A8D007DC00D /* CreateGroupViewController.m */,
+				21213EE120ADD77F003EC26B /* ModifyPasswordViewController.h */,
+				21213EE220ADD77F003EC26B /* ModifyPasswordViewController.m */,
+				2101C9B220B46A9900AF38A2 /* SearchViewController.h */,
+				2101C9B320B46A9900AF38A2 /* SearchViewController.m */,
+				21F9CC1820EBE8AF00F005A8 /* GroupInfoViewController.h */,
+				21F9CC1920EBE8AF00F005A8 /* GroupInfoViewController.m */,
+				21E9F9752173A4BB007DC00D /* ModifyGroupInfoViewController.h */,
+				21E9F9762173A4BB007DC00D /* ModifyGroupInfoViewController.m */,
+				21A5E4C72177895600791A9C /* InviteUserIntoGroupViewController.h */,
+				21A5E4C82177895600791A9C /* InviteUserIntoGroupViewController.m */,
+				2108E21C2250C4FF0043520B /* MediaCommunicationChatViewController.h */,
+				2108E21D2250C4FF0043520B /* MediaCommunicationChatViewController.m */,
+				21A2B0271E4B7F62004C1A89 /* OrayTalkTests */,
+				21FA8EDD26680A1E00C80F19 /* GroupMediaCommunicationViewController.swift */,
+				21CF121523093E5A007BA44A /* UnitListSelectionViewController.h */,
+				21CF121623093E5A007BA44A /* UnitListSelectionViewController.m */,
+				2144E65323379F8E00521B2A /* AddFriendRequestViewController.h */,
+				2144E65423379F8E00521B2A /* AddFriendRequestViewController.m */,
+				21F2414A23391AF100D9CA6C /* AddFriendRequestListViewController.h */,
+				21F2414B23391AF100D9CA6C /* AddFriendRequestListViewController.m */,
+				2175E1D42342125E006816A8 /* AddGroupRequestListViewController.h */,
+				2175E1D52342125E006816A8 /* AddGroupRequestListViewController.m */,
+				2175E1E023424CFF006816A8 /* GroupMembersForAtViewController.h */,
+				2175E1E123424CFF006816A8 /* GroupMembersForAtViewController.m */,
+				21B2188C2354D51F004B7ACB /* UserInformationViewController.h */,
+				21B2188D2354D51F004B7ACB /* UserInformationViewController.m */,
+				21B2188F2355E8ED004B7ACB /* CreateModifyGroupViewController.h */,
+				21B218902355E8ED004B7ACB /* CreateModifyGroupViewController.m */,
+				21B2189223563785004B7ACB /* GroupDetailViewController.h */,
+				21B2189323563785004B7ACB /* GroupDetailViewController.m */,
+				103B284F23683F12000E10EE /* UpdateNameViewController.h */,
+				103B285023683F13000E10EE /* UpdateNameViewController.m */,
+				103B285223691724000E10EE /* UpdateSignNameViewController.h */,
+				103B285323691724000E10EE /* UpdateSignNameViewController.m */,
+				108420A0236A8BAF00239BA9 /* UpdateData4TextViewController.h */,
+				108420A1236A8BAF00239BA9 /* UpdateData4TextViewController.m */,
+				10C069ED236FFA23001FBB75 /* ChooseGroupTableViewController.h */,
+				10C069EE236FFA23001FBB75 /* ChooseGroupTableViewController.m */,
+				1066C8D723759A72004503D8 /* FindFirendViewController.h */,
+				1066C8D823759A72004503D8 /* FindFirendViewController.m */,
+				10BAE6D82376A3F200E734E5 /* ApplyFriendViewController.h */,
+				10BAE6D92376A3F200E734E5 /* ApplyFriendViewController.m */,
+				1085BD792384C30700867E32 /* ChangePhoneViewController.h */,
+				1085BD7A2384C30700867E32 /* ChangePhoneViewController.m */,
+				108449352386748B005235B9 /* DissolutionGroupViewController.h */,
+				108449362386748B005235B9 /* DissolutionGroupViewController.m */,
+				21E95742257AB21400068BD7 /* ApplyGroupViewController.h */,
+				21E95743257AB21400068BD7 /* ApplyGroupViewController.m */,
+				215B3E2525860FC0006950A1 /* GroupMemberVideoChatSelectionViewController.h */,
+				215B3E2625860FC0006950A1 /* GroupMemberVideoChatSelectionViewController.m */,
+				218EFAB5258DD4DE00677C33 /* Empty.swift */,
+				218EFAB4258DD4DD00677C33 /* GGTalk-Bridging-Header.h */,
+			);
+			path = GGTalk;
+			sourceTree = "<group>";
+		};
+		21A2B00B1E4B7F62004C1A89 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				21A2B00C1E4B7F62004C1A89 /* main.m */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		21A2B0271E4B7F62004C1A89 /* OrayTalkTests */ = {
+			isa = PBXGroup;
+			children = (
+				21A2B0281E4B7F62004C1A89 /* OrayTalkTests.m */,
+				21A2B02A1E4B7F62004C1A89 /* Info.plist */,
+			);
+			path = OrayTalkTests;
+			sourceTree = "<group>";
+		};
+		21A2B0321E4B7F62004C1A89 /* GGTalkUITests */ = {
+			isa = PBXGroup;
+			children = (
+				21A2B0331E4B7F62004C1A89 /* GGTalkUITests.m */,
+				21A2B0351E4B7F62004C1A89 /* Info.plist */,
+			);
+			path = GGTalkUITests;
+			sourceTree = "<group>";
+		};
+		21A2B04A1E4B852F004C1A89 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3EF2AA032910D3EC00286233 /* OMCSFramework.xcframework */,
+				3EF2A9FF2910D36D00286233 /* OMCSBoots.xcframework */,
+				3E562F9828B10A85002428B5 /* ESFrameworkBoots_M.xcframework */,
+				3E7EDF4128AD370E00EDB318 /* GGTalkGUI.framework */,
+				21102A0D26ADCEE900B4B83C /* TalkCommon.framework */,
+				2163C37D269B705500A85C2B /* CryptoKit.framework */,
+				2125DC54268B5FC4002D4A97 /* CoreGraphics.framework */,
+				2125DC50268B5FB6002D4A97 /* Metal.framework */,
+				2125DC51268B5FB6002D4A97 /* MetalKit.framework */,
+				21FA8EE52668160400C80F19 /* ESFramework_M.xcframework */,
+				21C47E322652E200008A9C96 /* TalkBase.framework */,
+				217C9D05265055CD00448E17 /* libz.1.2.5.tbd */,
+				217C9D03265055C300448E17 /* libbz2.1.0.tbd */,
+				217C9D01265055B900448E17 /* libiconv.2.4.0.tbd */,
+				21C8746525921F8800675791 /* libSystem.tbd */,
+				21B15E59252255FD000F649A /* libogg.framework */,
+				21B15E5A252255FD000F649A /* Speex.framework */,
+				2176B73A2371C2F700C2F790 /* CoreAudio.framework */,
+				218A184E22AC1A6E005DA958 /* CoreServices.framework */,
+				211C69AB21A5D5160078227B /* VideoToolbox.framework */,
+				211C69A921A5D4CE0078227B /* Accelerate.framework */,
+				210B3474216D1A9000D32CE5 /* Photos.framework */,
+				210B3472216D1A6900D32CE5 /* AssetsLibrary.framework */,
+				21B403B81FB8216300C35559 /* AVFoundation.framework */,
+				214E814E1ECB644800D7662A /* CoreData.framework */,
+				769233AEA6225D1FD7284E35 /* Pods_GGTalk.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		21A2B04D1E4B8554004C1A89 /* Definitions */ = {
+			isa = PBXGroup;
+			children = (
+				3EFD15AD28CE73FC00C60C24 /* start_logo.png */,
+				3EFD15AE28CE73FC00C60C24 /* start_logo@2x.png */,
+				3EFD15AC28CE73FC00C60C24 /* start_logo@3x.png */,
+				21573F301FC317440090D02F /* DefaultLastWorsComputer.h */,
+				21573F311FC317440090D02F /* DefaultLastWorsComputer.m */,
+			);
+			path = Definitions;
+			sourceTree = "<group>";
+		};
+		21B3681020A636D50034A3B4 /* ProtraitPicker */ = {
+			isa = PBXGroup;
+			children = (
+				21B3683920A638650034A3B4 /* View */,
+				21B3683520A6384C0034A3B4 /* Util */,
+				21B3682D20A6382C0034A3B4 /* Model */,
+				21B3682520A637F40034A3B4 /* lib */,
+				21B3681B20A637D20034A3B4 /* Controller */,
+			);
+			name = ProtraitPicker;
+			sourceTree = "<group>";
+		};
+		21B3681B20A637D20034A3B4 /* Controller */ = {
+			isa = PBXGroup;
+			children = (
+				21B3682020A637E60034A3B4 /* AlbumPickerController.h */,
+				21B3682120A637E60034A3B4 /* AlbumPickerController.m */,
+				21B3681E20A637E60034A3B4 /* ImagePickerController.h */,
+				21B3681F20A637E60034A3B4 /* ImagePickerController.m */,
+				21B3681C20A637E60034A3B4 /* PhotoPickerController.h */,
+				21B3681D20A637E60034A3B4 /* PhotoPickerController.m */,
+			);
+			name = Controller;
+			sourceTree = "<group>";
+		};
+		21B3682520A637F40034A3B4 /* lib */ = {
+			isa = PBXGroup;
+			children = (
+				21B3682920A638110034A3B4 /* VPImageCropper */,
+				21B3682620A638010034A3B4 /* UIImage+scale.h */,
+				21B3682720A638010034A3B4 /* UIImage+scale.m */,
+			);
+			name = lib;
+			sourceTree = "<group>";
+		};
+		21B3682920A638110034A3B4 /* VPImageCropper */ = {
+			isa = PBXGroup;
+			children = (
+				21B3682A20A6381F0034A3B4 /* VPImageCropperViewController.h */,
+				21B3682B20A6381F0034A3B4 /* VPImageCropperViewController.m */,
+			);
+			name = VPImageCropper;
+			sourceTree = "<group>";
+		};
+		21B3682D20A6382C0034A3B4 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				21B3682E20A638380034A3B4 /* AlbumModel.h */,
+				21B3683120A638380034A3B4 /* AlbumModel.m */,
+				21B3682F20A638380034A3B4 /* Asset.h */,
+				21B3683220A638380034A3B4 /* AssetModel.h */,
+				21B3683020A638380034A3B4 /* AssetModel.m */,
+			);
+			name = Model;
+			sourceTree = "<group>";
+		};
+		21B3683520A6384C0034A3B4 /* Util */ = {
+			isa = PBXGroup;
+			children = (
+				21B3683620A638590034A3B4 /* ImageManager.h */,
+				21B3683720A638590034A3B4 /* ImageManager.m */,
+			);
+			name = Util;
+			sourceTree = "<group>";
+		};
+		21B3683920A638650034A3B4 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				21B3683B20A6386F0034A3B4 /* AlbumPickerCell.h */,
+				21B3683A20A6386F0034A3B4 /* AlbumPickerCell.m */,
+				21B3683C20A6386F0034A3B4 /* PhotoCollectionViewCell.h */,
+				21B3683D20A638700034A3B4 /* PhotoCollectionViewCell.m */,
+			);
+			name = View;
+			sourceTree = "<group>";
+		};
+		866A7741CA2E24F1B7B9F7C5 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				4AF9D7298F80A10E1539F524 /* Pods-GGTalk.debug.xcconfig */,
+				90B6A278979A67F9D19A43E5 /* Pods-GGTalk.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		21130B7427622934009C3B5A /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		21A2B0071E4B7F62004C1A89 /* GGTalk */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21A2B0381E4B7F62004C1A89 /* Build configuration list for PBXNativeTarget "GGTalk" */;
+			buildPhases = (
+				8062B25CDA507382CD6AFD81 /* [CP] Check Pods Manifest.lock */,
+				21130B7427622934009C3B5A /* Headers */,
+				21A2B0041E4B7F62004C1A89 /* Sources */,
+				21A2B0051E4B7F62004C1A89 /* Frameworks */,
+				21A2B0061E4B7F62004C1A89 /* Resources */,
+				21F983BC25511803006CC5D0 /* ShellScript */,
+				21C8735B258E471A00675791 /* Embed Frameworks */,
+				50C849A6C2112C274910ECB0 /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GGTalk;
+			productName = OrayTalk;
+			productReference = 21A2B0081E4B7F62004C1A89 /* GGTalk.app */;
+			productType = "com.apple.product-type.application";
+		};
+		21A2B0231E4B7F62004C1A89 /* GGTalkTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21A2B03B1E4B7F62004C1A89 /* Build configuration list for PBXNativeTarget "GGTalkTests" */;
+			buildPhases = (
+				21A2B0201E4B7F62004C1A89 /* Sources */,
+				21A2B0211E4B7F62004C1A89 /* Frameworks */,
+				21A2B0221E4B7F62004C1A89 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				21A2B0261E4B7F62004C1A89 /* PBXTargetDependency */,
+			);
+			name = GGTalkTests;
+			productName = OrayTalkTests;
+			productReference = 21A2B0241E4B7F62004C1A89 /* GGTalkTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		21A2B02E1E4B7F62004C1A89 /* GGTalkUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21A2B03E1E4B7F62004C1A89 /* Build configuration list for PBXNativeTarget "GGTalkUITests" */;
+			buildPhases = (
+				21A2B02B1E4B7F62004C1A89 /* Sources */,
+				21A2B02C1E4B7F62004C1A89 /* Frameworks */,
+				21A2B02D1E4B7F62004C1A89 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				21A2B0311E4B7F62004C1A89 /* PBXTargetDependency */,
+			);
+			name = GGTalkUITests;
+			productName = OrayTalkUITests;
+			productReference = 21A2B02F1E4B7F62004C1A89 /* GGTalkUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		21A2B0001E4B7F62004C1A89 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1250;
+				ORGANIZATIONNAME = "Ping Zhang";
+				TargetAttributes = {
+					21A2B0071E4B7F62004C1A89 = {
+						CreatedOnToolsVersion = 8.2.1;
+						DevelopmentTeam = SE3Z3575YW;
+						LastSwiftMigration = 1230;
+						ProvisioningStyle = Automatic;
+					};
+					21A2B0231E4B7F62004C1A89 = {
+						CreatedOnToolsVersion = 8.2.1;
+						DevelopmentTeam = 2XNRAXJY69;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 21A2B0071E4B7F62004C1A89;
+					};
+					21A2B02E1E4B7F62004C1A89 = {
+						CreatedOnToolsVersion = 8.2.1;
+						DevelopmentTeam = 2XNRAXJY69;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 21A2B0071E4B7F62004C1A89;
+					};
+				};
+			};
+			buildConfigurationList = 21A2B0031E4B7F62004C1A89 /* Build configuration list for PBXProject "GGTalk" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 21A2AFFF1E4B7F62004C1A89;
+			productRefGroup = 21A2B0091E4B7F62004C1A89 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				21A2B0071E4B7F62004C1A89 /* GGTalk */,
+				21A2B0231E4B7F62004C1A89 /* GGTalkTests */,
+				21A2B02E1E4B7F62004C1A89 /* GGTalkUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		21A2B0061E4B7F62004C1A89 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21A2B01E1E4B7F62004C1A89 /* LaunchScreen.storyboard in Resources */,
+				217D7AF31FB60B310084F00A /* Header.bundle in Resources */,
+				3EFD15AF28CE73FC00C60C24 /* start_logo@3x.png in Resources */,
+				217D7AF71FB6F8CB0084F00A /* Resources.bundle in Resources */,
+				21A2B01B1E4B7F62004C1A89 /* Assets.xcassets in Resources */,
+				3EFD15B128CE73FC00C60C24 /* start_logo@2x.png in Resources */,
+				3EFD15B028CE73FC00C60C24 /* start_logo.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21A2B0221E4B7F62004C1A89 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21A2B02D1E4B7F62004C1A89 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		21F983BC25511803006CC5D0 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nAPP_PATH=\"${TARGET_BUILD_DIR}/${WRAPPER_NAME}\"\n\nfind \"$APP_PATH\" -name '*.framework' -type d | while read -r FRAMEWORK\ndo\nFRAMEWORK_EXECUTABLE_NAME=$(defaults read \"$FRAMEWORK/Info.plist\" CFBundleExecutable)\nFRAMEWORK_EXECUTABLE_PATH=\"$FRAMEWORK/$FRAMEWORK_EXECUTABLE_NAME\"\necho \"Executable is $FRAMEWORK_EXECUTABLE_PATH\"\necho $(lipo -info \"$FRAMEWORK_EXECUTABLE_PATH\")\n\nFRAMEWORK_TMP_PATH=\"$FRAMEWORK_EXECUTABLE_PATH-tmp\"\n\ncase \"${TARGET_BUILD_DIR}\" in\n*\"iphonesimulator\")\n    echo \"No need to remove archs\"\n    ;;\n*)\n    if $(lipo \"$FRAMEWORK_EXECUTABLE_PATH\" -verify_arch \"i386\") ; then\n    lipo -output \"$FRAMEWORK_TMP_PATH\" -remove \"i386\" \"$FRAMEWORK_EXECUTABLE_PATH\"\n    echo \"i386 architecture removed\"\n    rm \"$FRAMEWORK_EXECUTABLE_PATH\"\n    mv \"$FRAMEWORK_TMP_PATH\" \"$FRAMEWORK_EXECUTABLE_PATH\"\n    fi\n    if $(lipo \"$FRAMEWORK_EXECUTABLE_PATH\" -verify_arch \"x86_64\") ; then\n    lipo -output \"$FRAMEWORK_TMP_PATH\" -remove \"x86_64\" \"$FRAMEWORK_EXECUTABLE_PATH\"\n    echo \"x86_64 architecture removed\"\n    rm \"$FRAMEWORK_EXECUTABLE_PATH\"\n    mv \"$FRAMEWORK_TMP_PATH\" \"$FRAMEWORK_EXECUTABLE_PATH\"\n    fi\n    ;;\nesac\n\necho \"Completed for executable $FRAMEWORK_EXECUTABLE_PATH\"\necho $(lipo -info \"$FRAMEWORK_EXECUTABLE_PATH\")\n\ndone\n";
+		};
+		50C849A6C2112C274910ECB0 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-GGTalk/Pods-GGTalk-frameworks.sh",
+				"${BUILT_PRODUCTS_DIR}/CryptoSwift/CryptoSwift.framework",
+				"${BUILT_PRODUCTS_DIR}/ELCImagePickerController/ELCImagePickerController.framework",
+				"${BUILT_PRODUCTS_DIR}/IQKeyboardManagerSwift/IQKeyboardManagerSwift.framework",
+				"${BUILT_PRODUCTS_DIR}/MBProgressHUD/MBProgressHUD.framework",
+				"${BUILT_PRODUCTS_DIR}/MJRefresh/MJRefresh.framework",
+				"${BUILT_PRODUCTS_DIR}/MagicalRecord/MagicalRecord.framework",
+				"${BUILT_PRODUCTS_DIR}/Masonry/Masonry.framework",
+				"${BUILT_PRODUCTS_DIR}/RATreeView/RATreeView.framework",
+				"${BUILT_PRODUCTS_DIR}/SVProgressHUD/SVProgressHUD.framework",
+				"${BUILT_PRODUCTS_DIR}/SnapKit/SnapKit.framework",
+				"${BUILT_PRODUCTS_DIR}/SnapKitExtend/SnapKitExtend.framework",
+				"${BUILT_PRODUCTS_DIR}/Toast/Toast.framework",
+				"${BUILT_PRODUCTS_DIR}/Toast-Swift/Toast_Swift.framework",
+				"${BUILT_PRODUCTS_DIR}/YLGIFImage/YLGIFImage.framework",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/CryptoSwift.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ELCImagePickerController.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/IQKeyboardManagerSwift.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MBProgressHUD.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MJRefresh.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/MagicalRecord.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Masonry.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/RATreeView.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SVProgressHUD.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SnapKit.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SnapKitExtend.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Toast.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Toast_Swift.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/YLGIFImage.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-GGTalk/Pods-GGTalk-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		8062B25CDA507382CD6AFD81 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-GGTalk-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		21A2B0041E4B7F62004C1A89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21573F321FC317440090D02F /* DefaultLastWorsComputer.m in Sources */,
+				21B3683820A638590034A3B4 /* ImageManager.m in Sources */,
+				21F9CC1A20EBE8AF00F005A8 /* GroupInfoViewController.m in Sources */,
+				213FBCB3209795FD00B8F4E1 /* XPModalPresentationController.m in Sources */,
+				2153CDD01FE16D5700674299 /* Event2ChatFormBridge.m in Sources */,
+				213FBCB4209795FD00B8F4E1 /* XPModalConfiguration.m in Sources */,
+				2108E21E2250C4FF0043520B /* MediaCommunicationChatViewController.m in Sources */,
+				2175E1D62342125E006816A8 /* AddGroupRequestListViewController.m in Sources */,
+				21F2B7CC1FDD89C80036E623 /* ChatFormControllerManager.m in Sources */,
+				2100CCF520736C7E00C060D2 /* UIViewController+RESideMenu.m in Sources */,
+				2144E65B233806AF00521B2A /* UIButton(Badge).m in Sources */,
+				21B2189423563785004B7ACB /* GroupDetailViewController.m in Sources */,
+				219458A62384663F00441C98 /* GGTalkLoginUtility.m in Sources */,
+				1066C8D923759A72004503D8 /* FindFirendViewController.m in Sources */,
+				108420A2236A8BAF00239BA9 /* UpdateData4TextViewController.m in Sources */,
+				2144E65523379F8E00521B2A /* AddFriendRequestViewController.m in Sources */,
+				213FBCB72097A05500B8F4E1 /* ModifyUserCommentViewController.m in Sources */,
+				21F53EDB1EE5945300DCAD90 /* GGTalkUITabBarController.m in Sources */,
+				21B3682220A637E60034A3B4 /* PhotoPickerController.m in Sources */,
+				103B285123683F13000E10EE /* UpdateNameViewController.m in Sources */,
+				211C6FD026FA188000695809 /* FriendChatViewController.swift in Sources */,
+				21F2414C23391AF100D9CA6C /* AddFriendRequestListViewController.m in Sources */,
+				21B2188E2354D51F004B7ACB /* UserInformationViewController.m in Sources */,
+				218EFAB6258DD4DE00677C33 /* Empty.swift in Sources */,
+				21B3683E20A638700034A3B4 /* AlbumPickerCell.m in Sources */,
+				215E33731FC08B2000F7029B /* GroupListViewController.m in Sources */,
+				21B3683320A638380034A3B4 /* AssetModel.m in Sources */,
+				21EB782D1EC783100084EBEB /* GGTalkBaseViewController.m in Sources */,
+				21B3682C20A6381F0034A3B4 /* VPImageCropperViewController.m in Sources */,
+				21EFCFFC27001BCF00FCFD30 /* GroupChatViewController.swift in Sources */,
+				2100CCF620736C7E00C060D2 /* RECommonFunctions.m in Sources */,
+				2157EFEC1FD1575D00AC77E5 /* Event2ListViewBridge.m in Sources */,
+				21A2B0101E4B7F62004C1A89 /* AppDelegate.m in Sources */,
+				21E95744257AB21400068BD7 /* ApplyGroupViewController.m in Sources */,
+				21FA8EDE26680A1E00C80F19 /* GroupMediaCommunicationViewController.swift in Sources */,
+				10248E18237BB2150081D3DE /* ForgetPwdViewController.m in Sources */,
+				21A2B00D1E4B7F62004C1A89 /* main.m in Sources */,
+				21CF121723093E5A007BA44A /* UnitListSelectionViewController.m in Sources */,
+				21B3683F20A638700034A3B4 /* PhotoCollectionViewCell.m in Sources */,
+				21B63DB9206C15FD009CD2F2 /* NSArray(GGTalk).m in Sources */,
+				21B3682420A637E60034A3B4 /* AlbumPickerController.m in Sources */,
+				21B3683420A638380034A3B4 /* AlbumModel.m in Sources */,
+				215B3E2725860FC0006950A1 /* GroupMemberVideoChatSelectionViewController.m in Sources */,
+				10BAE6DA2376A3F300E734E5 /* ApplyFriendViewController.m in Sources */,
+				21E2FFBB1EC19455004E8366 /* RootViewController.m in Sources */,
+				21F5DE08208D07A9004A4145 /* UserDetailViewController.m in Sources */,
+				21AE527D1EC4DF600022FE28 /* RecentChatListViewController.m in Sources */,
+				21A5E4C92177895600791A9C /* InviteUserIntoGroupViewController.m in Sources */,
+				21E9F9772173A4BB007DC00D /* ModifyGroupInfoViewController.m in Sources */,
+				108449372386748B005235B9 /* DissolutionGroupViewController.m in Sources */,
+				103B285423691724000E10EE /* UpdateSignNameViewController.m in Sources */,
+				219479311FD08DEB00DE94ED /* DefaultLastWordsComputer.m in Sources */,
+				21B3682820A638010034A3B4 /* UIImage+scale.m in Sources */,
+				2175E1E223424CFF006816A8 /* GroupMembersForAtViewController.m in Sources */,
+				2100CCF720736C7E00C060D2 /* RESideMenu.m in Sources */,
+				213FBCB0209795FD00B8F4E1 /* XPModalPercentDrivenInteractiveTransition.m in Sources */,
+				1085BD7B2384C30700867E32 /* ChangePhoneViewController.m in Sources */,
+				21B218912355E8EE004B7ACB /* CreateModifyGroupViewController.m in Sources */,
+				213FBCB1209795FD00B8F4E1 /* XPModalTransitioningDelegate.m in Sources */,
+				21E9F97421739A8D007DC00D /* CreateGroupViewController.m in Sources */,
+				2100CCFA20736C9D00C060D2 /* LeftMenuViewController.m in Sources */,
+				21213EE320ADD77F003EC26B /* ModifyPasswordViewController.m in Sources */,
+				213FBCAF209795FD00B8F4E1 /* XPModalAnimatedTransitioning.m in Sources */,
+				218BF6D81EF0322100CFFBE6 /* ContactsListViewController.m in Sources */,
+				21B3682320A637E60034A3B4 /* ImagePickerController.m in Sources */,
+				2101C9B420B46A9900AF38A2 /* SearchViewController.m in Sources */,
+				10C069EF236FFA23001FBB75 /* ChooseGroupTableViewController.m in Sources */,
+				213FBCB2209795FD00B8F4E1 /* UIViewController+XPModal.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21A2B0201E4B7F62004C1A89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21A2B0291E4B7F62004C1A89 /* OrayTalkTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21A2B02B1E4B7F62004C1A89 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21A2B0341E4B7F62004C1A89 /* GGTalkUITests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		21A2B0261E4B7F62004C1A89 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 21A2B0071E4B7F62004C1A89 /* GGTalk */;
+			targetProxy = 21A2B0251E4B7F62004C1A89 /* PBXContainerItemProxy */;
+		};
+		21A2B0311E4B7F62004C1A89 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 21A2B0071E4B7F62004C1A89 /* GGTalk */;
+			targetProxy = 21A2B0301E4B7F62004C1A89 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		21A2B01C1E4B7F62004C1A89 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				21A2B01D1E4B7F62004C1A89 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		21A2B0361E4B7F62004C1A89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = NO;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = NO;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEFINES_MODULE = YES;
+				ENABLE_BITCODE = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				EXCLUDED_ARCHS = armv7;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries/speex",
+					"$(SRCROOT)/../../Libraries/",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_TREAT_INCOMPATIBLE_POINTER_TYPE_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries/",
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries/speex",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LIBRARY_SEARCH_PATHS = "";
+				MODULEMAP_FILE = "";
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_MODULE_NAME = GGTalk;
+				SDKROOT = iphoneos;
+				SWIFT_INCLUDE_PATHS = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "GGTalk-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/../../Libraries/**";
+				USE_HEADERMAP = YES;
+				VALIDATE_WORKSPACE = YES;
+			};
+			name = Debug;
+		};
+		21A2B0371E4B7F62004C1A89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = NO;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = NO;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEFINES_MODULE = YES;
+				ENABLE_BITCODE = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				EXCLUDED_ARCHS = armv7;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries/speex",
+					"$(SRCROOT)/../../Libraries/",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_INCOMPATIBLE_POINTER_TYPE_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../../Libraries/",
+					"$(SRCROOT)/../../Libraries/ESFrameworkBoots_M",
+					"$(SRCROOT)/../../Libraries/ESFramework_M",
+					"$(SRCROOT)/../../Libraries/speex",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				LIBRARY_SEARCH_PATHS = "";
+				MODULEMAP_FILE = "";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				PRODUCT_MODULE_NAME = GGTalk;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_INCLUDE_PATHS = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "GGTalk-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				USER_HEADER_SEARCH_PATHS = "$(SRCROOT)/../../Libraries/**";
+				USE_HEADERMAP = YES;
+				VALIDATE_PRODUCT = YES;
+				VALIDATE_WORKSPACE = YES;
+			};
+			name = Release;
+		};
+		21A2B0391E4B7F62004C1A89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4AF9D7298F80A10E1539F524 /* Pods-GGTalk.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)/**";
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MBProgressHUD/MBProgressHUD.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MJRefresh/MJRefresh.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Masonry/Masonry.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RATreeView/RATreeView.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SVProgressHUD/SVProgressHUD.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SnapKit/SnapKit.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/YLGIFImage/YLGIFImage.framework/Headers\"",
+				);
+				INFOPLIST_FILE = "$(SRCROOT)/GGTalk/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				LLVM_LTO = NO;
+				MODULEMAP_PRIVATE_FILE = "";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-framework",
+					"\"CoreGraphics\"",
+					"-lstdc++",
+					"-lc++",
+					"-all_load",
+					"-weak_framework",
+					CryptoKit,
+				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.GGTalk.Demo1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_ENFORCE_EXCLUSIVE_ACCESS = on;
+				SWIFT_INCLUDE_PATHS = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "GGTalk/GGTalk-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
+				USER_HEADER_SEARCH_PATHS = "";
+			};
+			name = Debug;
+		};
+		21A2B03A1E4B7F62004C1A89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 90B6A278979A67F9D19A43E5 /* Pods-GGTalk.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = NO;
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = SE3Z3575YW;
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_OPTIMIZATION_LEVEL = s;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MBProgressHUD/MBProgressHUD.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MJRefresh/MJRefresh.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Masonry/Masonry.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RATreeView/RATreeView.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SVProgressHUD/SVProgressHUD.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SnapKit/SnapKit.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.framework/Headers\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/YLGIFImage/YLGIFImage.framework/Headers\"",
+				);
+				INFOPLIST_FILE = "$(SRCROOT)/GGTalk/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				LLVM_LTO = NO;
+				MODULEMAP_PRIVATE_FILE = "";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-framework",
+					"\"CoreGraphics\"",
+					"-lstdc++",
+					"-lc++",
+					"-all_load",
+					"-weak_framework",
+					CryptoKit,
+				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D COCOAPODS";
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.GGTalk.Demo1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_ENFORCE_EXCLUSIVE_ACCESS = on;
+				SWIFT_INCLUDE_PATHS = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "GGTalk/GGTalk-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				SYSTEM_FRAMEWORK_SEARCH_PATHS = "";
+				USER_HEADER_SEARCH_PATHS = "";
+			};
+			name = Release;
+		};
+		21A2B03C1E4B7F62004C1A89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = 2XNRAXJY69;
+				INFOPLIST_FILE = GGTalkTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.GGTalkTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GGTalk.app/GGTalk";
+			};
+			name = Debug;
+		};
+		21A2B03D1E4B7F62004C1A89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = 2XNRAXJY69;
+				INFOPLIST_FILE = GGTalkTests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.GGTalkTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GGTalk.app/GGTalk";
+			};
+			name = Release;
+		};
+		21A2B03F1E4B7F62004C1A89 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				DEVELOPMENT_TEAM = 2XNRAXJY69;
+				INFOPLIST_FILE = GGTalkUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.GGTalkUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = GGTalk;
+			};
+			name = Debug;
+		};
+		21A2B0401E4B7F62004C1A89 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				DEVELOPMENT_TEAM = 2XNRAXJY69;
+				INFOPLIST_FILE = GGTalkUITests/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = Oray.GGTalkUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = GGTalk;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		21A2B0031E4B7F62004C1A89 /* Build configuration list for PBXProject "GGTalk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21A2B0361E4B7F62004C1A89 /* Debug */,
+				21A2B0371E4B7F62004C1A89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		21A2B0381E4B7F62004C1A89 /* Build configuration list for PBXNativeTarget "GGTalk" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21A2B0391E4B7F62004C1A89 /* Debug */,
+				21A2B03A1E4B7F62004C1A89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		21A2B03B1E4B7F62004C1A89 /* Build configuration list for PBXNativeTarget "GGTalkTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21A2B03C1E4B7F62004C1A89 /* Debug */,
+				21A2B03D1E4B7F62004C1A89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		21A2B03E1E4B7F62004C1A89 /* Build configuration list for PBXNativeTarget "GGTalkUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21A2B03F1E4B7F62004C1A89 /* Debug */,
+				21A2B0401E4B7F62004C1A89 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 21A2B0001E4B7F62004C1A89 /* Project object */;
+}

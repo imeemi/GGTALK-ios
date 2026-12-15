@@ -1,0 +1,11 @@
+framework module OrayTalkGUI {
+  umbrella header "OrayTalkGUI.h"
+
+  export *
+  module * { export * }
+}
+
+module OrayTalkGUI.Swift {
+    header "OrayTalkGUI-Swift.h"
+    requires objc
+}

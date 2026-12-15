@@ -1,0 +1,128 @@
+name: Build GGTalk IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      server_ip:
+        description: '服务器 IP（Rapid Engine 地址）'
+        required: false
+        default: '192.168.1.119'
+      server_port:
+        description: 'Rapid Engine 端口'
+        required: false
+        default: '4530'
+      omcs_port:
+        description: 'OMCS 音视频端口'
+        required: false
+        default: '9900'
+      xcode_version:
+        description: 'Xcode 版本（如 15.4，留空用 runner 默认）'
+        required: false
+        default: ''
+  push:
+    branches:
+      - main
+    paths:
+      - 'GGTalkSolution/**'
+      - 'Libraries/**'
+      - 'scripts/**'
+      - '.github/workflows/build-ios.yml'
+
+jobs:
+  build:
+    # macOS runner 是 iOS 编译的唯一可行环境
+    runs-on: macos-14
+    timeout-minutes: 60
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          # Pods 已随仓库提交，无需 submodules；保留完整历史便于排查
+          fetch-depth: 1
+
+      - name: 选择 Xcode 版本
+        run: |
+          if [ -n "${{ inputs.xcode_version }}" ]; then
+            sudo xcode-select -s "/Applications/Xcode_${{ inputs.xcode_version }}.app"
+          fi
+          xcodebuild -version
+          swift --version
+
+      - name: 安装 ldid（伪签名工具）
+        run: |
+          brew install ldid || echo "ldid 安装失败，将回退到 codesign ad-hoc"
+
+      - name: 校验工程结构
+        run: |
+          set -e
+          echo "--- 关键路径检查 ---"
+          for p in \
+            "GGTalkSolution/GGTalkSolution.xcworkspace" \
+            "GGTalkSolution/GGTalk/GGTalk.xcodeproj" \
+            "GGTalkSolution/GGTalkGUI/GGTalkGUI.xcodeproj" \
+            "GGTalkSolution/TalkBase/TalkBase.xcodeproj" \
+            "GGTalkSolution/TalkCommon/TalkCommon.xcodeproj" \
+            "GGTalkSolution/Pods/Pods.xcodeproj" \
+            "GGTalkSolution/Podfile.lock" \
+            "GGTalkSolution/Pods/Manifest.lock" \
+            "Libraries/OMCSFramework.xcframework" \
+            "Libraries/ESFramework_M/ESFramework_M.xcframework" \
+            "Libraries/speex/Speex.framework" ; do
+            if [ -e "$p" ]; then echo "OK   $p"; else echo "缺失 $p"; exit 1; fi
+          done
+          echo "--- 共享 scheme 检查 ---"
+          for s in \
+            "GGTalkSolution/GGTalk/GGTalk.xcodeproj/xcshareddata/xcschemes/GGTalk.xcscheme" \
+            "GGTalkSolution/GGTalkGUI/GGTalkGUI.xcodeproj/xcshareddata/xcschemes/GGTalkGUI.xcscheme" \
+            "GGTalkSolution/TalkBase/TalkBase.xcodeproj/xcshareddata/xcschemes/TalkBase.xcscheme" \
+            "GGTalkSolution/TalkCommon/TalkCommon.xcodeproj/xcshareddata/xcschemes/TalkCommon.xcscheme" ; do
+            if [ -f "$s" ]; then echo "OK   $s"; else echo "缺失 $s"; exit 1; fi
+          done
+          echo "--- Pods 锁文件一致性 ---"
+          diff -q GGTalkSolution/Podfile.lock GGTalkSolution/Pods/Manifest.lock && echo "锁文件一致"
+
+      - name: 构建 IPA
+        env:
+          SERVER_IP: ${{ inputs.server_ip || '192.168.1.119' }}
+          SERVER_PORT: ${{ inputs.server_port || '4530' }}
+          OMCS_PORT: ${{ inputs.omcs_port || '9900' }}
+        run: |
+          chmod +x scripts/build_ipa.sh
+          ./scripts/build_ipa.sh
+
+      - name: 校验 IPA 内容
+        run: |
+          set -e
+          IPA="dist/GGTalk.ipa"
+          [ -f "$IPA" ] || { echo "未生成 IPA"; exit 1; }
+          ls -lh "$IPA"
+          rm -rf /tmp/ipacheck && mkdir -p /tmp/ipacheck
+          unzip -q "$IPA" -d /tmp/ipacheck
+          APP="/tmp/ipacheck/Payload/GGTalk.app"
+          echo "--- 服务器配置 ---"
+          /usr/libexec/PlistBuddy -c "Print :'Address of Rapid Engine'" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :'Port of Rapid Engine'" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :'Port of OMCS'" "$APP/Info.plist"
+          echo "--- 架构 ---"
+          lipo -info "$APP/GGTalk"
+          echo "--- 内嵌框架 ---"
+          ls "$APP/Frameworks" 2>/dev/null | head -30 || echo "无 Frameworks 目录"
+
+      - name: 上传 IPA 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: GGTalk-IPA
+          path: |
+            dist/GGTalk.ipa
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: 上传构建日志（失败时排查用）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build/xcodebuild.log
+          retention-days: 7
+          if-no-files-found: ignore

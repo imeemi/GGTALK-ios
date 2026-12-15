@@ -1,0 +1,6 @@
+framework module OMCSFramework {
+  umbrella header "OMCSFramework.h"
+
+  export *
+  module * { export * }
+}

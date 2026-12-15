@@ -1,0 +1,720 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.6.1 (swiftlang-5.6.0.323.66 clang-1316.0.20.12)
+// swift-module-flags: -target x86_64-apple-ios12.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -module-name OrayTalkGUI
+import CoreFoundation
+import CoreServices
+import ELCImagePickerController
+import Foundation
+import MJRefresh
+import OMCSFramework
+@_exported import OrayTalkGUI
+import PhotosUI
+import RATreeView
+import SnapKit
+import SnapKitExtend
+import Swift
+import TalkBase
+import TalkCommon
+import Toast
+import UIKit
+import _Concurrency
+@objc public protocol UnitSelectTableViewCellDelegate {
+  @objc(selectChangedToValue:withModel:) func selectChangedToValue(selectValue: Swift.Bool, unitModel: TalkBase.IOrayTalkUnit)
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class UnitSelectTableViewCell : UIKit.UITableViewCell {
+  @objc @_Concurrency.MainActor(unsafe) public var unitModel: TalkBase.IOrayTalkUnit? {
+    get
+  }
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: OrayTalkGUI.UnitSelectTableViewCellDelegate?
+  @objc(setModel:canSelect:) @_Concurrency.MainActor(unsafe) public func setModel(model: TalkBase.IOrayTalkUnit, selectFlag: Swift.Bool)
+  @available(iOS 3.0, *)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@objc public class UIChatRecordModel : ObjectiveC.NSObject {
+  @objc public var chatBoxContent: ESFrameworkBoots_M.TextChatBoxContent?
+  @objc public var speaker: TalkBase.IOrayTalkUser?
+  @objc public var destUser: TalkBase.IOrayTalkUnit?
+  @objc public var speakTime: Foundation.Date?
+  @objc public var textColor: UIKit.UIColor?
+  @objc public var echoFlag: Swift.Bool
+  @objc public var isSnapchat: Swift.Bool
+  @objc public var snapchatId: Swift.String?
+  @objc public var snapchatCreatorId: Swift.String?
+  @objc public var isClick: Swift.Bool
+  @objc public var snapchatTime: Swift.UInt
+  @objc public var sendStatus: TalkCommon.ChatRecordSendingStatus
+  @objc(initWithContent:speaker:speakTime:destUser:textColor:) public init(context: ESFrameworkBoots_M.TextChatBoxContent, speaker: TalkBase.IOrayTalkUser, speakTime: Foundation.Date, destUser: TalkBase.IOrayTalkUnit, textColor: UIKit.UIColor)
+  @objc(initWithContent:speaker:speakTime:destUser:sendStatus:textColor:) convenience public init(context: ESFrameworkBoots_M.TextChatBoxContent, speaker: TalkBase.IOrayTalkUser, speakTime: Foundation.Date, destUser: TalkBase.IOrayTalkUnit, sendIndicator: TalkCommon.ChatRecordSendingStatus, textColor: UIKit.UIColor)
+  @objc(initWithContent:speaker:speakTime:destUser:textColor:isSnapchat:snapchatId:snapchatCreatorId:) convenience public init(context: ESFrameworkBoots_M.TextChatBoxContent, speaker: TalkBase.IOrayTalkUser, speakTime: Foundation.Date, destUser: TalkBase.IOrayTalkUnit, textColor: UIKit.UIColor, isSnapchat: Swift.Bool, snapchatId: Swift.String?, snapchatCreatorId: Swift.String?)
+  @objc deinit
+}
+public typealias compareDelegate = (_ item: OrayTalkGUI.ChatListItem) -> Foundation.ComparisonResult
+public typealias compareChatListItemDelegate = (_ item1: OrayTalkGUI.ChatListItem, _ item2: OrayTalkGUI.ChatListItem) -> Swift.Bool
+public typealias compareChatListSubItemDelegate = (_ item1: OrayTalkGUI.ChatListSubItem, _ item2: OrayTalkGUI.ChatListSubItem) -> Swift.Bool
+@objc public enum TabItemsOrders : Swift.Int {
+  case RECENT_CHAT_TAB_INDEX = 0
+  case ORGANIZATION_TAB_INDEX = 1
+  case MY_FRIENDS_TAB_INDEX = 2
+  case MY_GROUP_TAB_INDEX = 3
+  case MY_SETTING_TAB_INDEX = 4
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@objc public class ChatListItem : ObjectiveC.NSObject, Foundation.NSCopying {
+  @objc public var text: Swift.String?
+  @objc public var isOpen: Swift.Bool
+  @objc public var twinkleSubItemNumber: Swift.Int
+  @objc public var isTwinkleHide: Swift.Bool
+  @objc public var subItems: OrayTalkGUI.ChatListSubItemCollection?
+  @objc public var ownerChatListBox: OrayTalkGUI.ChatListBox?
+  @objc public func compare(other: OrayTalkGUI.ChatListItem) -> Foundation.ComparisonResult
+  @objc public func copy(with zone: ObjectiveC.NSZone? = nil) -> Any
+  @objc(initWithCurrentUserId:) required public init(currentUserId: Swift.String)
+  @objc(initWithText:openIndicator:withSubItemsList:currentUserId:) public init(text: Swift.String?, openFlag: Swift.Bool, subItemsList: Swift.Array<OrayTalkGUI.ChatListSubItem>?, currentUserId: Swift.String)
+  @objc(initWithText:withSubItemsList:currentUserId:) convenience public init(text: Swift.String?, subItemsList: Swift.Array<OrayTalkGUI.ChatListSubItem>?, currentUserId: Swift.String)
+  @objc(initWithText:openIndicator:currentUserId:) convenience public init(text: Swift.String?, openFlag: Swift.Bool, currentUserId: Swift.String)
+  @objc(initWithSubItemsArray:currentUserId:) convenience public init(subItemsList: Swift.Array<OrayTalkGUI.ChatListSubItem>, currentUserId: Swift.String)
+  @objc(initWithText:currentUserId:) convenience public init(text: Swift.String, currentUserId: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class OTRATreeViewCell : UIKit.UITableViewCell {
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var nameTextLabel: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var headImage: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var expandIndicatorImg: UIKit.UIImageView!
+  @objc(treeViewCellWith:withIdentifier:) @_Concurrency.MainActor(unsafe) public static func treeViewCellWith(treeView: RATreeView.RATreeView, identifier: Swift.String) -> OrayTalkGUI.OTRATreeViewCell?
+  @objc override dynamic public func awakeFromNib()
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public func setSelected(_ selected: Swift.Bool, animated: Swift.Bool)
+  @objc(setCellInfoWithTitle:level:children:imageName:) @_Concurrency.MainActor(unsafe) public func setCellInfo(titleName: Swift.String, level: Swift.Int, childrenCount: Swift.Int, imagePath: Swift.String)
+  @available(iOS 3.0, *)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@objc public protocol UserInfoCellForGroupDelegate {
+  @objc(cellToCheckedStatusChanged:status:) optional func cellToCheckedStatusChanged(userId: Swift.String, status: Swift.Bool)
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class UserInfoCellForGroup : UIKit.UITableViewCell {
+  @objc @_Concurrency.MainActor(unsafe) public var checkBox: UIKit.UIButton?
+  @objc @_Concurrency.MainActor(unsafe) public var showCheckBox: Swift.Bool
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: OrayTalkGUI.UserInfoCellForGroupDelegate?
+  @objc @_Concurrency.MainActor(unsafe) public func disableCheckBox()
+  @objc @_Concurrency.MainActor(unsafe) public func enableCheckBox()
+  @objc(setUser:isSelected:) @_Concurrency.MainActor(unsafe) public func setUserId(user: TalkBase.IOrayTalkUser, selected: Swift.Bool)
+  @objc(dequeueFromTableView:identifier:) @_Concurrency.MainActor(unsafe) public static func dequeueFromTableView(tableView: UIKit.UITableView, identifier: Swift.String) -> OrayTalkGUI.UserInfoCellForGroup?
+  @available(iOS 3.0, *)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class OrgView : OrayTalkGUI.OrayTalkTreeViewBaseComponent {
+  @_Concurrency.MainActor(unsafe) public var inBatchLoad: Swift.Bool {
+    get
+  }
+  @objc(unitCommentNameChanged:) @_Concurrency.MainActor(unsafe) public func unitCommentNameChanged(unit: TalkBase.IOrayTalkUnit)
+  @objc(removeOrgById:) @_Concurrency.MainActor(unsafe) public func removeOrgById(orgId: Swift.String)
+  @objc(changeOrgNameById:name:) @_Concurrency.MainActor(unsafe) public func changeOrgNameById(orgId: Swift.String, orgName: Swift.String)
+  @objc(addOrg:) @_Concurrency.MainActor(unsafe) public func addOrg(org: TalkBase.IOrayTalkOrgItem)
+  @objc(addUser:) @_Concurrency.MainActor(unsafe) public func addUser(user: TalkBase.IOrayTalkUser)
+  @objc(initWithOrgList:currentUser:resourceCenter:) @_Concurrency.MainActor(unsafe) public init(orgList: [TalkBase.IOrayTalkOrgItem], currentUser: TalkBase.IOrayTalkUser, resourceCenter: TalkBase.ResourceCenter<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>)
+  @objc @_Concurrency.MainActor(unsafe) public func loadUserData()
+  @objc(updateUser:) @_Concurrency.MainActor(unsafe) public func updateUser(user: TalkBase.IOrayTalkUser)
+  @objc(removeUserById:) @_Concurrency.MainActor(unsafe) public func removeUserById(userId: Swift.String)
+  @objc @_Concurrency.MainActor(unsafe) public func expandRoot()
+  @_Concurrency.MainActor(unsafe) public var onlyShowOnlineUser: Swift.Bool {
+    get
+    set
+  }
+  @objc(userStatusChangedWithId:status:) @_Concurrency.MainActor(unsafe) public func userStatusChanged(userId: Swift.String, status: TalkCommon.OrayTalkUserStatus)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, willExpandRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, willCollapseRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, numberOfChildrenOfItem item: Any?) -> Swift.Int
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, heightForRowForItem item: Any) -> CoreGraphics.CGFloat
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, shouldExpandRowForItem item: Any) -> Swift.Bool
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, cellForItem item: Any?) -> UIKit.UITableViewCell
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, child index: Swift.Int, ofItem item: Any?) -> Any
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class CategoryViewCell : UIKit.UITableViewCell {
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var indicatorImage: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var cellTitle: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var countLabl: UIKit.UILabel!
+  @objc(treeViewCellWith:withIdentifier:) @_Concurrency.MainActor(unsafe) public static func treeViewCellWith(treeView: RATreeView.RATreeView, identifier: Swift.String) -> OrayTalkGUI.CategoryViewCell?
+  @objc(expandedChild:) @_Concurrency.MainActor(unsafe) public func expandedChild(expandIndicator: Swift.Bool)
+  @objc(setWithTitle:withOnlineCount:withTotalCount:) @_Concurrency.MainActor(unsafe) public func setWithTitle(title: Swift.String, onlineCount: Swift.UInt, totalCount: Swift.UInt)
+  @objc override dynamic public func awakeFromNib()
+  @available(iOS 3.0, *)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@objc public protocol RecentListBoxDelegate {
+  @objc(rowOfUnitTouchedWithItemForRecentBoxList:unread:) optional func rowOfUnitTouchedWithItemForRecentBoxList(unit: TalkBase.IOrayTalkUnit, unreadOfUnit: Swift.UInt)
+}
+@objc public protocol RecentListBoxOperationDelegate {
+  @objc(deleteRecentChatItem:) optional func deleteRecentChatItem(chatItem: OrayTalkGUI.ChatListSubItem)
+}
+@_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class RecentListBox : OrayTalkGUI.OrayTalkTreeViewBaseComponent {
+  @objc @_Concurrency.MainActor(unsafe) weak public var recentListBoxDelegate: OrayTalkGUI.RecentListBoxDelegate?
+  @objc @_Concurrency.MainActor(unsafe) weak public var recentListBoxOperationDelegate: OrayTalkGUI.RecentListBoxOperationDelegate?
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, titleForDeleteConfirmationButtonForRowForItem item: Any) -> Swift.String
+  @objc(winitWithCurrentUser:) @_Concurrency.MainActor(unsafe) public init(currentUser: TalkBase.IOrayTalkUser)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, commit editingStyle: UIKit.UITableViewCell.EditingStyle, forRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, didSelectRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, heightForRowForItem item: Any) -> CoreGraphics.CGFloat
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, cellForItem item: Any?) -> UIKit.UITableViewCell
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, numberOfChildrenOfItem item: Any?) -> Swift.Int
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, child index: Swift.Int, ofItem item: Any?) -> Any
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, shouldExpandRowForItem item: Any) -> Swift.Bool
+  @objc @_Concurrency.MainActor(unsafe) public func clear()
+  @objc(addRecentUnit:index:lastWords:chatTime:unreadCount:) @_Concurrency.MainActor(unsafe) public func addRecentUnit(_ unit: TalkBase.IOrayTalkUnit, insertIndex: Swift.Int, lastWords: Swift.String, latestChatTime: Foundation.Date, unreadCount: Swift.UInt)
+  @objc(unitCommentNameChanged:) @_Concurrency.MainActor(unsafe) public func unitCommentNameChanged(_ unit: TalkBase.IOrayTalkUnit)
+  @objc(unitInfoChanged:) @_Concurrency.MainActor(unsafe) public func unitInfoChanged(_ unit: TalkBase.IOrayTalkUnit)
+  @objc(userStatusChanged:) @_Concurrency.MainActor(unsafe) public func userStatusChanged(_ unit: TalkBase.IOrayTalkUnit)
+  @objc(removeUnitById:) @_Concurrency.MainActor(unsafe) public func removeUnitById(_ unitId: Swift.String)
+  @objc(setLastWordsToUnit:lastWords:unreadCount:chatTime:) @_Concurrency.MainActor(unsafe) public func setLastWordsToUnit(_ unit: TalkBase.IOrayTalkUnit, lastwords: Swift.String, unreadCount: Swift.UInt, chatTime: Foundation.Date)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class UnitListBox : OrayTalkGUI.OrayTalkTreeViewBaseComponent, OrayTalkGUI.OrayTalkRATreeViewCellDelegate {
+  @objc @_Concurrency.MainActor(unsafe) public var preLoadCatalog: Swift.Bool
+  @objc @_Concurrency.MainActor(unsafe) public var friendsMobile: Swift.Bool
+  @objc @_Concurrency.MainActor(unsafe) public var userContextMenuVisible: Swift.Bool
+  @objc @_Concurrency.MainActor(unsafe) public var defaultGroupCatalogName: Swift.String?
+  @objc @_Concurrency.MainActor(unsafe) public var defaultFriendCatalogName: Swift.String?
+  @objc @_Concurrency.MainActor(unsafe) public var chatListBox: OrayTalkGUI.ChatListBox? {
+    get
+  }
+  @objc @_Concurrency.MainActor(unsafe) public var selectedUnit: TalkBase.IOrayTalkUnit? {
+    get
+  }
+  @objc(removeUnit:) @_Concurrency.MainActor(unsafe) public func removeUnit(unitId: Swift.String)
+  @objc(selectUnitById:sprintEvent:) @_Concurrency.MainActor(unsafe) public func selectUnitById(unitId: Swift.String, springTouchEvent: Swift.Bool)
+  @objc(getUnitCount:) @_Concurrency.MainActor(unsafe) public func getUnitCountByCatalog(catalog: Swift.String?) -> Swift.Int
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, editingStyleForRowForItem item: Any) -> UIKit.UITableViewCell.EditingStyle
+  @objc @_Concurrency.MainActor(unsafe) public func compare(x: OrayTalkGUI.ChatListSubItem?, y: OrayTalkGUI.ChatListSubItem?) -> Foundation.ComparisonResult
+  @objc(userStatusChanged:) @_Concurrency.MainActor(unsafe) public func userStatusChanged(unit: TalkBase.IOrayTalkUnit)
+  @objc(searchChatListSubItem:) @_Concurrency.MainActor(unsafe) public func searchChatListSubItem(idOrName: Swift.String) -> Swift.Array<OrayTalkGUI.ChatListSubItem>
+  @objc(unitCommentNameChanged:) @_Concurrency.MainActor(unsafe) public func unitCommentNameChanged(unit: TalkBase.IOrayTalkUnit)
+  @objc(unitInfoChanged:) @_Concurrency.MainActor(unsafe) public func unitInfoChanged(unit: TalkBase.IOrayTalkUnit)
+  @objc(containUser:) @_Concurrency.MainActor(unsafe) public func containUser(userId: Swift.String) -> Swift.Bool
+  @objc @_Concurrency.MainActor(unsafe) public func expandAllCatalog()
+  @objc(expandCatalog:) @_Concurrency.MainActor(unsafe) public func expandCatalog(catalog: Swift.String)
+  @objc @_Concurrency.MainActor(unsafe) public func restoreExpandCatalog()
+  @objc @_Concurrency.MainActor(unsafe) public func sortAllUnit()
+  @objc(setAllUnitOfflineById:) @_Concurrency.MainActor(unsafe) public func setAllUnitOffline(unitId: Swift.String)
+  @objc @_Concurrency.MainActor(unsafe) public func setAllUnitOffline()
+  @objc @_Concurrency.MainActor(unsafe) public func closeAllCatalog()
+  @objc(closeCatalog:) @_Concurrency.MainActor(unsafe) public func closeCatalog(catalog: Swift.String)
+  @objc(assureCatalog:) @_Concurrency.MainActor(unsafe) public func assureCatalog(catalog: Swift.String)
+  @discardableResult
+  @objc(addUnit:) @_Concurrency.MainActor(unsafe) public func addUnit(unit: TalkBase.IOrayTalkUnit) -> OrayTalkGUI.ChatListSubItem
+  @objc(moveFriend:fromCatalog:toCatalog:) @_Concurrency.MainActor(unsafe) public func moveFriend(friendId: Swift.String, oldCatalog: Swift.String, newCatalog: Swift.String)
+  @objc(initByCurrentUser:) @_Concurrency.MainActor(unsafe) public init(currentUser: TalkBase.IOrayTalkUser)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, heightForRowForItem item: Any) -> CoreGraphics.CGFloat
+  @_Concurrency.MainActor(unsafe) @objc public func headImageOnTouchedWithItem(it: OrayTalkGUI.ChatListSubItem?)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, didSelectRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, cellForItem item: Any?) -> UIKit.UITableViewCell
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, shouldExpandRowForItem item: Any) -> Swift.Bool
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, willExpandRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, willCollapseRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, child index: Swift.Int, ofItem item: Any?) -> Any
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, numberOfChildrenOfItem item: Any?) -> Swift.Int
+  @objc deinit
+}
+@objc public protocol OrayTalkRATreeViewCellDelegate {
+  @objc optional func headImageOnTouchedWithItem(it: OrayTalkGUI.ChatListSubItem?)
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class ContactRATreeViewCell : UIKit.UITableViewCell {
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var unitName: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var headerImageButton: UIKit.UIButton!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var unitComments: UIKit.UILabel!
+  @objc @_Concurrency.MainActor(unsafe) public var itemValue: OrayTalkGUI.ChatListSubItem?
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: OrayTalkGUI.OrayTalkRATreeViewCellDelegate?
+  @objc @_Concurrency.MainActor(unsafe) public static var currentUser: TalkBase.IOrayTalkUser?
+  @objc(treeViewCellWith:withIdentifier:) @_Concurrency.MainActor(unsafe) public static func treeViewCellWith(treeView: RATreeView.RATreeView, identifier: Swift.String) -> OrayTalkGUI.ContactRATreeViewCell?
+  @objc override dynamic public func awakeFromNib()
+  @objc(setCellByUser:) @_Concurrency.MainActor(unsafe) public func setCellByUser(user: TalkBase.IOrayTalkUser)
+  @objc(setCellByItem:) @_Concurrency.MainActor(unsafe) public func setCellByItem(item: OrayTalkGUI.ChatListSubItem)
+  @available(iOS 3.0, *)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChatListBox : ObjectiveC.NSObject {
+  @objc public var items: OrayTalkGUI.ChatListItemCollection? {
+    get
+  }
+  @objc public var friendsMobile: Swift.Bool
+  @objc public var showNicename: Swift.Bool
+  @objc public var tag: Swift.AnyObject?
+  @objc public var selectSubItem: OrayTalkGUI.ChatListSubItem?
+  @objc override dynamic public init()
+  @discardableResult
+  @objc(removeSubItemsByID:) public func removeSubItemsById(unitId: Swift.String) -> Swift.Array<Swift.Int>
+  @objc(getSubItemsByText:) public func getSubItemsByText(text: Swift.String) -> Swift.Array<OrayTalkGUI.ChatListSubItem>
+  @objc(getSubItemsByNicName:) public func getSubItemsByNicName(nickname: Swift.String) -> Swift.Array<OrayTalkGUI.ChatListSubItem>
+  @objc(getSubItemsByIP:) public func getSubItemsByIP(ipAddress: Swift.String) -> Swift.Array<OrayTalkGUI.ChatListSubItem>
+  @objc(getSubItemsById:) public func getSubItemsById(unitId: Swift.String) -> Swift.Array<OrayTalkGUI.ChatListSubItem>
+  @objc(getSubItemsByDisplayName:) public func getSubItemsByDisplayName(displayName: Swift.String) -> Swift.Array<OrayTalkGUI.ChatListSubItem>
+  @objc deinit
+}
+@objc public protocol ChatRecordCellDelegate {
+  @objc(chatRecordHeadImageTouchedWithSpeakUser:) optional func chatRecordHeadImageTouchedWithSpeakUser(speaker: TalkBase.IOrayTalkUser)
+  @objc(snapchatTouchedWithSpeakUser:) optional func snapchatTouchedWithSpeakUser(model: OrayTalkGUI.UIChatRecordModel)
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class ChatRecordCell : UIKit.UITableViewCell {
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: OrayTalkGUI.ChatRecordCellDelegate?
+  @_Concurrency.MainActor(unsafe) public var currentUser: TalkBase.IOrayTalkUser?
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @objc(initWithCurrentUser:WithStyle:reuseIdentifier:) @_Concurrency.MainActor(unsafe) convenience public init(currentUser: TalkBase.IOrayTalkUser, style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc(setRecordDataModel:) @_Concurrency.MainActor(unsafe) public func setRecordDataModel(model: Swift.AnyObject)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class GroupListBox : OrayTalkGUI.OrayTalkTreeViewBaseComponent {
+  public typealias groupFilterClosure = (_ group: TalkBase.IOrayTalkGroup) -> Swift.Bool
+  @_Concurrency.MainActor(unsafe) public var selectedUnit: TalkBase.IOrayTalkUnit? {
+    get
+  }
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, didSelectRowForItem item: Any)
+  @objc(removeGroupById:) @_Concurrency.MainActor(unsafe) public func removeGroupById(_ groupId: Swift.String)
+  @objc @_Concurrency.MainActor(unsafe) public func expandRoot()
+  @objc(addGroup:) @_Concurrency.MainActor(unsafe) public func addGroup(_ group: TalkBase.IOrayTalkGroup)
+  @objc @_Concurrency.MainActor(unsafe) public var loadByController: Swift.Bool
+  @objc(onGroupChanged:) @_Concurrency.MainActor(unsafe) public func onGroupChanged(_ changedGroup: TalkBase.IOrayTalkGroup)
+  @objc(initByCurrentUser:withFilter:) @_Concurrency.MainActor(unsafe) public init(currentUser: TalkBase.IOrayTalkUser, filter: OrayTalkGUI.GroupListBox.groupFilterClosure?)
+  @objc(getSubItemsByGroupId:) @_Concurrency.MainActor(unsafe) public func getSubItemsByGroupId(_ groupId: Swift.String) -> Swift.Array<OrayTalkGUI.ChatListSubItem>
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, heightForRowForItem item: Any) -> CoreGraphics.CGFloat
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, cellForItem item: Any?) -> UIKit.UITableViewCell
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, shouldExpandRowForItem item: Any) -> Swift.Bool
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, willExpandRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc public func treeView(_ treeView: RATreeView.RATreeView, willCollapseRowForItem item: Any)
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, child index: Swift.Int, ofItem item: Any?) -> Any
+  @_Concurrency.MainActor(unsafe) @objc override public func treeView(_ treeView: RATreeView.RATreeView, numberOfChildrenOfItem item: Any?) -> Swift.Int
+  @objc deinit
+}
+@objc public class RATreeModel : ObjectiveC.NSObject {
+  @objc public static let FIELD_NAME_NODEITEM: Swift.String
+  @objc public var parentNode: OrayTalkGUI.RATreeModel?
+  @objc public var nodeItem: Swift.AnyObject?
+  @objc public var isExpand: Swift.Bool
+  @objc public var childrenCount: Swift.UInt {
+    @objc get
+  }
+  @objc(initWithNode:withParent:) public init(node: Swift.AnyObject, parent: OrayTalkGUI.RATreeModel?)
+  @objc(addChildNode:) public func addChildNode(childNode: OrayTalkGUI.RATreeModel)
+  @discardableResult
+  @objc(indexInChildren:) public func indexInChildren(childNode: OrayTalkGUI.RATreeModel) -> Swift.Int
+  @objc(removeChildNode:) public func removeChildNode(childNode: OrayTalkGUI.RATreeModel)
+  @objc(objectAtIndex:) public func objectAtIndex(index: Swift.UInt) -> OrayTalkGUI.RATreeModel?
+  @objc(containsChild:) public func containsChild(childNode: OrayTalkGUI.RATreeModel) -> Swift.Bool
+  @objc deinit
+}
+@objc public protocol OrayTalkUserSelectionTableViewDelegate {
+  @objc(userSelectedWithCount:) optional func userSelectedWithCount(userCount: Swift.UInt)
+}
+@objc public protocol OrayTalkUserSelectionTableViewCellDelegate {
+  @objc(selectButtonTouchedForUser:selectFlag:) optional func selectButtonTouchedForUser(userId: Swift.String, selected: Swift.Bool)
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class OrayTalkUserSelectionTableViewCell : UIKit.UITableViewCell {
+  @objc @_Concurrency.MainActor(unsafe) public var selectedUsersList: Swift.Array<Swift.String>? {
+    get
+  }
+  @objc @_Concurrency.MainActor(unsafe) public var delegate: OrayTalkGUI.OrayTalkUserSelectionTableViewCellDelegate?
+  @objc(initWithStyle:reuseIdentifier:) @_Concurrency.MainActor(unsafe) override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @objc(setUser:selected:) @_Concurrency.MainActor(unsafe) public func setUser(user: TalkBase.IOrayTalkUser, selectedFlag: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class OrayTalkUserSelectionTableView : UIKit.UITableView, UIKit.UITableViewDelegate, UIKit.UITableViewDataSource, OrayTalkGUI.OrayTalkUserSelectionTableViewCellDelegate {
+  @objc @_Concurrency.MainActor(unsafe) public var selectedUsersList: [Swift.String] {
+    get
+  }
+  @objc @_Concurrency.MainActor(unsafe) weak public var selectionTableViewDelegate: OrayTalkGUI.OrayTalkUserSelectionTableViewDelegate?
+  @objc dynamic public init()
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreGraphics.CGRect, style: UIKit.UITableView.Style)
+  @objc(initWithSourceUsers:withOrigionSelectedUsers:clientCache:) @_Concurrency.MainActor(unsafe) public func initWithSourceUsers(sourceUsers: Swift.Array<Swift.String>, originalSelectedUsers: Swift.Array<Swift.String>?, clientCache: TalkBase.BaseGlobalCache<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>)
+  @_Concurrency.MainActor(unsafe) @objc public func tableView(_ tableView: UIKit.UITableView, heightForRowAt indexPath: Foundation.IndexPath) -> CoreGraphics.CGFloat
+  @_Concurrency.MainActor(unsafe) @objc public func tableView(_ tableView: UIKit.UITableView, numberOfRowsInSection section: Swift.Int) -> Swift.Int
+  @_Concurrency.MainActor(unsafe) @objc public func tableView(_ tableView: UIKit.UITableView, cellForRowAt indexPath: Foundation.IndexPath) -> UIKit.UITableViewCell
+  @objc(selectButtonTouchedForUser:selectFlag:) @_Concurrency.MainActor(unsafe) public func selectButtonTouchedForUser(userId: Swift.String, selected: Swift.Bool)
+  @objc deinit
+}
+@objc public protocol OrayTalkTableViewBaseComponentDelegate {
+  @objc(cellTouched:isHeaderImage:sender:) optional func cellTouched(item: Swift.AnyObject, headFlag: Swift.Bool, sender: Swift.AnyObject)
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) open class OrayTalkTreeViewBaseComponent : RATreeView.RATreeView, RATreeView.RATreeViewDataSource, RATreeView.RATreeViewDelegate {
+  @_Concurrency.MainActor(unsafe) @objc open func treeView(_ treeView: RATreeView.RATreeView, numberOfChildrenOfItem item: Any?) -> Swift.Int
+  @_Concurrency.MainActor(unsafe) @objc open func treeView(_ treeView: RATreeView.RATreeView, cellForItem item: Any?) -> UIKit.UITableViewCell
+  @_Concurrency.MainActor(unsafe) @objc open func treeView(_ treeView: RATreeView.RATreeView, child index: Swift.Int, ofItem item: Any?) -> Any
+  @objc @_Concurrency.MainActor(unsafe) weak public var componentDelegate: OrayTalkGUI.OrayTalkTableViewBaseComponentDelegate?
+  @objc @_Concurrency.MainActor(unsafe) public func invokeTreeViewCellTouchedEvent(item: Swift.AnyObject, headerFlag: Swift.Bool)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreGraphics.CGRect, style: RATreeView.RATreeViewStyle)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreGraphics.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@objc public class ChatListItemCollection : Foundation.NSEnumerator {
+  @objc public var chatListItemArray: Swift.Array<OrayTalkGUI.ChatListItem>? {
+    get
+  }
+  @objc public init(owner: OrayTalkGUI.ChatListBox)
+  @objc public var count: Swift.Int {
+    @objc get
+  }
+  @objc(getChatListItemByName:) public func getChatListItemByName(catalogName: Swift.String) -> OrayTalkGUI.ChatListItem?
+  @objc override dynamic public var allObjects: [Any] {
+    @objc get
+  }
+  @objc override dynamic public func nextObject() -> Any?
+  public func copyTo(targetArray: inout Swift.Array<OrayTalkGUI.ChatListItem>, startIndex: Swift.UInt)
+  @objc(insertAtIndex:obj:) public func insertAtIndex(index: Swift.UInt, item: OrayTalkGUI.ChatListItem)
+  @objc(add:) public func add(item: OrayTalkGUI.ChatListItem)
+  @objc(removeAtIndex:) public func removeAtIndex(index: Swift.UInt)
+  @objc(remove:) public func remove(item: OrayTalkGUI.ChatListItem)
+  @objc(indexOf:) public func indexOf(item: OrayTalkGUI.ChatListItem) -> Swift.Int
+  @objc(objectAtIndex:) public func objectAtIndex(index: Swift.Int) -> OrayTalkGUI.ChatListItem?
+  @objc(sortUsingComparator:) public func sortUsingComparator(cmptr: OrayTalkGUI.compareChatListItemDelegate?)
+  @objc public func sort()
+  @objc(contains:) public func contains(item: OrayTalkGUI.ChatListItem) -> Swift.Bool
+  @objc(addRange:) public func addRange(items: Swift.Array<OrayTalkGUI.ChatListItem>)
+  @objc public func clear()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class AudioMessageAnimationButton : UIKit.UIButton {
+  @objc @_Concurrency.MainActor(unsafe) public static var activePlayingButton: OrayTalkGUI.AudioMessageAnimationButton? {
+    @objc get
+    @objc set
+  }
+  @objc @_Concurrency.MainActor(unsafe) public func startImageAnimation()
+  @objc(stopImageAnimation:) @_Concurrency.MainActor(unsafe) public func stopImageAnimation(callback: (() -> Swift.Void)?)
+  @objc @_Concurrency.MainActor(unsafe) public var animationImageArray: Swift.Array<UIKit.UIImage>? {
+    @objc get
+    @objc set
+  }
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreGraphics.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class SelectedUserCollectionViewCell : UIKit.UICollectionViewCell {
+  @objc @_Concurrency.MainActor(unsafe) public var headImage: UIKit.UIImageView?
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreGraphics.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@objc public protocol FileTransferRecordCellDelegate {
+  @objc(acceptFileRequestTouched:withProjectId:fileName:) optional func acceptFileRequestTouched(sender: Swift.AnyObject, projectId: Swift.String, fileName: Swift.String)
+  @objc(fileViewLongPressEventWithSender:inCell:gesture:withModel:) optional func fileViewLongPressEventWithSender(view: UIKit.UIView, cell: UIKit.UITableViewCell, longPressGesture: UIKit.UILongPressGestureRecognizer, model: TalkBase.UIFileTransferRecordModel)
+}
+@objc public protocol AudioMessageRecordCellDelegate {
+  @objc(chatRecordHeadImageTouchedWithSpeakUser:) func chatRecordHeadImageTouchedWithSpeakUser(speaker: TalkBase.IOrayTalkUser)
+  @objc(audioMessageButtonTouched:audioMessageAnimationButton:) func audioMessageButtonTouched(audioMessage: OMCSFramework.AudioMessage, senderButton: OrayTalkGUI.AudioMessageAnimationButton)
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class AudioMessageRecordCell : UIKit.UITableViewCell {
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: OrayTalkGUI.AudioMessageRecordCellDelegate?
+  @_Concurrency.MainActor(unsafe) public static var localCache: TalkBase.BaseGlobalCache<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>? {
+    get
+    set
+  }
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @objc @_Concurrency.MainActor(unsafe) public var model: TalkBase.UIAudioMessageRecordModel? {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers @objc @_Concurrency.MainActor(unsafe) public class FileTransferRecordCell : UIKit.UITableViewCell {
+  @objc(initWithUIModel:reuse:localCache:) @_Concurrency.MainActor(unsafe) public init(model: TalkBase.UIFileTransferRecordModel, reuseIdentifier: Swift.String, localCache: TalkBase.BaseGlobalCache<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>)
+  @objc @_Concurrency.MainActor(unsafe) public func removeGestureRecognizerFromFileView()
+  @objc @_Concurrency.MainActor(unsafe) public func addGestureRecognizerForLongPressToFileView()
+  @objc @_Concurrency.MainActor(unsafe) public var delegate: OrayTalkGUI.FileTransferRecordCellDelegate?
+  @objc(updateCellWithModel:) @_Concurrency.MainActor(unsafe) public func updateCellWithModel(model: TalkBase.UIFileTransferRecordModel)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public var canBecomeFirstResponder: Swift.Bool {
+    @_Concurrency.MainActor(unsafe) @objc get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class RecentChatCell : UIKit.UITableViewCell {
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var chatImage: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var chatOwnerTitle: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var latestChatTime: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var latestWords: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var unreadCount: UIKit.UILabel!
+  @objc(treeViewCellWith:withIdentifier:) @_Concurrency.MainActor(unsafe) public static func treeViewCellWith(treeView: RATreeView.RATreeView, identifier: Swift.String) -> OrayTalkGUI.RecentChatCell?
+  @objc(setWithItem:) @_Concurrency.MainActor(unsafe) public func setWithItem(item: OrayTalkGUI.ChatListSubItem)
+  @available(iOS 3.0, *)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+extension Foundation.Date {
+  public static var secondStamp: Swift.String {
+    get
+  }
+  public static var milliStamp: Swift.String {
+    get
+  }
+  public static var currentDate: Foundation.Date {
+    get
+  }
+  public var year: Swift.Int {
+    get
+  }
+  public var month: Swift.Int {
+    get
+  }
+  public var day: Swift.Int {
+    get
+  }
+  public var hour: Swift.Int {
+    get
+  }
+  public var minute: Swift.Int {
+    get
+  }
+  public var second: Swift.Int {
+    get
+  }
+  public var nanosecond: Swift.Int {
+    get
+  }
+  public var weekdayInEnglish: Swift.String {
+    get
+  }
+  public var weekdayInChinese: Swift.String {
+    get
+  }
+  public var monthAsString: Swift.String {
+    get
+  }
+  public var weekIndexInYear: Swift.UInt {
+    get
+  }
+  public func sameWeekWithDateInThisYear(date: Foundation.Date) -> Swift.Bool
+}
+extension Foundation.Date {
+  public static func timestampToFormatterTimeString(timestamp: Swift.String, format: Swift.String = "yyyy-MM-dd HH:mm:ss") -> Swift.String
+  public static func timestampToFormatterDate(timestamp: Swift.String) -> Foundation.Date
+  public func toformatterTimeString(formatter: Swift.String = "yyyy-MM-dd HH:mm:ss") -> Swift.String
+  public static func formatterTimeStringToTimestamp(timesString: Swift.String, formatter: Swift.String, timestampType: OrayTalkGUI.TimestampType = .second) -> Swift.String
+  public static func formatterTimeStringToDate(timesString: Swift.String, formatter: Swift.String) -> Foundation.Date
+}
+public enum TimestampType : Swift.Int {
+  case second
+  case millisecond
+  public init?(rawValue: Swift.Int)
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+extension Foundation.Date {
+  public var todayDate: Foundation.Date {
+    get
+  }
+  public var yesterDayDate: Foundation.Date? {
+    get
+  }
+  public var tomorrowDate: Foundation.Date? {
+    get
+  }
+  public var theDayBeforYesterDayDate: Foundation.Date? {
+    get
+  }
+  public var theDayAfterYesterDayDate: Foundation.Date? {
+    get
+  }
+  public var isToday: Swift.Bool {
+    get
+  }
+  public var isYesterday: Swift.Bool {
+    get
+  }
+  public var isTheDayBeforeYesterday: Swift.Bool {
+    get
+  }
+  public var isThisYear: Swift.Bool {
+    get
+  }
+  public var isSameYearMonthDayWithToday: Swift.Bool {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class GroupRATreeViewCell : UIKit.UITableViewCell {
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var groupImage: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var groupName: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor(unsafe) weak public var groupInfo: UIKit.UILabel!
+  @objc(treeViewCellWith:withIdentifier:) @_Concurrency.MainActor(unsafe) public static func treeViewCellWith(treeVieiw: RATreeView.RATreeView, identifier: Swift.String) -> OrayTalkGUI.GroupRATreeViewCell?
+  @objc override dynamic public func awakeFromNib()
+  @objc(setCellByItem:) @_Concurrency.MainActor(unsafe) public func setCellByItem(item: OrayTalkGUI.ChatListSubItem)
+  @available(iOS 3.0, *)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(style: UIKit.UITableViewCell.CellStyle, reuseIdentifier: Swift.String?)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChatListSubItem : ObjectiveC.NSObject {
+  @objc public static let FIELD_NAME_NICKNAME: Swift.String
+  @objc public static let FIELD_NAME_IPADDRESS: Swift.String
+  @objc public static let FIELD_NAME_DISPLAYNAME: Swift.String
+  @objc public static let FIELD_NAME_ID: Swift.String
+  @objc public static let FIELD_NAME_PERSONALMSG: Swift.String
+  @objc public var nickname: Swift.String?
+  @objc public var isTwinkle: Swift.Bool
+  @objc public var isVip: Swift.Bool
+  @objc public var chatStatus: TalkCommon.ChatItemUserStatus
+  @objc public var headImage: UIKit.UIImage?
+  @objc public var IPAddress: Swift.String?
+  @objc public var tag: Swift.AnyObject?
+  @objc public var displayName: Swift.String?
+  @objc public var ownerListItem: OrayTalkGUI.ChatListItem?
+  @objc public var platformType: TalkCommon.PlatformType
+  @objc public var isTwinkleHide: Swift.Bool
+  @objc public var ID: Swift.String?
+  @objc public var lastWords: Swift.String?
+  @objc public var personalMsg: Swift.String?
+  @objc public var latestChatTime: Foundation.Date?
+  @objc public var unreadCount: Swift.UInt
+  @objc(initByNickname:withDisplayName:withPersonalMsg:withChatStatus:onPlatform:withHeadImage:withVipIndicator:withID:) public init(nickname: Swift.String?, displayName: Swift.String?, personalMsg: Swift.String?, chatStatus: TalkCommon.ChatItemUserStatus, platformType: TalkCommon.PlatformType, headImage: UIKit.UIImage?, vipFlg: Swift.Bool, unitId: Swift.String?)
+  @objc(initByNickname:withDisplayName:withPersonalMsg:withChatStatus:withHeadImage:withID:) convenience public init(nickname: Swift.String?, displayName: Swift.String, personalMsg: Swift.String, chatStatus: TalkCommon.ChatItemUserStatus, headImage: UIKit.UIImage?, unitId: Swift.String?)
+  @objc(initByNickname:withDisplayName:withPersonalMsg:withChatStatus:onPlatform:withHeadImage:withID:) convenience public init(nickname: Swift.String?, displayName: Swift.String?, personalMsg: Swift.String?, chatStatus: TalkCommon.ChatItemUserStatus, platformType: TalkCommon.PlatformType, headImage: UIKit.UIImage?, unitId: Swift.String?)
+  @objc(initByNickname:withDisplayName:withPersonalMsg:withChatStatus:onPlatform:withHeadImage:withVipIndicator:) convenience public init(nickname: Swift.String?, displayName: Swift.String?, personalMsg: Swift.String?, chatStatus: TalkCommon.ChatItemUserStatus, platformType: TalkCommon.PlatformType, headImage: UIKit.UIImage?, vipFlg: Swift.Bool)
+  @objc(initByNickname:withDisplayName:withPersonalMsg:withChatStatus:withHeadImage:) convenience public init(nickname: Swift.String?, displayName: Swift.String?, personalMsg: Swift.String?, chatStatus: TalkCommon.ChatItemUserStatus, headImage: UIKit.UIImage?)
+  @objc(initByNickname:withDisplayName:withPersonalMsg:) convenience public init(nickname: Swift.String?, displayName: Swift.String?, personalMsg: Swift.String?)
+  @objc(initByNickname:withDisplayName:withPersonalMsg:withChatStatus:) convenience public init(nickname: Swift.String?, displayName: Swift.String?, personalMsg: Swift.String?, chatStatus: TalkCommon.ChatItemUserStatus)
+  @objc(initByNickname:withChatStatus:) convenience public init(nickname: Swift.String?, chatStatus: TalkCommon.ChatItemUserStatus)
+  @objc(initByNickname:withDisplayName:) convenience public init(nickname: Swift.String?, displayName: Swift.String?)
+  @objc(initByNickname:) convenience public init(nickname: Swift.String?)
+  @objc convenience override dynamic public init()
+  @objc(compare:) public func compare(obj: OrayTalkGUI.ChatListSubItem) -> Foundation.ComparisonResult
+  @objc deinit
+}
+@objc public class ChatListSubItemCollection : Foundation.NSEnumerator {
+  @objc public var subItemsList: Swift.Array<OrayTalkGUI.ChatListSubItem>? {
+    get
+  }
+  public var currentUserId: Swift.String? {
+    get
+  }
+  @objc(initWithOwner:currentUserId:) public init(owner: OrayTalkGUI.ChatListItem, currentUserId: Swift.String)
+  @objc override dynamic public var allObjects: [Any] {
+    @objc get
+  }
+  @objc override dynamic public func nextObject() -> Any?
+  @objc public func getSubItemsList() -> [OrayTalkGUI.ChatListSubItem]
+  @objc(compareWithX:withY:) public func compare(x: OrayTalkGUI.ChatListSubItem, y: OrayTalkGUI.ChatListSubItem) -> Foundation.ComparisonResult
+  @objc(sortUsingComparator:) public func sortUsingComparator(cmptr: OrayTalkGUI.compareChatListSubItemDelegate?)
+  @objc public func sort()
+  @objc(add:) public func add(subItem: OrayTalkGUI.ChatListSubItem)
+  @objc(contains:) public func contains(subItem: OrayTalkGUI.ChatListSubItem) -> Swift.Bool
+  @objc(indexOfWithItem:) public func indexOfWithItem(subItem: OrayTalkGUI.ChatListSubItem) -> Swift.Int
+  @objc(insertItem:atIndex:) public func insertItem(subItem: OrayTalkGUI.ChatListSubItem, index: Swift.UInt)
+  @objc(removeItem:) public func removeItem(subItem: OrayTalkGUI.ChatListSubItem)
+  @objc(removeAtIndex:) public func removeAtIndex(index: Swift.UInt)
+  @objc public func getOnlineNumber() -> Swift.UInt
+  @objc public var count: Swift.UInt {
+    @objc get
+  }
+  @objc(addAccordingToStatus:) public func addAccordingToStatus(subItem: OrayTalkGUI.ChatListSubItem) -> Swift.UInt
+  @objc(addRange:) public func addRange(subItems: Swift.Array<OrayTalkGUI.ChatListSubItem>)
+  @objc public func clear()
+  @objc(objectAtIndex:) public func objectAtIndex(index: Swift.UInt) -> OrayTalkGUI.ChatListSubItem?
+  @objc deinit
+}
+extension UIKit.UITextView {
+  @objc @_Concurrency.MainActor(unsafe) dynamic public func getContent() -> ESFrameworkBoots_M.TextChatBoxContent?
+  @objc @_Concurrency.MainActor(unsafe) dynamic public func clear()
+  @objc @_Concurrency.MainActor(unsafe) dynamic public func getSnapchatContent(createId: Swift.String, tag: Swift.String?) -> ESFrameworkBoots_M.SnapChatMessageBoxContent?
+}
+extension UIKit.UISearchBar {
+  @objc(setLeftPlaceholder:) @_Concurrency.MainActor(unsafe) dynamic public func setLeftPlaceholder(placeholder: Swift.String)
+}
+extension UIKit.UIScrollView {
+  @_Concurrency.MainActor(unsafe) @objc override dynamic open func touchesBegan(_ touches: Swift.Set<UIKit.UITouch>, with event: UIKit.UIEvent?)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic open func touchesMoved(_ touches: Swift.Set<UIKit.UITouch>, with event: UIKit.UIEvent?)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic open func touchesEnded(_ touches: Swift.Set<UIKit.UITouch>, with event: UIKit.UIEvent?)
+}
+@objc public protocol IOwnerForm {
+  @objc func flashWindow()
+  @objc(appendSysMessage:) func appendSysMessage(msg: Swift.String)
+  @objc(addDisplayedViewWithTitle:viewController:) func addDisplayedViewWithTitle(title: Swift.String, view: UIKit.UIView)
+  @objc(removeDisplayedViewWithTitle:) func removeDisplayedViewWithTitle(title: Swift.String)
+  @objc(getDisplayControllerByTitle:) func getDisplayControllerByTitle(title: Swift.String)
+  @objc(contanisDisplayedViewControllerWithTitle:) func contanisDisplayedViewControllerWithTitle(title: Swift.String) -> Swift.Bool
+}
+@objc public protocol ChatPanelDelegate {
+  @objc(forwardFileEvent:) optional func forwardFileEvent(fileModel: TalkBase.UIFileTransferRecordModel?)
+  @objc optional func atOperationTriggered()
+  @objc(chatCellHeadImageTouchedForUserChat:) optional func chatCellHeadImageTouchedForUserChat(user: TalkBase.IOrayTalkUser?)
+  @objc(requestMultimediaChatWithMeidaType:mediaRequestType:toUnit:) optional func requestMultimediaChatWithMeidaType(mediaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, destUnit: TalkBase.IOrayTalkUnit?)
+  @objc optional func startRecordOnTalkback()
+  @objc optional func stopRecordOnTalkback()
+  @objc(snapchatMessageTouchedToReadWithSnapchatId:) optional func snapchatMessageTouchedToRead(snapchatId: Swift.String)
+}
+@available(iOS 14, *)
+extension OrayTalkGUI.ChatPanel : PhotosUI.PHPickerViewControllerDelegate {
+  @_Concurrency.MainActor(unsafe) public func picker(_ picker: PhotosUI.PHPickerViewController, didFinishPicking results: [PhotosUI.PHPickerResult])
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class ChatPanel : UIKit.UIView, UIKit.UITableViewDelegate, UIKit.UITableViewDataSource, UIKit.UITextViewDelegate, UIKit.UIImagePickerControllerDelegate, OrayTalkGUI.FileTransferRecordCellDelegate, OrayTalkGUI.ChatRecordCellDelegate, OrayTalkGUI.AudioMessageRecordCellDelegate, OMCSFramework.AudioMessagePlayerDelegate, UIKit.UITextFieldDelegate, ELCImagePickerController.ELCImagePickerControllerDelegate {
+  @objc @_Concurrency.MainActor(unsafe) public var groupChatFlag: Swift.Bool {
+    get
+  }
+  @objc @_Concurrency.MainActor(unsafe) weak public var chatPanelDelegate: OrayTalkGUI.ChatPanelDelegate?
+  @_Concurrency.MainActor(unsafe) @objc public func scrollViewDidEndDragging(_ scrollView: UIKit.UIScrollView, willDecelerate decelerate: Swift.Bool)
+  @objc @_Concurrency.MainActor(unsafe) public func unreadCountButtonTouched(_ sender: UIKit.UIButton)
+  @_Concurrency.MainActor(unsafe) public func appendChatBoxContentFromUserName(userName: Swift.String, originTime: Foundation.Date?, content: ESFrameworkBoots_M.TextChatBoxContent, color: UIKit.UIColor, followingWordsIndicator: Swift.Bool)
+  @objc(handleFileSendCompleted:) @_Concurrency.MainActor(unsafe) public func handleFileSendCompleted(project: ESFramework_M.TransferingProject)
+  @objc(handleFileRecieveCompleted:) @_Concurrency.MainActor(unsafe) public func handleFileRecieveCompleted(project: ESFramework_M.TransferingProject)
+  @objc(handleStartSendFileTrans:) @_Concurrency.MainActor(unsafe) public func handleStartSendFileTrans(project: ESFramework_M.TransferingProject)
+  @objc(handleStartRecevieFileTrans:) @_Concurrency.MainActor(unsafe) public func handleStartRecevieFileTrans(project: ESFramework_M.TransferingProject)
+  @objc(handleFileSendInterrupted:disrupttedType:) @_Concurrency.MainActor(unsafe) public func handleFileSendInterrupted(project: ESFramework_M.TransferingProject, disrupttedType: ESFramework_M.FileTransDisrupttedType)
+  @objc(handleFileRecieveInterrupted:disrupttedType:) @_Concurrency.MainActor(unsafe) public func handleFileRecieveInterrupted(project: ESFramework_M.TransferingProject, disrupttedType: ESFramework_M.FileTransDisrupttedType)
+  @objc(appendAudioMessageFromUser:senderType:echoFlag:audioChatContent:) @_Concurrency.MainActor(unsafe) public func appendAudioMessageFromUser(senderId: Swift.String, senderType: ESFramework_M.ClientTypeEnum, isEcho: Swift.Bool, audioChatContent: ESFrameworkBoots_M.AudioChatBoxContent)
+  @objc(appendFileSendReuqestFromUser:senderType:echoFlag:fileChatContent:) @_Concurrency.MainActor(unsafe) public func appendFileSendReuqestFromUser(senderId: Swift.String, senderType: ESFramework_M.ClientTypeEnum, isEcho: Swift.Bool, fileChatContent: ESFrameworkBoots_M.FileChatBoxContent)
+  @objc(handleEchoMessageWithChat:) @_Concurrency.MainActor(unsafe) public func handleEchoMessageWithChat(content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(handleChatMessageFromBoradcasterID:chatContent:) @_Concurrency.MainActor(unsafe) public func handleChatMessageFromBoradcasterID(broadcasterID: Swift.String?, content: ESFrameworkBoots_M.TextChatBoxContent)
+  @objc(handleChatMessageFromBoradcasterID:snapchat:) @_Concurrency.MainActor(unsafe) public func handleChatMessageFromBoradcasterID(broadcasterID: Swift.String?, content: ESFrameworkBoots_M.SnapChatMessageBoxContent)
+  @objc(handleUserStateChanged:) @_Concurrency.MainActor(unsafe) public func handleUserStateChanged(state: TalkCommon.OrayTalkUserFunctionState)
+  @objc(handleSnapchatReadContent:) @_Concurrency.MainActor(unsafe) public func handleSnapchatReadContent(snapchatRead: ESFrameworkBoots_M.SnapChatReadBoxContent)
+  @objc(initWithResourceCenter:destUnit:multimediaManager:) @_Concurrency.MainActor(unsafe) public func initWithResourceCenter(center: TalkBase.ResourceCenter<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>, destUnit: TalkBase.IOrayTalkUnit, multimediaManager: OMCSFramework.MultimediaManager)
+  @objc @_Concurrency.MainActor(unsafe) public func parentViewController() -> UIKit.UIViewController
+  @_Concurrency.MainActor(unsafe) @objc public func playFinished()
+  @_Concurrency.MainActor(unsafe) @objc public func playInterrupted()
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public func willMove(toWindow newWindow: UIKit.UIWindow?)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public func layoutSubviews()
+  @objc @_Concurrency.MainActor(unsafe) public func dismissKeyboardAndOperation()
+  @_Concurrency.MainActor(unsafe) @objc public func tableView(_ tableView: UIKit.UITableView, shouldShowMenuForRowAt indexPath: Foundation.IndexPath) -> Swift.Bool
+  @objc(setTextAtMemberList:) @_Concurrency.MainActor(unsafe) public func setTextAtMemberList(atMemberList: Swift.Array<TalkBase.IOrayTalkUser>)
+  @_Concurrency.MainActor(unsafe) @objc public func textFieldShouldReturn(_ textField: UIKit.UITextField) -> Swift.Bool
+  @_Concurrency.MainActor(unsafe) @objc public func textView(_ textView: UIKit.UITextView, shouldChangeTextIn range: Foundation.NSRange, replacementText text: Swift.String) -> Swift.Bool
+  @_Concurrency.MainActor(unsafe) @objc public func imagePickerController(_ picker: UIKit.UIImagePickerController, didFinishPickingMediaWithInfo info: [UIKit.UIImagePickerController.InfoKey : Any])
+  @_Concurrency.MainActor(unsafe) @objc public func elcImagePickerController(_ picker: ELCImagePickerController.ELCImagePickerController!, didFinishPickingMediaWithInfo info: [Any]!)
+  @_Concurrency.MainActor(unsafe) @objc public func elcImagePickerControllerDidCancel(_ picker: ELCImagePickerController.ELCImagePickerController!)
+  @_Concurrency.MainActor(unsafe) @objc public func textViewDidBeginEditing(_ textView: UIKit.UITextView)
+  @_Concurrency.MainActor(unsafe) @objc public func textViewDidEndEditing(_ textView: UIKit.UITextView)
+  @_Concurrency.MainActor(unsafe) @objc public func textViewDidChange(_ textView: UIKit.UITextView)
+  @_Concurrency.MainActor(unsafe) @objc public func tableView(_ tableView: UIKit.UITableView, willSelectRowAt indexPath: Foundation.IndexPath) -> Foundation.IndexPath?
+  @_Concurrency.MainActor(unsafe) @objc public func acceptFileRequestTouched(sender: Swift.AnyObject, projectId: Swift.String, fileName: Swift.String)
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public func touchesBegan(_ touches: Swift.Set<UIKit.UITouch>, with event: UIKit.UIEvent?)
+  @objc @_Concurrency.MainActor(unsafe) public func loadLastWordsData()
+  @objc(appendMessageFromUser:usingColor:msg:) @_Concurrency.MainActor(unsafe) public func appendMessageFromUser(userName: Swift.String, color: UIKit.UIColor?, msg: Swift.String)
+  @objc(appendSysMessage:) @_Concurrency.MainActor(unsafe) public func appendSysMessage(msg: Swift.String)
+  @objc(chatRecordHeadImageTouchedWithSpeakUser:) @_Concurrency.MainActor(unsafe) public func chatRecordHeadImageTouchedWithSpeakUser(speaker: TalkBase.IOrayTalkUser)
+  @objc(snapchatTouchedWithSpeakUser:) @_Concurrency.MainActor(unsafe) public func snapchatTouchedWithSpeakUser(model: OrayTalkGUI.UIChatRecordModel)
+  @objc deinit
+  @_Concurrency.MainActor(unsafe) @objc public func tableView(_ tableView: UIKit.UITableView, cellForRowAt indexPath: Foundation.IndexPath) -> UIKit.UITableViewCell
+  @objc(audioMessageButtonTouched:audioMessageAnimationButton:) @_Concurrency.MainActor(unsafe) public func audioMessageButtonTouched(audioMessage: OMCSFramework.AudioMessage, senderButton: OrayTalkGUI.AudioMessageAnimationButton)
+  @objc(fileViewLongPressEventWithSender:inCell:gesture:withModel:) @_Concurrency.MainActor(unsafe) public func fileViewLongPressEventWithSender(view: UIKit.UIView, cell: UIKit.UITableViewCell, longPressGesture: UIKit.UILongPressGestureRecognizer, model: TalkBase.UIFileTransferRecordModel)
+  @_Concurrency.MainActor(unsafe) @objc public func numberOfSections(in tableView: UIKit.UITableView) -> Swift.Int
+  @_Concurrency.MainActor(unsafe) @objc public func tableView(_ tableView: UIKit.UITableView, numberOfRowsInSection section: Swift.Int) -> Swift.Int
+  @_Concurrency.MainActor(unsafe) @objc override dynamic public init(frame: CoreGraphics.CGRect)
+  @_Concurrency.MainActor(unsafe) @objc required dynamic public init?(coder: Foundation.NSCoder)
+}
+extension OrayTalkGUI.TabItemsOrders : Swift.Equatable {}
+extension OrayTalkGUI.TabItemsOrders : Swift.Hashable {}
+extension OrayTalkGUI.TabItemsOrders : Swift.RawRepresentable {}
+extension OrayTalkGUI.TimestampType : Swift.Equatable {}
+extension OrayTalkGUI.TimestampType : Swift.Hashable {}
+extension OrayTalkGUI.TimestampType : Swift.RawRepresentable {}

@@ -1,0 +1,89 @@
+PODS:
+  - CryptoSwift (1.4.3)
+  - ELCImagePickerController (0.2.0)
+  - IQKeyboardManagerSwift (6.5.10)
+  - MagicalRecord (2.4.0):
+    - MagicalRecord/Core (= 2.4.0)
+  - MagicalRecord/Core (2.4.0)
+  - Masonry (1.0.2)
+  - MBProgressHUD (1.0.0)
+  - MJRefresh (3.7.5)
+  - RATreeView (2.1.2)
+  - SnapKit (5.6.0)
+  - SnapKitExtend (1.1.0):
+    - SnapKit
+  - SVProgressHUD (2.2.6):
+    - SVProgressHUD/Core (= 2.2.6)
+  - SVProgressHUD/Core (2.2.6)
+  - Toast (4.0.0)
+  - Toast-Swift (5.0.1)
+  - TPNS-iOS (1.3.9.1)
+  - YLGIFImage (0.11)
+
+DEPENDENCIES:
+  - CryptoSwift (~> 1.4.1)
+  - ELCImagePickerController (~> 0.2.0)
+  - IQKeyboardManagerSwift
+  - MagicalRecord (from `https://github.com/magicalpanda/MagicalRecord`)
+  - Masonry (~> 1.0.2)
+  - MBProgressHUD (~> 1.0.0)
+  - MJRefresh
+  - RATreeView (~> 2.1.2)
+  - SnapKit (~> 5.6.0)
+  - SnapKitExtend
+  - SVProgressHUD (from `https://github.com/SVProgressHUD/SVProgressHUD.git`)
+  - Toast (~> 4.0.0)
+  - Toast-Swift (~> 5.0.1)
+  - TPNS-iOS
+  - YLGIFImage
+
+SPEC REPOS:
+  trunk:
+    - CryptoSwift
+    - ELCImagePickerController
+    - IQKeyboardManagerSwift
+    - Masonry
+    - MBProgressHUD
+    - MJRefresh
+    - RATreeView
+    - SnapKit
+    - SnapKitExtend
+    - Toast
+    - Toast-Swift
+    - TPNS-iOS
+    - YLGIFImage
+
+EXTERNAL SOURCES:
+  MagicalRecord:
+    :git: https://github.com/magicalpanda/MagicalRecord
+  SVProgressHUD:
+    :git: https://github.com/SVProgressHUD/SVProgressHUD.git
+
+CHECKOUT OPTIONS:
+  MagicalRecord:
+    :commit: 6031f608b79c1d6802007aaed6efd100e11f59ba
+    :git: https://github.com/magicalpanda/MagicalRecord
+  SVProgressHUD:
+    :commit: de1d4dba816a19454329031156b8788692bcfa2c
+    :git: https://github.com/SVProgressHUD/SVProgressHUD.git
+
+SPEC CHECKSUMS:
+  CryptoSwift: a0799ee936271bd2253a006f1e4523df21845000
+  ELCImagePickerController: b1b7084434a7d49f2cfc916bde1f3ba353d38de9
+  IQKeyboardManagerSwift: 52962c76ab33532f15ad9f3ff4e5715eda5335bb
+  MagicalRecord: 1f22a766156474d9f46a9b1e1ce59ca9e37830fc
+  Masonry: 7c429b56da9d4ee0bbb3ed77a5ea710d6a5df39e
+  MBProgressHUD: 4890f671c94e8a0f3cf959aa731e9de2f036d71a
+  MJRefresh: fdf5e979eb406a0341468932d1dfc8b7f9fce961
+  RATreeView: 380cde0090cfde21dc6ac29137f49d3b768fdd28
+  SnapKit: e01d52ebb8ddbc333eefe2132acf85c8227d9c25
+  SnapKitExtend: aa30cf37196195fae9c4354686cc7710184ebfcc
+  SVProgressHUD: de812b4f0e1d65358f0064416473174ae619843f
+  Toast: 91b396c56ee72a5790816f40d3a94dd357abc196
+  Toast-Swift: 9b6a70f28b3bf0b96c40d46c0c4b9d6639846711
+  TPNS-iOS: f40c0b263a1f693df2efd790e3c5d95722a59323
+  YLGIFImage: c0ae132fe80e5282b2762a97d14e23ba71a748ae
+
+PODFILE CHECKSUM: 407b8357c7df908a14f57ecf77402133eb9d85c4
+
+COCOAPODS: 1.11.2

@@ -1,0 +1,1633 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.6.1 (swiftlang-5.6.0.323.66 clang-1316.0.20.12)
+// swift-module-flags: -target x86_64-apple-ios12.1-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -module-name TalkBase
+import AVFoundation
+import CoreData
+import CoreGraphics
+import CryptoKit
+import CryptoSwift
+import ESFrameworkBoots_M
+import ESFramework_M
+import Foundation
+import MagicalRecord
+import OMCSFramework
+import ESFrameworkBoots_M.ObjectManager
+import Swift
+@_exported import TalkBase
+import TalkCommon
+import UIKit
+import _Concurrency
+@_inheritsConvenienceInitializers @objc public class LogonUserInfo : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var userName: Swift.String?
+  @objc public var password: Swift.String?
+  @objc public var autoLogin: Swift.Bool
+  @objc public var serverAddress: Swift.String?
+  @objc public var rememberPassword: Swift.Bool
+  @objc public var headerImage: UIKit.UIImage?
+  @objc(initWithUserId:withPassword:serverAddress:) public init(uId: Swift.String, pwd: Swift.String, serverAddress: Swift.String)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class LogonUsersList : ObjectiveC.NSObject, ESFramework_M.ICompactlySerializable {
+  public typealias LogonUsersListBlock = (_ logonUserList: TalkBase.LogonUsersList) -> Swift.Void
+  @objc public var logonUserListChanged: TalkBase.LogonUsersList.LogonUsersListBlock?
+  @objc public func getUnserializedProperties() -> [Swift.String]
+  @objc public var logonUsersList: Swift.Array<TalkBase.LogonUserInfo>?
+  @objc public func addLogonUser(logonUser: TalkBase.LogonUserInfo)
+  @objc public func setAddedFlag()
+  @objc(updateLogonUser:name:header:) public func updateLogonUser(userId: Swift.String, name: Swift.String, header: UIKit.UIImage)
+  @objc public func removeLogonUser(logonUser: TalkBase.LogonUserInfo)
+  @objc public func setAllNotAutoLogon()
+  @objc public func getAutoLogonUser() -> TalkBase.LogonUserInfo?
+  @objc public func getLatestLogonUser() -> TalkBase.LogonUserInfo?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public class OrayTalkRecentEntity : ObjectiveC.NSObject, Foundation.NSCoding {
+  @objc public static let FIELDNAME_OCCURETIME: Swift.String
+  @objc public static let FIELDNAME_UNITID: Swift.String
+  @objc public static let FIELDNAME_UNHANDLE_MESSAGE: Swift.String
+  @objc public static let FIELDNAME_UNIT_TYPE: Swift.String
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc public var unitId: Swift.String? {
+    get
+  }
+  @objc public var unitType: TalkCommon.OrayTalkUnitType {
+    get
+  }
+  @objc public var occureTime: Foundation.Date?
+  @objc public var cachedMessageBox: TalkBase.UnhandleMessageBox? {
+    get
+  }
+  @objc(initWithUnitID:withTime:withUnitType:) public init(uId: Swift.String, occTime: Foundation.Date, type: TalkCommon.OrayTalkUnitType)
+  @objc deinit
+}
+@objc public protocol UnhandleMessageBoxDelegate {
+  @objc optional func messageCountIncreased(countNumber: Swift.UInt)
+  @objc optional func messageCountDecreased(countNumber: Swift.UInt)
+}
+@_inheritsConvenienceInitializers @objc open class UnhandleMessageBox_Swift : ObjectiveC.NSObject, Foundation.NSCoding {
+  @objc weak public var delegate: TalkBase.UnhandleMessageBoxDelegate?
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc public var messageLock: Foundation.NSLock
+  @objc public var count: Swift.Int {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+public class UnhandleFriendMessageBox_Swift<T1, T2, T3, T4> : TalkBase.UnhandleMessageBox_Swift {
+  public var user: Swift.String?
+  @objc override public var count: Swift.Int {
+    @objc get
+  }
+  public init(userId: Swift.String)
+  @objc override public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  public func addMessageObject(msgObj: TalkBase.OrayTalkParameter4_Swift<T1, T2, T3, T4>)
+  public func removeMessageObjectsFromList() -> Swift.Array<TalkBase.OrayTalkParameter4_Swift<T1, T2, T3, T4>>
+  public func removeMessageObjectAtIndex(index: Swift.Int) -> TalkBase.OrayTalkParameter4_Swift<T1, T2, T3, T4>?
+  public func filterParameter(_ filterFunc: (TalkBase.OrayTalkParameter4_Swift<T1, T2, T3, T4>) -> Swift.Bool) -> Swift.Array<TalkBase.OrayTalkParameter4_Swift<T1, T2, T3, T4>>?
+  public func lastMessageObject() -> TalkBase.OrayTalkParameter4_Swift<T1, T2, T3, T4>?
+  @objc deinit
+}
+public class UnhandleGroupMessageBox_Swift<T1, T2, T3> : TalkBase.UnhandleMessageBox_Swift {
+  public var group: Swift.String?
+  @objc override public var count: Swift.Int {
+    @objc get
+  }
+  public init(groupId: Swift.String)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc override public func encode(with coder: Foundation.NSCoder)
+  public func addMessageObject(msgObj: TalkBase.OrayTalkParameter3_Swift<T1, T2, T3>)
+  public func removeMessageObjectsFromList() -> Swift.Array<TalkBase.OrayTalkParameter3_Swift<T1, T2, T3>>
+  public func removeMessageObjectAtIndex(index: Swift.Int) -> TalkBase.OrayTalkParameter3_Swift<T1, T2, T3>?
+  public func lastMessageObject() -> TalkBase.OrayTalkParameter3_Swift<T1, T2, T3>?
+  @objc deinit
+}
+@objc public class LastWordsRecord : ObjectiveC.NSObject, Foundation.NSCoding {
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc public var speakerId: Swift.String
+  @objc public var audienceId: Swift.String
+  @objc public var unitType: TalkCommon.OrayTalkUnitType
+  @objc public var content: Foundation.Data?
+  @objc public var chatType: TalkCommon.ChatMessageType
+  @objc public var chatContent: ESFrameworkBoots_M.ChatBoxContent? {
+    @objc get
+  }
+  @objc(initWithSpeaker:withAudience:unitType:withChat:chatType:) public init(spkId: Swift.String, audiId: Swift.String, unitType: TalkCommon.OrayTalkUnitType, content: Foundation.Data, chatType: TalkCommon.ChatMessageType)
+  @objc deinit
+}
+@objc public protocol NoneChatViewControllerDelegate {
+  @objc(friendInfoChanged:) optional func friendInfoChanged(user: TalkBase.IOrayTalkUser)
+  @objc(groupChanged:) optional func groupChanged(group: TalkBase.IOrayTalkGroup)
+}
+@_inheritsConvenienceInitializers @objc public class NoneChatViewControllerCache : ObjectiveC.NSObject {
+  @objc(addChildViewController:) public static func addChildViewController(viewController: TalkBase.NoneChatViewControllerDelegate)
+  @objc(removeChildViewController:) public static func removeChildViewController(viewController: TalkBase.NoneChatViewControllerDelegate)
+  @objc(friendInfoChanged:) public static func friendInfoChanged(user: TalkBase.IOrayTalkUser)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc extension TalkBase.DBChatMessageRecord {
+  @objc public static let FIELD_NAME_AUDIENCEID: Swift.String
+  @objc public static let FIELD_NAME_CHATMESSAGETYPE: Swift.String
+  @objc public static let FIELD_NAME_CONTENT: Swift.String
+  @objc public static let FIELD_NAME_OCCURETIME: Swift.String
+  @objc public static let FIELD_NAME_SPEAKERID: Swift.String
+  @objc public static let FIELD_NAME_UNITTYPE: Swift.String
+}
+extension TalkBase.ChatMessageRecord {
+  @objc(mapWithDbChatMessageRecord:) dynamic public func mapWithDbChatMessageRecord(dbRecord: TalkBase.DBChatMessageRecord)
+  @objc convenience dynamic public init(dbRecord: TalkBase.DBChatMessageRecord)
+  @objc dynamic public var chatBoxContent: ESFrameworkBoots_M.ChatBoxContent? {
+    @objc get
+  }
+}
+@_inheritsConvenienceInitializers @objc public class ChatRecordPersister : ObjectiveC.NSObject, TalkBase.IChatRecordPersister {
+  @objc override dynamic public init()
+  @objc public func insertChatMessageRecord(record: TalkBase.ChatMessageRecord)
+  @objc public func deleteChatRecordAsync(myId: Swift.String, friendId: Swift.String)
+  @objc public func deleteGroupChatRecordAsync(groupId: Swift.String)
+  @objc public func getFriendChatMessageRecordBySpeakerId(speakId: Swift.String, audienceId: Swift.String, unitType: TalkCommon.OrayTalkUnitType, skipCount: Swift.Int32, fetchCount: Swift.Int32) -> [TalkBase.ChatMessageRecord]
+  @objc public func getChatMessageRecodeByType(messageType: TalkCommon.ChatMessageType, unitType: TalkCommon.OrayTalkUnitType, speakerId: Swift.String, audienceId: Swift.String, projectId: Swift.String, fileName: Swift.String) -> TalkBase.ChatMessageRecord?
+  @objc public func deleteChatRecordBySpeakerId(speakerId: Swift.String, friendId: Swift.String)
+  @objc public func deleteSnapChatRecordBy(spkId: Swift.String, friendId: Swift.String, occurTime: Foundation.Date)
+  @objc public func deleteGroupChatRecordByGroupId(groupId: Swift.String)
+  @objc public func updateFileChatMessageRecord(record: TalkBase.ChatMessageRecord)
+  @objc public func updateFileChatMessageRecord(transferPrj: ESFramework_M.TransferingProject, stauts: ESFrameworkBoots_M.FileTransferStatus, unitType: TalkCommon.OrayTalkUnitType, audienceId: Swift.String, speakerId: Swift.String, block: ((Swift.AnyObject) -> Swift.Void)?)
+  @objc public func clearAllChatRecord()
+  @objc public func getChatMessageRecord(timeScope: TalkCommon.ChatRecordTimeScope, myId: Swift.String, friendId: Swift.String, pageSize: Swift.Int32, pageIndex: Swift.Int32) -> TalkBase.ChatRecordPage
+  @objc public func getGroupChatRecordPage(timeScope: TalkCommon.ChatRecordTimeScope, groupId: Swift.String, pageSize: Swift.Int32, pageIndex: Swift.Int32) -> TalkBase.ChatRecordPage
+  @objc public func getLastFriendRecord(myId: Swift.String, friendId: Swift.String) -> TalkBase.ChatMessageRecord?
+  @objc public func getLastGroupRecordFromGroup(groupId: Swift.String) -> TalkBase.ChatMessageRecord?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class DBManagedContainer : ObjectiveC.NSObject {
+  @objc public static func initializeForData()
+  @objc public static func cleanUpCoreData()
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc @_Concurrency.MainActor(unsafe) public class RecentListViewControllerNotify : ObjectiveC.NSObject, UIKit.UITabBarControllerDelegate {
+  @objc @_Concurrency.MainActor(unsafe) public var notifySupporter: TalkBase.INotifySupporter?
+  @objc @_Concurrency.MainActor(unsafe) weak public var delegate: TalkBase.ListViewNotifyDelegate?
+  @objc(initWithOutter:withTalkBase:withCache:withResourceCenter:) @_Concurrency.MainActor(unsafe) public func initWith(outter: TalkBase.IBridge4Client, talkBaseInfoTypes: TalkBase.TalkBaseInfoTypes, clientGlobalCache: TalkBase.ClientGlobalCache<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>, resourceCenter: TalkBase.ResourceCenter<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>)
+  @objc(pushFriendMessageByUser:infoType:clientType:echoFlag:content:) @_Concurrency.MainActor(unsafe) public func pushFriendMessageByUser(userId: Swift.String, informationType: Swift.Int32, clientType: ESFramework_M.ClientTypeEnum, echoFlag: Swift.Bool, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(pushFriendAddMessageByRequesterId:comment:clientType:) @_Concurrency.MainActor(unsafe) public func pushFriendAddMessageByRequesterId(requesterId: Swift.String, comment: Swift.String, clientType: ESFramework_M.ClientTypeEnum)
+  @objc(pushGroupAddMessageByRequesterId:comment:group:clientType:) @_Concurrency.MainActor(unsafe) public func pushGroupAddMessageByRequesterId(requesterId: Swift.String, comment: Swift.String, groupId: Swift.String, clientType: ESFramework_M.ClientTypeEnum)
+  @objc(pushHandleAddFriendRequestMessageByRequesterId:accepterId:requestCatalog:acceptCatalog:acceptFlag:clientType:) @_Concurrency.MainActor(unsafe) public func pushHandleAddFriendRequestMessageByRequesterId(requesterId: Swift.String, accepterId: Swift.String, requestCatalog: Swift.String, acceptCatalog: Swift.String, acceptFlag: Swift.Bool, clientType: ESFramework_M.ClientTypeEnum)
+  @objc(pushHandleAddGroupRequestMessageByRequesterId:group:agreeFlag:clientType:) @_Concurrency.MainActor(unsafe) public func pushHandleAddGroupRequestMessageByRequesterId(requesterId: Swift.String, groupId: Swift.String, agreeFlag: Swift.Bool, clientType: ESFramework_M.ClientTypeEnum)
+  @objc(pushFileRequestRecieveMessageByUser:infoType:clientType:echoFlag:fileInfoData:) @_Concurrency.MainActor(unsafe) public func pushFileRequestRecieveMessageByUser(senderId: Swift.String, informationType: Swift.Int32, clientType: ESFramework_M.ClientTypeEnum, echoFlag: Swift.Bool, fileInfoData: ESFrameworkBoots_M.FileChatBoxContent)
+  @objc(pushAudioMessageRecieveMessageByUser:infoType:clientType:echoFlag:audioData:) @_Concurrency.MainActor(unsafe) public func pushAudioMessageRecieveMessageByUser(senderId: Swift.String, informationType: Swift.Int32, clientType: ESFramework_M.ClientTypeEnum, echoFlag: Swift.Bool, audioData: ESFrameworkBoots_M.AudioChatBoxContent)
+  @objc(updateFileRequestWithSenderId:audienceId:project:status:withType:) @_Concurrency.MainActor(unsafe) public func updateFileRequestWithSenderId(senderId: Swift.String, audienceId: Swift.String, project: ESFramework_M.TransferingProject, status: ESFrameworkBoots_M.FileTransferStatus, disrupttedType: ESFramework_M.FileTransDisrupttedType)
+  @objc(notifyFriendAdded:addedUser:) @_Concurrency.MainActor(unsafe) public func notifyFriendAdded(userId: Swift.String, addedUser: TalkBase.IOrayTalkUser)
+  @objc(getAddFriendPageList:total:) @_Concurrency.MainActor(unsafe) public func getAddFriendPageList(requestList: Swift.Array<TalkBase.AddFriendRequest>, totalCount: Swift.UInt)
+  @objc(getAddGroupPageList:total:) @_Concurrency.MainActor(unsafe) public func getAddGroupPageList(requestList: Swift.Array<TalkBase.AddGroupRequest>, totalCount: Swift.UInt)
+  @objc(pushGroupMessageByBroadcast:inGroup:broadcastType:content:) @_Concurrency.MainActor(unsafe) public func pushGroupMessageByBroadcast(broadcasterId: Swift.String, groupId: Swift.String, broadcastType: Swift.Int32, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(pushOrgMessageByBroadcasterID:inOrg:broadcastType:content:) @_Concurrency.MainActor(unsafe) public func pushOrgMessageByBroadcasterID(broadcasterId: Swift.String, orgId: Swift.String, broadcastType: Swift.Int32, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(pickoutFriendMessageByUserID:) @_Concurrency.MainActor(unsafe) public func pickoutFriendMessageByUserID(userId: Swift.String)
+  @objc(pickoutGroupMessageByGroupID:) @_Concurrency.MainActor(unsafe) public func pickoutGroupMessageByGroupID(groupId: Swift.String)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public class UIFileTransferRecordModel : ObjectiveC.NSObject {
+  @objc public static let FIELD_NAME_PROJECTID: Swift.String
+  @objc public static let FIELD_NAME_SPEAKER: Swift.String
+  @objc public static let FIELD_NAME_SPEAKERCLIENTTYPE: Swift.String
+  @objc public static let FIELD_NAME_DESTUNIT: Swift.String
+  @objc public static let FIELD_NAME_FILENAME: Swift.String
+  @objc public static let FIELD_NAME_SHOWDATE: Swift.String
+  @objc public static let FIELD_NAME_FILETOTALSIZE: Swift.String
+  @objc public static let FIELD_NAME_FILESTATUS: Swift.String
+  @objc public static let FIELD_NAME_DISRUPTTEDTYPE: Swift.String
+  @objc public static let FIELD_NAME_SAVEDPATH: Swift.String
+  @objc public var projectId: Swift.String? {
+    get
+  }
+  @objc public var speaker: TalkBase.IOrayTalkUser? {
+    get
+  }
+  @objc public var speakerClientType: ESFramework_M.ClientTypeEnum {
+    get
+  }
+  @objc public var destUnit: TalkBase.IOrayTalkUnit? {
+    get
+  }
+  @objc public var fileName: Swift.String? {
+    get
+  }
+  @objc public var showDate: Foundation.Date? {
+    get
+  }
+  @objc public var fileTotalSize: Swift.Int64 {
+    get
+  }
+  @objc public var fileStatus: ESFrameworkBoots_M.FileTransferStatus
+  @objc public var disrupttedType: ESFramework_M.FileTransDisrupttedType
+  @objc public var savedPath: Swift.String?
+  @objc(initWithPrjId:from:destUnit:fileName:fileSize:date:fileTransStatus:clientType:) public init(prjId: Swift.String, speakUser: TalkBase.IOrayTalkUser, destUnit: TalkBase.IOrayTalkUnit, fileName: Swift.String, fileSize: Swift.Int64, date: Foundation.Date, fileTransStatus: ESFrameworkBoots_M.FileTransferStatus, spkClientType: ESFramework_M.ClientTypeEnum)
+  @objc deinit
+}
+@objc public class UIAudioMessageRecordModel : ObjectiveC.NSObject {
+  @objc public var speaker: TalkBase.IOrayTalkUser? {
+    get
+  }
+  @objc public var speakerClientType: ESFramework_M.ClientTypeEnum {
+    get
+  }
+  @objc public var destUnit: TalkBase.IOrayTalkUnit? {
+    get
+  }
+  @objc public var audioMessage: OMCSFramework.AudioMessage? {
+    get
+  }
+  @objc public var creationDate: Foundation.Date? {
+    get
+  }
+  @objc(initFrom:destUnit:audioMessage:clientType:spkDate:) public init(spkUser: TalkBase.IOrayTalkUser, destUnit: TalkBase.IOrayTalkUnit, audioMessage: OMCSFramework.AudioMessage, spkClientType: ESFramework_M.ClientTypeEnum, spkDate: Foundation.Date)
+  @objc deinit
+}
+@objc public protocol OrganizationManagerDelegate {
+  @objc(orgItemAdded:) optional func orgItemAdded(item: TalkBase.IOrayTalkOrgItem)
+  @objc(orgItemChanged:) optional func orgItemChanged(item: TalkBase.IOrayTalkOrgItem)
+  @objc(orgItemDeleted:) optional func orgItemDeleted(itemName: Swift.String)
+}
+public class OrganizationManager_Swift<TOrg> : ObjectiveC.NSObject where TOrg : TalkBase.IOrayTalkOrgItem {
+  public init(list: Swift.Array<TOrg>, version: Swift.Int32)
+  weak public var delegate: TalkBase.OrganizationManagerDelegate?
+  public func getItems() -> Swift.Array<TOrg>
+  public func getById(itemId: Swift.String) -> TOrg
+  public func addOrgItem(item: TOrg)
+  public func updateOrgItem(item: TOrg)
+  public func deleteOrgItem(itemId: Swift.String)
+  public func getOrgNameById(orgId: Swift.String) -> Swift.String
+  public func getOrgFullNameById(orgId: Swift.String) -> Swift.String
+  @objc deinit
+}
+@objc extension Foundation.NSString {
+  @objc public static func createDateTimeString() -> Swift.String
+  @objc(createDateTimeStringByDate:) public static func createDateTimeStringByDate(dt: Foundation.Date) -> Swift.String
+  @objc dynamic public var trim: Swift.String {
+    @objc get
+  }
+  @objc dynamic public var binaryDataOfUTF8: Foundation.Data? {
+    @objc get
+  }
+  @objc dynamic public var binaryDataLength: Swift.Int {
+    @objc get
+  }
+  @objc dynamic public var MD5: Swift.String {
+    @objc get
+  }
+}
+extension Swift.String {
+  public static func createDateTimeString() -> Swift.String
+  public static func createDateTimeStringByDate(dt: Foundation.Date) -> Swift.String
+  public var trim: Swift.String {
+    get
+  }
+  public var binaryDataOfUTF8: Foundation.Data? {
+    get
+  }
+  public var binaryDataLength: Swift.Int {
+    get
+  }
+  public var MD5: Swift.String {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc public class Comment4OfflineFile : ObjectiveC.NSObject {
+  @objc(parseUserIdByComment:) public static func parseUserId(comment: Swift.String) -> Swift.String?
+  @objc(parseUserIdByComment:withOutClientType:) public static func parseUserId(comment: Swift.String, senderType: Swift.UnsafeMutablePointer<ESFramework_M.ClientTypeEnum>) -> Swift.String?
+  @objc(buildCommentBySenderId:withSenderType:) public static func buildComment(userId: Swift.String, senderType: ESFramework_M.ClientTypeEnum) -> Swift.String
+  @objc(buildCommentBySenderId:) public static func buildComment(userId: Swift.String) -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class TalkBaseInfoTypes : ESFramework_M.BaseInformationTypes {
+  @objc public var chat: Swift.Int32
+  @objc public var vibration: Swift.Int32
+  @objc public var mediaCommunication: Swift.Int32
+  @objc public var inputingNotify: Swift.Int32
+  @objc public var getOfflineMessage: Swift.Int32
+  @objc public var recieveOfflineMessage: Swift.Int32
+  @objc public var getOfflineFile: Swift.Int32
+  @objc public var offlineFileResultNotify: Swift.Int32
+  @objc public var systemMessage: Swift.Int32
+  @objc public var systemMessageInOrg: Swift.Int32
+  @objc public var audioMessage: Swift.Int32
+  @objc public var getOrganization: Swift.Int32
+  @objc public var addOrgItem: Swift.Int32
+  @objc public var updateOrgItem: Swift.Int32
+  @objc public var deleteOrgItem: Swift.Int32
+  @objc public var orgChat: Swift.Int32
+  @objc public var getUserInfo: Swift.Int32
+  @objc public var changeMyBaseInfo: Swift.Int32
+  @objc public var baseInfoChanged: Swift.Int32
+  @objc public var changeMyHeadImage: Swift.Int32
+  @objc public var userHeadImageChanged: Swift.Int32
+  @objc public var getSomeUsers: Swift.Int32
+  @objc public var changeStatus: Swift.Int32
+  @objc public var userStatusChanged: Swift.Int32
+  @objc public var changePassword: Swift.Int32
+  @objc public var changeUnitCommentName: Swift.Int32
+  @objc public var changeMyBusinessInfo: Swift.Int32
+  @objc public var userBusinessInfoChanged: Swift.Int32
+  @objc public var getUserInfoNewVersion: Swift.Int32
+  @objc public var someoneRegisteredNotify: Swift.Int32
+  @objc public var getFriendIDList: Swift.Int32
+  @objc public var getAllContacts: Swift.Int32
+  @objc public var addFriend: Swift.Int32
+  @objc public var removeFriend: Swift.Int32
+  @objc public var friendRemoveNotify: Swift.Int32
+  @objc public var friendAddedNotify: Swift.Int32
+  @objc public var inHisBlackList: Swift.Int32
+  @objc public var addFriendCatalog: Swift.Int32
+  @objc public var changeFriendCatalogName: Swift.Int32
+  @objc public var removeFriendCatalog: Swift.Int32
+  @objc public var moveFriendToOtherCatalog: Swift.Int32
+  @objc public var getContactsRTData: Swift.Int32
+  @objc public var getAllOrg: Swift.Int32
+  @objc public var getAllContactIDs: Swift.Int32
+  @objc public var deleteUser: Swift.Int32
+  @objc public var someoneDeletedNotify: Swift.Int32
+  @objc public var getMyGroups: Swift.Int32
+  @objc public var getSomeGroups: Swift.Int32
+  @objc public var joinGroup: Swift.Int32
+  @objc public var getGroup: Swift.Int32
+  @objc public var createGroup: Swift.Int32
+  @objc public var quitGroup: Swift.Int32
+  @objc public var deleteGroup: Swift.Int32
+  @objc public var changeGroupMember: Swift.Int32
+  @objc public var changeGroupInfo: Swift.Int32
+  @objc public var requestAddFriend: Swift.Int32
+  @objc public var handleAddFriendRequest: Swift.Int32
+  @objc public var getAddRequestPage: Swift.Int32
+  @objc public var requestAddGroup: Swift.Int32
+  @objc public var handleAddGroupRequest: Swift.Int32
+  @objc public var getAddGroupPage: Swift.Int32
+  @objc public var findGroup: Swift.Int32
+  @objc public var findUser: Swift.Int32
+  @objc public var groupChat: Swift.Int32
+  @objc public var someoneJoinGroup: Swift.Int32
+  @objc public var someoneQuitGroup: Swift.Int32
+  @objc public var groupDeleted: Swift.Int32
+  @objc public var groupInfoChanged: Swift.Int32
+  @objc public var pulledIntoGroupNotify: Swift.Int32
+  @objc public var removedFromGroupNotify: Swift.Int32
+  @objc public var ban4UserInGroup: Swift.Int32
+  @objc public var removeBanUserInGroup: Swift.Int32
+  @objc public var checkBanInGroup4CurrentUser: Swift.Int32
+  @objc public var checkGroupBan: Swift.Int32
+  @objc public var groupBan4AllUsers: Swift.Int32
+  @objc public var removeGroupBan: Swift.Int32
+  @objc public var snapchat: Swift.Int32
+  @objc public var snapchatRead: Swift.Int32
+  @objc public var userStateChanged: Swift.Int32
+  @objc public var fileSendingRequest: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initializeUsingStartKey:) public func initializeUsing(key: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class SystemSettings : ObjectiveC.NSObject, Foundation.NSCoding {
+  @objc public var webcamIndex: Swift.Int
+  @objc public var microphoneIndex: Swift.Int
+  @objc public var speakerIndex: Swift.Int
+  @objc public var playAudio4Message: Swift.Bool
+  @objc public var lastLoginUserId: Swift.String?
+  @objc public var userLastLoginPasswordMD5: Swift.String?
+  @objc public var rememberPwd: Swift.Bool
+  @objc public var autoLogin: Swift.Bool
+  @objc public var chatFont: UIKit.UIFont
+  @objc public var fontColor: UIKit.UIColor
+  @objc public var loadLastWordsWhenChatFormOpened: Swift.Bool
+  @objc public static var singleton: TalkBase.SystemSettings {
+    @objc get
+  }
+  @objc public static func userChanged()
+  @objc override dynamic public init()
+  @objc public func save() throws
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc open class OrayTalkUserBase : ObjectiveC.NSObject, TalkBase.IOrayTalkUser, TalkBase.IOrayTalkUnit, Foundation.NSCoding {
+  @objc open func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc override dynamic public init()
+  @objc public var groups: Swift.String
+  @objc public var userId: Swift.String
+  @objc public var commentNames: Swift.String
+  @objc public var passwordMD5: Swift.String?
+  @objc public var commentName: Swift.String?
+  @objc public var version: Swift.Int32
+  @objc public var userStatus: TalkCommon.OrayTalkUserStatus
+  @objc public var userState: TalkCommon.OrayTalkUserState
+  @objc public var createTime: Foundation.Date?
+  @objc public var orgId: Swift.String
+  @objc public var signature: Swift.String
+  @objc public var name: Swift.String
+  @objc open var lastWordsRecord: TalkBase.LastWordsRecord?
+  @objc public var unitType: TalkCommon.OrayTalkUnitType {
+    @objc get
+  }
+  @objc public var displayName: Swift.String {
+    @objc get
+  }
+  @objc public var ID: Swift.String {
+    @objc get
+  }
+  @objc public var isUser: Swift.Bool {
+    @objc get
+  }
+  @objc public var isGroup: Swift.Bool {
+    @objc get
+  }
+  @objc public var headImageIndex: Swift.Int32 {
+    @objc get
+    @objc set
+  }
+  @objc public var headImage: UIKit.UIImage? {
+    @objc get
+  }
+  @objc public var headImageGrey: UIKit.UIImage? {
+    @objc get
+  }
+  @objc public var groupList: [Swift.String] {
+    @objc get
+  }
+  @objc public var friends: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc public var friendDictionary: Swift.Dictionary<Swift.String, [Swift.String]> {
+    @objc get
+  }
+  @objc deinit
+  @objc(getFriendCatalogWithFriend:) public func getFriendCatalogWithFriend(friendId: Swift.String) -> Swift.String?
+  @objc public var commandNameDictionary: Swift.Dictionary<Swift.String, Swift.String> {
+    @objc get
+  }
+  @objc(getUnitCommentNameWithUnit:) public func getUnitCommentNameWithUnit(unitId: Swift.String) -> Swift.String?
+  @objc(isFriend:) public func isFriend(userId: Swift.String) -> Swift.Bool
+  @objc(isFriend4UserId:) public func isFriend4UserId(userId: Swift.String) -> Swift.Bool
+  @objc public func getAllFriendList() -> [Swift.String]
+  @objc public func getFriendCatalogList() -> [Swift.String]
+  @objc(changeHeadImageWithIndex:withImage:) public func changeHeadImageWithIndex(defaultHeadImageIndex: Swift.Int32, customizedHeadImage: Foundation.Data)
+  @objc public var partialCopy: TalkBase.IOrayTalkUser {
+    @objc get
+  }
+  @objc public var headImageData: Foundation.Data? {
+    @objc get
+    @objc set
+  }
+  @objc(addFriendWithFriendId:to:) public func addFriendWithFriendId(friendId: Swift.String, catalog: Swift.String)
+  @objc(removeFriend:) public func removeFriend(friendId: Swift.String)
+  @objc(changeFriendCatalogFrom:to:) public func changeFriendCatalogFrom(oldName: Swift.String, newName: Swift.String)
+  @objc(addFriendCatalog:) public func addFriendCatalog(name: Swift.String)
+  @objc(removeFriendCatalog:) public func removeFriendCatalog(name: Swift.String)
+  @objc(moveFriend:fromCatalog:toCatalog:) public func moveFriend(friendId: Swift.String, oldCatalog: Swift.String, newCatalog: Swift.String)
+  @objc(joinGroup:) public func joinGroup(groupId: Swift.String)
+  @objc(quitGroup:) public func quitGroup(groupId: Swift.String)
+  @objc(isInBlackList:) public func isInBlackList(friendUserId: Swift.String) -> Swift.Bool
+  @objc public func deletePartialCopy()
+  @objc(changeUnitCommentName:withName:) public func changeUnitCommentName(unitId: Swift.String, commentName: Swift.String)
+  @objc public var onlineOrHide: Swift.Bool {
+    @objc get
+  }
+  @objc public var offlineOrHide: Swift.Bool {
+    @objc get
+  }
+  @objc(replaceOldUnit:) public func replaceOldUnit(old: TalkBase.IOrayTalkUnit)
+  @objc(updateBusinessInfo:) public func updateBusinessInfo(businessInfo: Swift.Dictionary<Swift.String, Foundation.Data>)
+  @objc public func getIdName() -> TalkBase.OrayTalkParameter<Foundation.NSString, Foundation.NSString>
+}
+@_inheritsConvenienceInitializers @objc public class OperateContract : ObjectiveC.NSObject {
+  @objc public var operatorUserId: Swift.String
+  @objc public var targetUserId: Swift.String
+  @objc override dynamic public init()
+  @objc(initWithOperatorId:withTargetId:) public init(operId: Swift.String, targId: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class UserStatusChangedContract : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String
+  @objc public var newedStatus: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithUID:withStatus:) public init(uid: Swift.String, status: Swift.Int32)
+  @objc deinit
+}
+@objc public class MoveFriendToOtherCatalogContract : ObjectiveC.NSObject {
+  @objc public var friendId: Swift.String?
+  @objc public var oldCatalog: Swift.String?
+  @objc public var newCatalog: Swift.String?
+  @objc(initWithFriendId:fromCatalog:toCatalog:) public init(fId: Swift.String, oldCata: Swift.String, newedCata: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class SystemMessageInOrgContract : ObjectiveC.NSObject {
+  @objc public var sourceUserId: Swift.String?
+  @objc public var receiverOrgId: Swift.String?
+  @objc public var containsChildOrg: Swift.Bool
+  @objc public var systemMessageType: Swift.Int32
+  @objc public var content: Foundation.Data?
+  @objc public var useOfflineMessageMode: Swift.Bool
+  @objc override dynamic public init()
+  @objc(initBySourceUser:inOrg:withContainsChildOrgFlag:withSysMsgType:withContent:withOfflineMode:) public init(sourceId: Swift.String, orgId: Swift.String, flagContainsChildOrg: Swift.Bool, sysMsgType: Swift.Int32, cont: Foundation.Data, offlineMode: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class SystemMessageContract : ObjectiveC.NSObject {
+  @objc public var sourceUserId: Swift.String?
+  @objc public var receiverUnitId: Swift.String?
+  @objc public var systemMessageType: Swift.Int32
+  @objc public var content: Foundation.Data?
+  @objc public var useOfflineMessageMode: Swift.Bool
+  @objc override dynamic public init()
+  @objc(initWithSourceId:withReceiver:withMessageType:withContent:withOfflineMode:) public init(sourceId: Swift.String, receiverId: Swift.String, msgType: Swift.Int32, contentData: Foundation.Data, offlineMode: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ManageGroupMembersNotifyContract : ObjectiveC.NSObject {
+  @objc public var operatorId: Swift.String?
+  @objc public var guestList: [Swift.String]?
+  @objc override dynamic public init()
+  @objc(initWithOper:withGuestList:) public init(operId: Swift.String, guests: [Swift.String])
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OfflineFileResultNotifyContract : ObjectiveC.NSObject {
+  @objc public var accepterId: Swift.String?
+  @objc public var fileName: Swift.String?
+  @objc public var accept: Swift.Bool
+  @objc override dynamic public init()
+  @objc(initWithAccepter:withFile:withAccept:) public init(accepter: Swift.String, fileName: Swift.String, acceptIndicator: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class UserBusinessInfoChangedNotifyContract : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var businessInfo: Swift.Dictionary<Swift.String, Foundation.Data>?
+  @objc public var latestVersion: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithUId:withBusiness:withVersion:) public init(userId: Swift.String, business: Swift.Dictionary<Swift.String, Foundation.Data>, ver: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OfflineMessage : ObjectiveC.NSObject {
+  @objc public var sourceUserId: Swift.String?
+  @objc public var sourceType: Swift.Int32
+  @objc public var destUserId: Swift.String?
+  @objc public var groupId: Swift.String?
+  @objc public var informationType: Swift.Int32
+  @objc public var information: Foundation.Data?
+  @objc public var time: Foundation.Date?
+  @objc public var tag: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithSource:withDestUserId:withGroupId:withInfoType:withInfo:) public init(sourceUserId: Swift.String, destUserId: Swift.String, groupId: Swift.String, infoType: Swift.Int32, info: Foundation.Data)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class RemoveGroupBan4UserContract : ObjectiveC.NSObject {
+  @objc public var groupId: Swift.String?
+  @objc public var userId: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithUserId:inGroup:) public init(userId: Swift.String, groupId: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class SendSmsCodeContract : ObjectiveC.NSObject {
+  @objc public var phone: Swift.String?
+  @objc public var smsCodeType: TalkCommon.SmsCodeCommand
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ResetPasswordContract : ObjectiveC.NSObject {
+  @objc public var phone: Swift.String?
+  @objc public var smsCode: Swift.String?
+  @objc public var newPasswordMD5: Swift.String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class AddFriendContract : ObjectiveC.NSObject {
+  @objc public var friendId: Swift.String?
+  @objc public var catalogName: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithFriend:withCatalog:) public init(fId: Swift.String, catalog: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class HandleAddFriendRequestContract : ObjectiveC.NSObject {
+  @objc public var requesterId: Swift.String?
+  @objc public var accepterId: Swift.String?
+  @objc public var accepterCatalogName: Swift.String?
+  @objc public var requesterCatalogName: Swift.String?
+  @objc public var isAgreed: Swift.Bool
+  @objc override dynamic public init()
+  @objc(initFromRequestId:withAccepterId:accepterCatalogName:requesterCatalogName:agreeFlag:) public init(requesterId: Swift.String, accepterId: Swift.String, accepterCatalogName: Swift.String, requesterCatalogName: Swift.String, agreeFlag: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class AddFriendRequest : ObjectiveC.NSObject {
+  @objc public var autoId: Swift.Int32
+  @objc public var requesterId: Swift.String?
+  @objc public var accepterId: Swift.String?
+  @objc public var requesterCatalogName: Swift.String?
+  @objc public var accepterCatalogName: Swift.String?
+  @objc public var comment: Swift.String?
+  @objc public var state: Swift.Int32
+  @objc public var notified: Swift.Bool
+  @objc public var createTime: Foundation.NSDate?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class AddFriendRequestPage : ObjectiveC.NSObject {
+  @objc public var addFriendRequestList: [TalkBase.AddFriendRequest]?
+  @objc public var totalEntityCount: Swift.Int32
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class AddGroupRequest : ObjectiveC.NSObject {
+  @objc public var autoId: Swift.Int32
+  @objc public var requesterId: Swift.String?
+  @objc public var accepterId: Swift.String?
+  @objc public var groupId: Swift.String?
+  @objc public var comment: Swift.String?
+  @objc public var state: Swift.Int32
+  @objc public var notified: Swift.Bool
+  @objc public var createDate: Foundation.NSDate?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class AddGroupRequestPage : ObjectiveC.NSObject {
+  @objc public var addGroupRequestList: [TalkBase.AddGroupRequest]?
+  @objc public var totalEntityCount: Swift.Int32
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangeCatalogContract : ObjectiveC.NSObject {
+  @objc public var oldName: Swift.String
+  @objc public var newName: Swift.String
+  @objc override dynamic public init()
+  @objc(initWithOldName:withNewName:) public init(oName: Swift.String, nName: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangeCommentNameContract : ObjectiveC.NSObject {
+  @objc public var unitId: Swift.String?
+  @objc public var commentName: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithUnitId:withCommentName:) public init(uId: Swift.String, comment: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangeGroupInfoContract : ObjectiveC.NSObject {
+  @objc public var operatorId: Swift.String?
+  @objc public var groupId: Swift.String?
+  @objc public var groupName: Swift.String?
+  @objc public var announce: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithOperator:withGroup:withName:withAnnounce:) public init(operId: Swift.String, gId: Swift.String, gName: Swift.String, gAnnounce: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangeGroupMembersContract : ObjectiveC.NSObject {
+  @objc public var groupId: Swift.String?
+  @objc public var addedMembers: [Swift.String]?
+  @objc public var removedMembers: [Swift.String]?
+  @objc override dynamic public init()
+  @objc(initWithGroupId:withAdded:withRemoved:) public init(group: Swift.String, added: [Swift.String], removed: [Swift.String])
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangeHeadImageContract : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var headImageIndex: Swift.Int32
+  @objc public var headImage: Foundation.Data?
+  @objc public var userLatestVersion: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithUserId:withHeadIndex:withHeadContent:) public init(uId: Swift.String, imageIndex: Swift.Int32, headImageContent: Foundation.Data)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangePasswordContract : ObjectiveC.NSObject {
+  @objc public var oldPasswordMD5: Swift.String?
+  @objc public var newPasswordMD5: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithOldPWD:newPWD:) public init(oldPWD: Swift.String, newPWD: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangeUserBaseInfoContract : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var name: Swift.String?
+  @objc public var signature: Swift.String?
+  @objc public var orgId: Swift.String?
+  @objc public var userLatestVersion: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithUId:withUName:withSignarture:withOrg:) public init(uId: Swift.String, uName: Swift.String, signValue: Swift.String, org: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChangeUserBusinessInfoContract : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var businessInfo: Swift.Dictionary<Swift.String, Foundation.Data>?
+  @objc public var notifyContracts: Swift.Bool
+  @objc public var increaseVersion: Swift.Bool
+  @objc override dynamic public init()
+  @objc(initWithUId:withBusiness:withNotify:withIncrease:) public init(uId: Swift.String, business: Swift.Dictionary<Swift.String, Foundation.Data>, notify: Swift.Bool, increase: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OrayTalkUserRTData : ObjectiveC.NSObject {
+  @objc public var userStatus: TalkCommon.OrayTalkUserStatus
+  @objc public var version: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithStatus:withVersion:) public init(status: TalkCommon.OrayTalkUserStatus, ver: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OrayTalkContactRTData : ObjectiveC.NSObject {
+  @objc public var userStatusDictionary: Swift.Dictionary<Swift.String, TalkBase.OrayTalkUserRTData>
+  @objc public var groupVersionDictionary: Swift.Dictionary<Swift.String, Swift.Int32>
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ContactsRTDataContract : TalkBase.OrayTalkContactRTData {
+  @objc(initWithuserID:withGroupVer:) convenience public init(userDic: Swift.Dictionary<Swift.String, TalkBase.OrayTalkUserRTData>, gVer: Swift.Dictionary<Swift.String, Swift.Int32>)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class CreateGroupContract : ObjectiveC.NSObject {
+  @objc public var groupType: TalkCommon.OrayTalkGroupType
+  @objc public var id: Swift.String?
+  @objc public var name: Swift.String?
+  @objc public var announce: Swift.String?
+  @objc public var members: [Swift.String]?
+  @objc public var isPrivate: Swift.Bool
+  @objc override dynamic public init()
+  @objc(initWithGroup:withId:withName:withGroupAnn:withMemberList:withIsPrivate:) public init(groupType: TalkCommon.OrayTalkGroupType, groupId: Swift.String, groupName: Swift.String, groupAnnounce: Swift.String, membersList: [Swift.String], privateFlag: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class RequestAddFriendContract : ObjectiveC.NSObject {
+  @objc public var requesterId: Swift.String?
+  @objc public var accepterId: Swift.String?
+  @objc public var requesterCatalogName: Swift.String?
+  @objc public var comment: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithRequesterId:withAccepterId:withRequestCatalog:withComment:) public init(requesterId: Swift.String, accepterId: Swift.String, catalogName: Swift.String, comment: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class GetAddFriendPageContract : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var pageIndex: Swift.Int32
+  @objc public var pageSize: Swift.Int32
+  @objc override dynamic public init()
+  @objc public init(userId: Swift.String, pageIndex: Swift.Int32, pageSize: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class GetAddGroupPageContract : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var pageIndex: Swift.Int32
+  @objc public var pageSize: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithUserId:pageIndex:pageSize:) public init(userId: Swift.String, pageIndex: Swift.Int32, pageSize: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class RequestAddGroupContract : ObjectiveC.NSObject {
+  @objc public var requesterId: Swift.String?
+  @objc public var groupId: Swift.String?
+  @objc public var comment: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithRequester:group:comment:) public init(requesterId: Swift.String, groupId: Swift.String, comment: Swift.String)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class GetUserInfoNewVersionContact : ObjectiveC.NSObject {
+  @objc public var userId: Swift.String?
+  @objc public var version: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithUId:withVersion:) public init(uId: Swift.String, ver: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class GroupBan4UserContract : ObjectiveC.NSObject {
+  @objc public var groupId: Swift.String?
+  @objc public var operatorId: Swift.String?
+  @objc public var userId: Swift.String?
+  @objc public var comment: Swift.String?
+  @objc public var minutes: Swift.Double
+  @objc override dynamic public init()
+  @objc(initWithGroup:operator:toUser:comment:banTime:) public init(groupId: Swift.String, operatorId: Swift.String, userId: Swift.String, comment: Swift.String, banTime: Swift.Double)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class MediaCommunicateContract : ObjectiveC.NSObject {
+  @objc public var communicateMediaType: TalkCommon.OrayTalkCommunicateMediaType
+  @objc public var communicateType: TalkCommon.OrayTalkCommunicateType
+  @objc public var tag: Swift.String?
+  @objc public var destClientType: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithMediaType:withCommType:withTag:toClient:) public init(mediaType: TalkCommon.OrayTalkCommunicateMediaType, commType: TalkCommon.OrayTalkCommunicateType, tagValue: Swift.String, destCType: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class HandleAddGroupRequestContract : ObjectiveC.NSObject {
+  @objc public var requesterId: Swift.String?
+  @objc public var groupId: Swift.String?
+  @objc public var isAgreed: Swift.Bool
+  @objc override dynamic public init()
+  @objc(initWithRequesterId:group:agree:) public init(requesterId: Swift.String, groupId: Swift.String, agreeFlag: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers public class OrganizationBag_Swift<TOrg> : ObjectiveC.NSObject, Foundation.NSCoding where TOrg : TalkBase.IOrayTalkOrgItem {
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc override dynamic public init()
+  public init(list: Swift.Array<TOrg>, version: Swift.Int32)
+  public var itemList: Swift.Array<TOrg>?
+  public var version: Swift.Int32
+  @objc deinit
+}
+@objc public class OrayTalkNotifySupporter : ObjectiveC.NSObject, TalkBase.INotifySupporter {
+  @objc(initWithCache:withResourceCenter:) public init(clientGlobalCache: TalkBase.ClientGlobalCache<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>, resourceCenter: TalkBase.ResourceCenter<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>)
+  @objc(getFriendNameById:) public func getFriendNameById(friendId: Swift.String) -> Swift.String
+  @objc(getGroupNameById:) public func getGroupNameById(groupId: Swift.String) -> Swift.String
+  @objc(getOrgNameById:) public func getOrgNameById(orgId: Swift.String) -> Swift.String
+  @objc(playAudioAsyn) public func playAudioAsyn()
+  @objc(needShowChat4User:) public func needShowChat4User(userId: Swift.String) -> Swift.Bool
+  @objc(needTwinkle4Group:) public func needTwinkle4Group(groupId: Swift.String) -> Swift.Bool
+  @objc(needTwinkle4Org:) public func needTwinkle4Org(orgId: Swift.String) -> Swift.Bool
+  @objc(needTwinkle4AddFriend) public func needTwinkle4AddFriend() -> Swift.Bool
+  @objc(needTwinkle4AddGroup) public func needTwinkle4AddGroup() -> Swift.Bool
+  @objc deinit
+}
+public class UserLocalPersistence_Swift<TUser, TGroup, TOrg> : ObjectiveC.NSObject, Foundation.NSCoding where TUser : TalkBase.IOrayTalkUser, TGroup : TalkBase.IOrayTalkGroup, TOrg : TalkBase.IOrayTalkOrgItem {
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  public var friendList: Swift.Array<TUser>?
+  public var groupList: Swift.Array<TGroup>?
+  public var organization: TalkBase.OrganizationBag_Swift<TOrg>?
+  public var recentList: Swift.Array<TalkBase.OrayTalkRecentEntity>?
+  public var quickAnswerList: Swift.Array<Swift.String>?
+  public var recentMessageCount: Swift.Int {
+    get
+  }
+  public var groupRequestMessageList: Swift.Array<ESFrameworkBoots_M.GroupRequestContract>?
+  public var friendAddCount: Swift.Int
+  public static func loadFromLocalDbByCurrentUserID(userId: Swift.String) -> TalkBase.UserLocalPersistence_Swift<TUser, TGroup, TOrg>?
+  public static func loadLogonUserList() -> TalkBase.LogonUsersList?
+  public static func saveLogonUserList(userList: TalkBase.LogonUsersList)
+  public func save()
+  public init(uId: Swift.String, friends: Swift.Array<TUser>, groups: Swift.Array<TGroup>, recents: Swift.Array<TalkBase.OrayTalkRecentEntity>, quickAnswers: Swift.Array<Swift.String>, org: TalkBase.OrganizationBag_Swift<TOrg>, friendAddCount: Swift.Int, groupRequestMsg: Swift.Array<ESFrameworkBoots_M.GroupRequestContract>)
+  public func increaseRecentMessageCount(count: Swift.Int)
+  public func decreaseRecentMessageCount(count: Swift.Int)
+  @objc deinit
+}
+@objc public protocol IChatForm {
+  @objc var unitId: Swift.String { get }
+  @objc(myselfOffline) optional func myselfOffline()
+  @objc(friendStateChangedByID:status:) optional func friendStateChangedByID(friendId: Swift.String, newStatus: TalkCommon.OrayTalkUserStatus)
+  @objc(friendInfoChanged:) optional func friendInfoChanged(user: TalkBase.IOrayTalkUser)
+  @objc(unitCommentNameChanged:) optional func unitCommentNameChanged(unit: TalkBase.IOrayTalkUnit)
+  @objc(myInfoChanged:) optional func myInfoChanged(my: TalkBase.IOrayTalkUser)
+  @objc(refreshUI) optional func refreshUI()
+  @objc optional var ownerVC: UIKit.UIViewController? { get set }
+}
+@objc public protocol IFriendChatForm : TalkBase.IChatForm {
+  @objc(handleVibration) optional func handleVibration()
+  @objc(handleInputingNotify) optional func handleInputingNotify()
+  @objc(onRemovedFromFriend) optional func onRemovedFromFriend()
+  @objc(handleFriendAddedNotify) optional func handleFriendAddedNotify()
+  @objc(handleChatMessage:) optional func handleChatMessage(chatInfo: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(handleSnapchatMessage:) optional func handleSnapchatMessage(content: ESFrameworkBoots_M.SnapChatMessageBoxContent)
+  @objc(handleSnapchatRead:) optional func handleSnapchatRead(snapchatRead: ESFrameworkBoots_M.SnapChatReadBoxContent)
+  @objc(handleUserStateChanged:) optional func handleUserStateChanged(state: TalkCommon.OrayTalkUserFunctionState)
+  @objc(handleOfflineFileResultReceived:accept:) optional func handleOfflineFileResultReceived(fileName: Swift.String, accept: Swift.Bool)
+  @objc(handleOfflineChatMessage:) optional func handleOfflineChatMessage(chatInfo: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(handleMediaCommunicate:commType:withTag:handleOnDeviceType:isEcho:) optional func handleMediaCommunicate(mediaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, tag: Swift.String, handleOnDeviceType: ESFramework_M.ClientTypeEnum, echoFlag: Swift.Bool)
+  @objc(handleOnlineFileRequestFromUser:senderType:fileChatContent:echoFlag:) optional func handleOnlineFileRequestFromUser(senderId: Swift.String, senderType: ESFramework_M.ClientTypeEnum, fileChatContent: ESFrameworkBoots_M.FileChatBoxContent, echoFlag: Swift.Bool)
+  @objc(handleAudioMessageFromUser:senderType:audioChatContent:echoFlag:) optional func handleAudioMessageFromUser(senderId: Swift.String, senderType: ESFramework_M.ClientTypeEnum, audioChatContent: ESFrameworkBoots_M.AudioChatBoxContent, echoFlag: Swift.Bool)
+  @objc(handleOnlineFileRecieveInterrupted:disrupttedType:) optional func handleOnlineFileRecieveInterrupted(prj: ESFramework_M.TransferingProject, disrupttedType: ESFramework_M.FileTransDisrupttedType)
+  @objc(handleOnlineFileSendInterrupted:disrupttedType:) optional func handleOnlineFileSendInterrupted(prj: ESFramework_M.TransferingProject, disrupttedType: ESFramework_M.FileTransDisrupttedType)
+  @objc(handleStartRecieveFileTrans:) optional func handleStartRecieveFileTrans(prj: ESFramework_M.TransferingProject)
+  @objc(handleStartSendFileTrans:) optional func handleStartSendFileTrans(prj: ESFramework_M.TransferingProject)
+  @objc(handleFileRecieveCompleted:) optional func handleFileRecieveCompleted(prj: ESFramework_M.TransferingProject)
+  @objc(handleFileSendCompleted:) optional func handleFileSendCompleted(prj: ESFramework_M.TransferingProject)
+  @objc(handleEchoMessage:) optional func handleEchoMessage(data: ESFrameworkBoots_M.ChatBoxContent)
+}
+@objc public protocol IChatFormViewController {
+  @objc(getAddFriendRequestListViewController) func getAddFriendRequestListViewController() -> UIKit.UIViewController?
+  @objc(getAddGroupRequestListViewController) func getAddGroupRequestListViewController() -> UIKit.UIViewController?
+  @objc(getUserInformationViewControllerByUserId:) func getUserInformationViewController(userId: Swift.String) -> UIKit.UIViewController?
+  @objc(getChatRecordViewControllerByUnitID:) func getChatRecordViewControllerByUnitID(unitId: Swift.String) -> UIKit.UIViewController?
+  @objc(getViewControllerByUnitID:creationFlag:) func getViewControllerByUnitId(unitId: Swift.String, creationFlag: Swift.Bool) -> TalkBase.IChatForm?
+  @objc(getAllViewControllers) func getAllViewControllers() -> Swift.Array<TalkBase.IChatForm>?
+  @objc(onNewMessageToUnit:) func onNewMessageToUnit(unitId: Swift.String)
+  @objc(focusOnFormWithUnitID:) func focusOnFormWithUnitID(unitId: Swift.String)
+  @objc(popupThenFocusOnFormWithUnitID:) func popupThenFocusOnFormWithUnitID(unitId: Swift.String)
+  @objc(getExistedControllerByUnitID:) func getExistedControllerByUnitID(unitId: Swift.String) -> TalkBase.IChatForm?
+  @objc(getMediaCommunicateChatViewController:createInd:) func getMediaCommunicateChatViewController(unitId: Swift.String, createInd: Swift.Bool) -> TalkBase.IFriendChatForm?
+  @objc(initWitchResourceCenter:navigationController:) func initWitchResourceCenter(resource: TalkBase.ResourceCenter<ObjectiveC.NSObject & TalkBase.IOrayTalkUser, ObjectiveC.NSObject & TalkBase.IOrayTalkGroup, ObjectiveC.NSObject & TalkBase.IOrayTalkOrgItem>, navigationController: UIKit.UINavigationController)
+  @objc(getMediaCommunicateGroupChatViewController:chatHostId:attendees:createGroupMediaVCInd:) optional func getMediaCommunicateGroupChatViewController(mediaGroupId: Swift.String, chatHostId: Swift.String?, attendees: Swift.Array<Swift.String>?, createGroupMediaVCInd: Swift.Bool) -> TalkBase.IGroupChatForm?
+  @objc(clearMediaCommunicateGroupChatViewController:) optional func clearMediaCommunicateGroupChatViewController(mediaGroupId: Swift.String)
+  @objc(clearMediaCommunicateChatViewController:) func clearMediaCommunicateChatViewController(unitId: Swift.String?)
+  @objc(dismissMediaCommunicateChatViewController:) func dismissMediaCommunicateChatViewController(unitId: Swift.String)
+}
+@objc public protocol IGroupChatForm : TalkBase.IChatForm {
+  @objc(handleBePulledIntoGroupNotifyByOperator:) optional func handleBePulledIntoGroupNotifyByOperator(operatorId: Swift.String)
+  @objc(onGroupChangedToType:operator:toUser:) optional func onGroupChangedToType(type: TalkCommon.OrayTalkGroupChangedType, operatorId: Swift.String, userId: Swift.String)
+  @objc(handleGroupChatMessage:content:) optional func handleGroupChatMessage(broadcasterId: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(handleOfflineGroupChatMessage:content:) optional func handleOfflineGroupChatMessage(broadcasterId: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(handleBan4UserInGroupBy:banTime:comment:) optional func handleBan4UserInGroupBy(operatorId: Swift.String, banTimeMins: Swift.Double, comment: Swift.String)
+  @objc(handleRemoveBan4UserInGroup) optional func handleRemoveBan4UserInGroup()
+  @objc(handleGroupBanAllUsersInGroupWithComment:) optional func handleGroupBanAllUsersInGroupWithComment(comment: Swift.String)
+  @objc(handleRemoveGroupBanAllUsersInGroup) optional func handleRemoveGroupBanAllUsersInGroup()
+  @objc(handleMediaCommunicateGroupChatWithSourceUserId:meidaType:commType:withTag:handleOnDeviceType:isEcho:) optional func handleMediaCommunicateGroupChat(sourceUserId: Swift.String, mediaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, tag: Swift.String, handleOnDeviceType: ESFramework_M.ClientTypeEnum, echoFlag: Swift.Bool)
+}
+@objc public protocol IUserNameGetter {
+  @objc(getUserNameByID:) func getUserNameById(userId: Swift.String) -> Swift.String
+}
+@objc public protocol IOrgChatForm : TalkBase.IChatForm {
+  @objc(handleOrgChatMessage:content:) func handleOrgChatMessage(broadcastId: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(handleOfflineOrgChatMessage:content:time:) func handleOfflineOrgChatMessag(broadcastId: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent, msgOccureTime: Foundation.Date)
+}
+@objc public protocol IBridge4Client {
+  @objc(onNetworkUnavailability) func onNetworkUnavailability()
+  @objc(onRelogonCompletedWithResponse:) func onRelogonCompletedWithResponse(logonResponse: ESFramework_M.LogonResponse)
+  @objc(onSocketDisconnected) func onSocketDisconnected()
+  @objc(onBeingPushedOut) func onBeingPushedOut()
+  @objc(onConnectionInterrupted) func onConnectionInterrupted()
+  @objc(onConnectionRebuildStart) func onConnectionRebuildStart()
+  @objc(onVibrationReceivedBy:) func onVibrationReceivedBy(sourceUserID: Swift.String)
+  @objc(onInptingNotifyReceivedBy:) func onInptingNotifyReceivedBy(sourceUserID: Swift.String)
+  @objc(onChatMessageReceivedBy:chatContext:) func onChatMessageReceivedBy(sourceUserId: Swift.String, chatContext: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(onGroupChatMessageReceivedBy:inGroup:content:) func onGroupChatMessageReceivedBy(broadcasterID: Swift.String, groupId: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(onOrgChatMessageReceivedBy:inOrg:content:) func onOrgChatMessageReceivedBy(broadcasterID: Swift.String, orgID: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(onMediaCommunicateReceivedBy:meidaType:communicateType:tag:handleOnDeviceType:) func onMediaCommunicateReceivedBy(sourceUserID: Swift.String, meidaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, tag: Swift.String, ctype: ESFramework_M.ClientTypeEnum)
+  @objc(onEchoMessageReceivedFromClientType:sourceUser:meidaType:communicateType:tag:) func onEchoMessageReceivedFromClientType(cType: ESFramework_M.ClientTypeEnum, sourceUserId: Swift.String, meidaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, tag: Swift.String)
+  @objc(onChatMessageEchoReceivedFromClientType:sourceUserId:content:) func onChatMessageEchoReceivedFromClientType(cType: ESFramework_M.ClientTypeEnum, sourceUserId: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(onSendingFileRequestReceivedFromUser:clientType:fileContent:echoFlag:) func onSendingFileRequestReceivedFromUser(senderUserId: Swift.String, clientType: ESFramework_M.ClientTypeEnum, data: ESFrameworkBoots_M.FileChatBoxContent, isEcho: Swift.Bool)
+  @objc(onRecieveAudioMessageFromUser:clientType:auidoContent:echoFlag:) func onRecieveAudioMessageFromUser(senderUserId: Swift.String, ctype: ESFramework_M.ClientTypeEnum, auidoContent: ESFrameworkBoots_M.AudioChatBoxContent, isEcho: Swift.Bool)
+  @objc(onOfflineFileResultReceivedBy:fileName:accept:) func onOfflineFileResultReceivedBy(sourceUserID: Swift.String, fileName: Swift.String, accept: Swift.Bool)
+  @objc(onSystemMessageReceivedBy:inUnit:msgType:content:msgMode:onTime:) func onSystemMessageReceivedBy(sourceUserID: Swift.String, receiverUnitID: Swift.String, sysMsgType: Swift.Int, content: Foundation.Data, useOfflineMessageMode: Swift.Bool, offlineMsgOccurTime: Foundation.Date?)
+  @objc(onSystemMessageInOrgReceivedBy:inOrg:msgType:content:msgMode:onTime:) func onSystemMessageInOrgReceivedBy(sourceUserID: Swift.String, orgID: Swift.String, sysMsgType: Swift.Int, content: Foundation.Data, useOfflineMessageMode: Swift.Bool, offlineMsgOccurTime: Foundation.Date?)
+  @objc(onFileDistrupptedOnAcceptFromUser:audienceId:project:distrupptedType:) func onFileDistrupptedOnAcceptFromUser(speakerId: Swift.String, audienceId: Swift.String, project: ESFramework_M.TransferingProject, distrupptedType: ESFramework_M.FileTransDisrupttedType)
+  @objc(onFileDistrupptedOnSendToUser:audienceId:project:distrupptedType:) func onFileDistrupptedOnSendToUser(speakerId: Swift.String, audienceId: Swift.String, project: ESFramework_M.TransferingProject, distrupptedType: ESFramework_M.FileTransDisrupttedType)
+  @objc(onAcceptFileTransferCompleted:audienceId:project:) func onAcceptFileTransferCompleted(speakerId: Swift.String, audienceId: Swift.String, project: ESFramework_M.TransferingProject)
+  @objc(onAcceptFileTransferStarting:audienceId:project:) func onAcceptFileTransferStarting(speakerId: Swift.String, audienceId: Swift.String, project: ESFramework_M.TransferingProject)
+  @objc(onSendingFileTransferStarting:audienceId:project:) func onSendingFileTransferStarting(speakerId: Swift.String, audienceId: Swift.String, project: ESFramework_M.TransferingProject)
+  @objc(onSendFileTransferCompleted:audienceId:project:) func onSendFileTransferCompleted(speakerId: Swift.String, audienceId: Swift.String, project: ESFramework_M.TransferingProject)
+  @objc(onRemoveGroupBan4UserInGroupReceived:) func onRemoveGroupBan4UserInGroupReceived(groupId: Swift.String)
+  @objc(onGroupBan4UserReceivedWithOperator:group:banTime:comment:) func onGroupBan4UserReceivedWithOperator(operatorId: Swift.String, groupId: Swift.String, banTimeMins: Swift.Double, comment: Swift.String)
+  @objc(onGroupBan4AllUsersReceived:inGroup:) func onGroupBan4AllUsersReceived(tag: Swift.String, groupId: Swift.String)
+  @objc(onRemoveGroupBanReceived:) func onRemoveGroupBanReceived(groupId: Swift.String)
+  @objc(onSnapchatReadBy:content:) func onSnapchatReadBy(sourceUserID: Swift.String, snapchatRead: ESFrameworkBoots_M.SnapChatReadBoxContent)
+  @objc(onSnapchatBy:content:) func onSnapchatBy(sourceUserID: Swift.String, message: ESFrameworkBoots_M.SnapChatMessageBoxContent)
+  @objc(onUserStateChanged:) func onUserStateChanged(state: TalkCommon.OrayTalkUserFunctionState)
+}
+@_inheritsConvenienceInitializers @objc public class FunctionOptions : ObjectiveC.NSObject {
+  @objc public static let blackListCatalogName: Swift.String
+  @objc public static let defaultFriendCatalog: Swift.String
+  @objc public static let defaultGroupCatalog: Swift.String
+  @objc public static let orgPathSeparator: Swift.String
+  @objc public static let prefixOrgId: Swift.String
+  @objc public static let prefixGroupId: Swift.String
+  @objc public static let commaSeperator: Swift.String
+  @objc public static let registActionToken: Swift.String
+  @objc public static let getRegistCodeToken: Swift.String
+  @objc public static let getResetPasswordCodeToken: Swift.String
+  @objc public static let resetPasswordActionToken: Swift.String
+  @objc public static let orgSystemNotify: Swift.Bool
+  @objc public static let shortcutResponse: Swift.Bool
+  @objc public static let friendCommentName: Swift.Bool
+  @objc public static let blackList: Swift.Bool
+  @objc public static let offlineGroupOrgChatMessage: Swift.Bool
+  @objc public static let orgStartLevelInView: Swift.Int32
+  @objc public static let contactsCareType: TalkCommon.OrayTalkContactsCareType
+  @objc public static let headImageLength: Swift.Int32
+  @objc public static func getHeadImageSize() -> CoreGraphics.CGSize
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public protocol ListViewNotifyDelegate {
+  @objc(unhandleMessageOccuredWithUnit:speaker:chatRecordMsg:unreadCount:) optional func unhandleMessageOccuredWithUnit(unit: TalkBase.IOrayTalkUnit, speaker: TalkBase.IOrayTalkUser, chatRecordMsg: ESFrameworkBoots_M.ChatBoxContent, unreadCount: Swift.UInt)
+  @objc(unhandleAddFriendRequestOccuredWithId:unreadCount:) optional func unhandleAddFriendRequestOccuredWithId(requesterId: Swift.String, unreadCount: Swift.UInt)
+  @objc(unhandleFriendAddNotify:addedFriend:totalUnread:) optional func unhandleFriendAddNotify(friendId: Swift.String, addedFriend: TalkBase.IOrayTalkUser, totalUnread: Swift.UInt)
+  @objc(unhandleGroupAddNotify:group:totalUnread:) optional func unhandleGroupAddNotify(requesterId: Swift.String, groupId: Swift.String, totalUnread: Swift.UInt)
+  @objc(unhandleMessagePickedOutWithUserID:unitType:) optional func unhandleMessagePickedOutWithUserID(userID: Swift.String, unitType: TalkCommon.OrayTalkUnitType)
+  @objc(lastwordChangedWithSpeaker:audience:withLastWords:) optional func lastwordChangedWithSpeaker(speaker: TalkBase.IOrayTalkUser, audience: TalkBase.IOrayTalkUnit, lastWordsRecord: TalkBase.LastWordsRecord)
+  @objc(addFriendRequestPageResponsedWithList:total:) optional func addFriendRequestPageResponsedWithList(requestList: Swift.Array<TalkBase.AddFriendRequest>, totalCount: Swift.UInt)
+  @objc(addGroupRequestPageResponseWithList:total:) optional func addGroupRequestPageResponseWithList(requestList: Swift.Array<TalkBase.AddGroupRequest>, totalCount: Swift.UInt)
+}
+public class OrayTalkParameter_Swift<Type1, Type2> {
+  public var arg1: Type1?
+  public var arg2: Type2?
+  public init(t1: Type1, t2: Type2)
+  @objc deinit
+}
+public class OrayTalkParameter3_Swift<Type1, Type2, Type3> {
+  public var arg1: Type1?
+  public var arg2: Type2?
+  public var arg3: Type3?
+  public init(t1: Type1, t2: Type2, t3: Type3)
+  @objc deinit
+}
+public class OrayTalkParameter4_Swift<Type1, Type2, Type3, Type4> {
+  public var arg1: Type1?
+  public var arg2: Type2?
+  public var arg3: Type3?
+  public var arg4: Type4?
+  public init(t1: Type1, t2: Type2, t3: Type3, t4: Type4)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OrayTalkUserEntity : TalkBase.OrayTalkUserBase {
+  @objc override public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc(initWithUserID:withPwd:withName:withFriend:withOrgID:withSignature:withHeadIndex:withGroup:) public init(userId: Swift.String, pwd: Swift.String, name: Swift.String, friendsString: Swift.String, orgId: Swift.String, signature: Swift.String, headIndex: Swift.Int32, groupString: Swift.String)
+  @objc override dynamic public init()
+  @objc override dynamic public var description: Swift.String {
+    @objc get
+  }
+  @objc public var lastChatBoxContent: ESFrameworkBoots_M.ChatBoxContent? {
+    @objc get
+  }
+  @objc override public var lastWordsRecord: TalkBase.LastWordsRecord? {
+    @objc get
+    @objc set
+  }
+  @objc deinit
+}
+@objc public protocol ILastWordsComputer {
+  @objc(getLastWords:) func getLastWords(unit: TalkBase.IOrayTalkUnit) -> Swift.String
+  @objc(getLastWordsByRecentUnitEntity:) func getLastWordsByRecentUnitEntity(recent: TalkBase.OrayTalkRecentEntity) -> Swift.String
+  @objc(getLastWordsWithSpeaker:audience:withLastWords:) func getLastWordsWithSpeaker(speaker: TalkBase.IOrayTalkUser, audience: TalkBase.IOrayTalkUnit, lastWords: TalkBase.LastWordsRecord) -> Swift.String
+  @objc(getLastWordRealTimeByUnit:audience:record:) func getLastWordRealTimeByUnit(speakerUser: TalkBase.IOrayTalkUser, audience: TalkBase.IOrayTalkUnit, record: ESFrameworkBoots_M.ChatBoxContent) -> Swift.String
+}
+@objc public protocol IOrayTalkUnit {
+  @objc var ID: Swift.String { get }
+  @objc var name: Swift.String { get set }
+  @objc var version: Swift.Int32 { get set }
+  @objc var unitType: TalkCommon.OrayTalkUnitType { get }
+  @objc var isUser: Swift.Bool { get }
+  @objc var commentName: Swift.String? { get set }
+  @objc var displayName: Swift.String { get }
+  @objc var lastWordsRecord: TalkBase.LastWordsRecord? { get set }
+  @objc(replaceOldUnit:) func replaceOldUnit(old: TalkBase.IOrayTalkUnit)
+  @objc(updateBusinessInfo:) func updateBusinessInfo(businessInfo: Swift.Dictionary<Swift.String, Foundation.Data>)
+  @objc func getIdName() -> TalkBase.OrayTalkParameter<Foundation.NSString, Foundation.NSString>
+}
+@objc public protocol IOrayTalkGroup : TalkBase.IOrayTalkUnit {
+  @objc var groupType: TalkCommon.OrayTalkGroupType { get }
+  @objc var creatorId: Swift.String { get }
+  @objc var isPrivate: Swift.Bool { get }
+  @objc var createTime: Foundation.Date? { get set }
+  @objc var memberList: [Swift.String] { get }
+  @objc(addMember:) func addMember(userId: Swift.String)
+  @objc(removeMember:) func removeMember(userId: Swift.String)
+  @objc var announce: Swift.String { get set }
+  @objc(changeMember:) func changeMember(members: [Swift.String])
+}
+@objc public protocol IOrayTalkOrgInfoProviderEvent {
+  @objc(orgItemAdded:) optional func orgItemAdded(addedItem: Swift.AnyObject)
+  @objc(orgItemChanged:) optional func orgItemChanged(changedItem: Swift.AnyObject)
+  @objc(orgItemDeleted:) optional func orgItemDeleted(deletedItemName: Swift.String)
+}
+@objc public protocol IOrayTalkOrgInfoProvider {
+  @objc(getInfoById:) func getInfoById(itemId: Swift.String) -> Swift.AnyObject?
+  @objc func getItems() -> [Swift.AnyObject]?
+  @objc(getOrgNameById:) func getOrgNameById(orgId: Swift.String) -> Swift.String?
+  @objc var orgInfoProviderEvent: [TalkBase.IOrayTalkOrgInfoProviderEvent] { get set }
+  @objc var version: Swift.Int32 { get set }
+}
+@objc public protocol IChatRecordGetter {
+  @objc(getChatMessageRecordScope:myId:friendId:pageSize:pageIndex:) func getChatMessageRecord(timeScope: TalkCommon.ChatRecordTimeScope, myId: Swift.String, friendId: Swift.String, pageSize: Swift.Int32, pageIndex: Swift.Int32) -> TalkBase.ChatRecordPage
+  @objc(getGroupChatRecordPageScope:groupId:pageSize:pageIndex:) func getGroupChatRecordPage(timeScope: TalkCommon.ChatRecordTimeScope, groupId: Swift.String, pageSize: Swift.Int32, pageIndex: Swift.Int32) -> TalkBase.ChatRecordPage
+  @objc(getLastFriendRecord:forFriend:) func getLastFriendRecord(myId: Swift.String, friendId: Swift.String) -> TalkBase.ChatMessageRecord?
+  @objc(getLastGroupRecordFromGroup:) func getLastGroupRecordFromGroup(groupId: Swift.String) -> TalkBase.ChatMessageRecord?
+}
+@objc public protocol IChatRecordPersister : TalkBase.IChatRecordGetter {
+  @objc(insertChatMessageRecord:) func insertChatMessageRecord(record: TalkBase.ChatMessageRecord)
+  @objc(deleteAsyncChatRecordWithMyId:friendId:) func deleteChatRecordAsync(myId: Swift.String, friendId: Swift.String)
+  @objc(deleteAsyncGroupChatRecordInGroup:) func deleteGroupChatRecordAsync(groupId: Swift.String)
+  @objc(getFriendChatMessageRecordBySpeakerId:audienceId:unitType:skipCount:fetchCount:) func getFriendChatMessageRecordBySpeakerId(speakId: Swift.String, audienceId: Swift.String, unitType: TalkCommon.OrayTalkUnitType, skipCount: Swift.Int32, fetchCount: Swift.Int32) -> [TalkBase.ChatMessageRecord]
+  @objc(getChatMessageRecodeByType:unitFlag:speakerId:audienceId:prjId:fileName:) func getChatMessageRecodeByType(messageType: TalkCommon.ChatMessageType, unitType: TalkCommon.OrayTalkUnitType, speakerId: Swift.String, audienceId: Swift.String, projectId: Swift.String, fileName: Swift.String) -> TalkBase.ChatMessageRecord?
+  @objc(updateFileChatMessageRecord:) func updateFileChatMessageRecord(record: TalkBase.ChatMessageRecord)
+  @objc(updateFileChatMessageRecord:status:unitType:audienceId:speakerId:block:) func updateFileChatMessageRecord(transferPrj: ESFramework_M.TransferingProject, stauts: ESFrameworkBoots_M.FileTransferStatus, unitType: TalkCommon.OrayTalkUnitType, audienceId: Swift.String, speakerId: Swift.String, block: ((_ fileChatBoxContent: Swift.AnyObject) -> Swift.Void)?)
+  @objc func clearAllChatRecord()
+  @objc(deleteGroupChatRecordForGroupId:) func deleteGroupChatRecordByGroupId(groupId: Swift.String)
+  @objc(deleteChatRecordForSpeakerId:friendId:) func deleteChatRecordBySpeakerId(speakerId: Swift.String, friendId: Swift.String)
+  @objc(deleteSnapChatRecordBySpkId:friendId:occurTime:) func deleteSnapChatRecordBy(spkId: Swift.String, friendId: Swift.String, occurTime: Foundation.Date)
+}
+@_inheritsConvenienceInitializers @objc public class IOrayTalkUnitConstants : ObjectiveC.NSObject {
+  @objc public static let FIELD_NAME_ID: Swift.String
+  @objc public static let FIELD_NAME_NAME: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class IOrayTalkUserConstans : ObjectiveC.NSObject {
+  @objc public static let FIELD_NAME_USERSTATUS: Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public protocol IOrayTalkUser : TalkBase.IOrayTalkUnit {
+  @objc(ID) var ID: Swift.String { get }
+  @objc var groupList: [Swift.String] { get }
+  @objc var userStatus: TalkCommon.OrayTalkUserStatus { get set }
+  @objc var userState: TalkCommon.OrayTalkUserState { get set }
+  @objc(getFriendCatalogWithFriend:) func getFriendCatalogWithFriend(friendId: Swift.String) -> Swift.String?
+  @objc(getUnitCommentNameWithUnit:) func getUnitCommentNameWithUnit(unitId: Swift.String) -> Swift.String?
+  @objc var signature: Swift.String { get set }
+  @objc var orgId: Swift.String { get set }
+  @objc(isFriend:) func isFriend(userId: Swift.String) -> Swift.Bool
+  @objc(isFriend4UserId:) func isFriend4UserId(userId: Swift.String) -> Swift.Bool
+  @objc func getAllFriendList() -> [Swift.String]
+  @objc func getFriendCatalogList() -> [Swift.String]
+  @objc(changeHeadImageWithIndex:withImage:) func changeHeadImageWithIndex(defaultHeadImageIndex: Swift.Int32, customizedHeadImage: Foundation.Data)
+  @objc var partialCopy: TalkBase.IOrayTalkUser { get }
+  @objc var headImageData: Foundation.Data? { get }
+  @objc var headImageIndex: Swift.Int32 { get }
+  @objc var headImage: UIKit.UIImage? { get }
+  @objc var headImageGrey: UIKit.UIImage? { get }
+  @objc(addFriendWithFriendId:to:) func addFriendWithFriendId(friendId: Swift.String, catalog: Swift.String)
+  @objc(removeFriend:) func removeFriend(friendId: Swift.String)
+  @objc(changeFriendCatalogFrom:to:) func changeFriendCatalogFrom(oldName: Swift.String, newName: Swift.String)
+  @objc(addFriendCatalog:) func addFriendCatalog(name: Swift.String)
+  @objc(removeFriendCatalog:) func removeFriendCatalog(name: Swift.String)
+  @objc(moveFriend:fromCatalog:toCatalog:) func moveFriend(friendId: Swift.String, oldCatalog: Swift.String, newCatalog: Swift.String)
+  @objc(joinGroup:) func joinGroup(groupId: Swift.String)
+  @objc(quitGroup:) func quitGroup(groupId: Swift.String)
+  @objc(isInBlackList:) func isInBlackList(friendUserId: Swift.String) -> Swift.Bool
+  @objc func deletePartialCopy()
+  @objc(changeUnitCommentName:withName:) func changeUnitCommentName(unitId: Swift.String, commentName: Swift.String)
+  @objc var onlineOrHide: Swift.Bool { get }
+  @objc var offlineOrHide: Swift.Bool { get }
+}
+@objc public protocol IOrayTalkOrgItem : TalkBase.IOrayTalkUnit {
+  @objc var orgId: Swift.String { get set }
+  @objc var orgFullPath: Swift.String { get set }
+  @objc var orgLevel: Swift.Int32 { get set }
+  @objc var parentId: Swift.String { get set }
+  @objc func getNoSaveName() -> Swift.String
+  @objc(setNoSaveName:) func setNoSaveName(value: Swift.String)
+}
+@objc public protocol IOrayTalkUnitInfoProvider {
+  @objc(getHeadImage:) func getHeadImage(unit: TalkBase.IOrayTalkUnit) -> UIKit.UIImage
+  @objc(getCatalog:) func getCatalog(unit: TalkBase.IOrayTalkUnit) -> Swift.String
+}
+@objc public protocol IUnitTypeRecognizer {
+  @objc(recognizeByUnitId:) func recognizeByUnitId(unitId: Swift.String) -> TalkCommon.OrayTalkUnitType
+}
+@objc public protocol ITalkBaseHelper : TalkBase.IUnitTypeRecognizer {
+  @objc(doCreateGroupBy:withGroupID:withGroupName:withAnnounce:withMembers:withIsPrivate:) func doCreateGroup(creatorId: Swift.String, groupId: Swift.String, groupName: Swift.String, announce: Swift.String, members: [Swift.String], isPrivate: Swift.Bool) -> TalkBase.IOrayTalkGroup
+  @objc var key4MessageEncrypt: Swift.String? { get }
+}
+@objc public protocol INotifySupporter {
+  @objc(getFriendNameById:) func getFriendNameById(friendId: Swift.String) -> Swift.String
+  @objc(getGroupNameById:) func getGroupNameById(groupId: Swift.String) -> Swift.String
+  @objc(getOrgNameById:) func getOrgNameById(orgId: Swift.String) -> Swift.String
+  @objc(playAudioAsyn) func playAudioAsyn()
+  @objc(needShowChat4User:) func needShowChat4User(userId: Swift.String) -> Swift.Bool
+  @objc(needTwinkle4Group:) func needTwinkle4Group(groupId: Swift.String) -> Swift.Bool
+  @objc(needTwinkle4Org:) func needTwinkle4Org(orgId: Swift.String) -> Swift.Bool
+  @objc(needTwinkle4AddFriend) func needTwinkle4AddFriend() -> Swift.Bool
+  @objc(needTwinkle4AddGroup) func needTwinkle4AddGroup() -> Swift.Bool
+}
+@objc public protocol IOrayTalkEntity {
+  @objc func getPKeyValue() -> Swift.AnyObject?
+}
+@objc public protocol IClientOutterDelegate {
+  @objc optional func networkUnavailability()
+  @objc(relogonCompletedWithResponse:) optional func relogonCompletedWithResponse(response: ESFramework_M.LogonResponse)
+  @objc(beingPushedOut) optional func beingPushedOut()
+  @objc(socketDisconnected) optional func socketDisconnected()
+  @objc(connectionInterrupted) optional func connectionInterrupted()
+  @objc(connectionRebuildStart) optional func connectionRebuildStart()
+  @objc(sendingFileRequestReceivedFromUser:clientType:echoFlag:fileInfo:) optional func sendingFileRequestReceivedFromUser(userId: Swift.String, clientType: ESFramework_M.ClientTypeEnum, echoFlag: Swift.Bool, fileInfo: ESFrameworkBoots_M.FileChatBoxContent)
+  @objc(fileTransDistrupptedOnAcceptFromPrj:type:) optional func fileTransDistrupptedOnAcceptFromPrj(project: ESFramework_M.TransferingProject, type: ESFramework_M.FileTransDisrupttedType)
+  @objc(fileTransDistrupptedOnSendFromPrj:type:) optional func fileTransDistrupptedOnSendFromPrj(project: ESFramework_M.TransferingProject, type: ESFramework_M.FileTransDisrupttedType)
+  @objc(fileAcceptTransCompletedFromProject:) optional func fileAcceptTransCompletedFromProject(project: ESFramework_M.TransferingProject)
+  @objc(fileSendTransCompletedFromProject:) optional func fileSendTransCompletedFromProject(project: ESFramework_M.TransferingProject)
+  @objc(fileAcceptTransStartFromProject:) optional func fileAcceptTransStartFromProject(project: ESFramework_M.TransferingProject)
+  @objc(fileSendTransStartFromProject:) optional func fileSendTransStartFromProject(project: ESFramework_M.TransferingProject)
+  @objc(audioMessageRecievedFromUser:clientType:echoFlag:audioContent:) optional func audioMessageRecievedFromUser(userId: Swift.String, clientType: ESFramework_M.ClientTypeEnum, echoFlag: Swift.Bool, audioContent: ESFrameworkBoots_M.AudioChatBoxContent)
+  @objc(lastWordsChangedWithSpeaker:audience:lastWordsChanged:) optional func lastWordsChangedWithSpeaker(spkeaer: TalkBase.IOrayTalkUser, audience: TalkBase.IOrayTalkUnit, lastWordsChanged: TalkBase.LastWordsRecord)
+  @objc(inputingNofifyReceived:) optional func inputingNofifyReceived(sourceUserID: Swift.String)
+  @objc(vibrationReceived:) optional func vibrationReceived(sourceUserID: Swift.String)
+  @objc(mediaCommunicateReceived:mediaType:communicateType:tag:handleOnDeviceType:) optional func mediaCommunicateReceived(sourceUserID: Swift.String, mediaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, tag: Swift.String, handleOnDeviceType: ESFramework_M.ClientTypeEnum)
+  @objc(friendAdded:) optional func friendAdded(sourceUserID: Swift.String)
+  @objc(groupChatMessageReceived:withGroupID:withContent:) optional func groupChatMessageReceived(broadcasterID: Swift.String, groupID: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(ban4UserInGroup:operator:banTime:comment:) optional func ban4UserInGroup(groupId: Swift.String, operatorId: Swift.String, banTimeMinutes: Swift.Double, comment: Swift.String)
+  @objc(groupBan4AllUsersInGroup:comment:) optional func groupBan4AllUsersInGroup(groupId: Swift.String, comment: Swift.String)
+  @objc(removeBan4AllUsersInGroup:) optional func removeBan4AllUsersInGroup(groupId: Swift.String)
+  @objc(removeBan4UserInGroup:) optional func removeBan4UserInGroup(groupId: Swift.String)
+  @objc(orgChatMessageReceived:withOrg:withContent:withDate:) optional func orgChatMessageReceived(broadcasterID: Swift.String, orgID: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent, offlineMsgOccurTime: Foundation.Date)
+  @objc(friendChateMessageReceived:withContent:) optional func friendChateMessageReceived(sourceUserID: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+  @objc(friendSnapChateMessageReceived:withContent:) optional func friendSnapChateMessageReceived(sourceUserID: Swift.String, content: ESFrameworkBoots_M.SnapChatMessageBoxContent)
+  @objc(friendSnapchatRead:withContent:) optional func friendSnapchatRead(sourceUserID: Swift.String, content: ESFrameworkBoots_M.SnapChatReadBoxContent)
+  @objc(userStateChanged:) optional func userStateChanged(state: TalkCommon.OrayTalkUserFunctionState)
+  @objc(offlineFileResultReceived:fileName:acceptIndicator:) optional func offlineFileResultReceived(sourceUserID: Swift.String, fileName: Swift.String, acceptIndicator: Swift.Bool)
+  @objc(systemMessageReceived:toReceiver:msgType:info:offlineMode:withDate:) optional func systemMessageReceived(senderID: Swift.String, receiverUnitID: Swift.String, sysMsgType: Swift.Int, info: Foundation.Data, offlineMode: Swift.Bool, offlineMsgOccurTime: Foundation.Date)
+  @objc(systemMessageInOrgReceived:toOrg:msgType:info:offlineMode:withDate:) optional func systemMessageInOrgReceived(senderID: Swift.String, orgID: Swift.String, sysMsgType: Swift.Int, info: Foundation.Data, useOfflineMessageMode: Swift.Bool, offlineMsgOccurTime: Foundation.Date)
+  @objc(echoMessageReceivedFromClientType:sourceUserId:meidaType:communicateType:tag:) optional func echoMessageReceivedFromClientType(cType: ESFramework_M.ClientTypeEnum, sourceUserId: Swift.String, meidaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, tag: Swift.String)
+  @objc(echoChatMessageReceivedFromClientType:sourceUserId:content:) optional func echoChatMessageReceivedFromClientType(cType: ESFramework_M.ClientTypeEnum, sourceUserId: Swift.String, content: ESFrameworkBoots_M.ChatBoxContent)
+}
+@objc public protocol IClientOutter {
+  @objc(delegates) var delegates: Swift.Array<TalkBase.IClientOutterDelegate>? { get set }
+  @objc(setLastWordsRecordToUnitBySpeakUserId:toAudience:chatContent:chatType:unitType:triggerRecentUI:) func setLastWordsRecordToUnitBySpeakUserId(speakerUserId: Swift.String, audienceId: Swift.String, chatContent: ESFrameworkBoots_M.ChatBoxContent?, chatType: TalkCommon.ChatMessageType, unitType: TalkCommon.OrayTalkUnitType, triggerRecentUI: Swift.Bool)
+  @objc(sendAcceptFileRequestToUser:fileName:) func sendAcceptFileRequestToUser(projectId: Swift.String, fileName: Swift.String)
+  @objc(forwardFileToOnlineUser:fileInfoModel:) func forwardFileToOnlineUser(destUserId: Swift.String, fileInfoModel: TalkBase.UIFileTransferRecordModel) -> ESFrameworkBoots_M.FileChatBoxContent?
+  @objc(forwardFileToOfflineUser:fileInfoModel:) func forwardFileToOfflineUser(destUserId: Swift.String, fileInfoModel: TalkBase.UIFileTransferRecordModel) -> ESFrameworkBoots_M.FileChatBoxContent?
+  @objc(sendMediaCommunicateToUser:mediaType:communicateType:tag:clientType:) func sendMediaCommunicateToUser(destUserId: Swift.String, mediaType: TalkCommon.OrayTalkCommunicateMediaType, communicateType: TalkCommon.OrayTalkCommunicateType, tag: Swift.String?, clientType: ESFramework_M.ClientTypeEnum)
+  @objc(snapchatMessageRead:messageCreateID:) func snapchatMessageRead(messageID: Swift.String, messageCreateID: Swift.String)
+  @objc(handleAddFriendRequestFromRequestId:accepterId:accepterCatalogName:requesterCatalogName:agreeFlag:) func handleAddFriendRequestFromRequestId(requestId: Swift.String, accepterId: Swift.String, accepterCatalogName: Swift.String, requesterCatalogName: Swift.String, agreeFlag: Swift.Bool)
+  @objc(handleAddGroupRequestFromRequesterId:group:agreeFlag:) func handleAddGroupRequestFromRequesterId(requesterId: Swift.String, groupId: Swift.String, agreeFlag: Swift.Bool)
+  @objc(getAddGroupPage) func getAddGroupPage()
+  @objc(requestAddGroup:comment:) func requestAddGroup(groupId: Swift.String, comment: Swift.String)
+  @objc(checkBan4CurrentUserInGroup:) func checkBan4CurrentUserInGroup(groupId: Swift.String)
+  @objc(asyncSaveChatMessageRecordFromSource:toUnitId:chatContent:unitType:) func asyncSaveChatMessageRecordFromSource(spkerId: Swift.String, unitId: Swift.String, chatContent: ESFrameworkBoots_M.ChatBoxContent, unitType: TalkCommon.OrayTalkUnitType)
+  @objc(sendChatMessageToUser:content:callback:) func sendChatMessageToUser(destUserID: Swift.String, msg: ESFrameworkBoots_M.ChatBoxContent, callback: @escaping ESFramework_M.ResultHandler)
+  @objc(sendGroupChatMessageToGroup:content:atMemberIds:callback:) func sendGroupChatMessageToGroup(groupID: Swift.String, msg: ESFrameworkBoots_M.ChatBoxContent, memberIds: Swift.String, callback: @escaping ESFramework_M.ResultHandler)
+  @objc(sendOrgChatMessageToOrg:content:callback:) func sendOrgChatMessageToOrg(orgID: Swift.String, msg: Foundation.Data, callback: @escaping ESFramework_M.ResultHandler)
+  @objc(sendAudioMessageToUnit:audioMessage:unitType:) func sendAudioMessageToUnit(targetUnitId: Swift.String, audioMessage: OMCSFramework.AudioMessage, unitType: TalkCommon.OrayTalkUnitType)
+  @objc(sendVibrationToUser:) func sendVibrationToUser(destUserID: Swift.String)
+  @objc(sendInputingNotifyToUser:) func sendInputingNotifyToUser(destUserID: Swift.String)
+  @objc(removeGroupBan:) func removeGroupBan(groupId: Swift.String)
+  @objc(addFriend:withCatlog:) func addFriend(friendID: Swift.String, catalogName: Swift.String) -> TalkCommon.OrayTalkAddFriendResult
+  @objc(removeFriend:) func removeFriend(friendID: Swift.String)
+  @objc(isInHisBlackListFromUser:) func isInHisBlackListFromUser(destUserID: Swift.String) -> Swift.Bool
+  @objc(moveFriendCatalog:from:to:) func moveFriendCatalog(friendID: Swift.String, oldCatalog: Swift.String, newCatalog: Swift.String)
+  @objc(requestAddFriendWithAccepterId:withComment:catalogName:) func requestAddFriendWithAccepterId(accepterId: Swift.String, comment: Swift.String, requesterCatalogName: Swift.String)
+  @objc(getAddFriendPage) func getAddFriendPage()
+  @objc(removeFriendCatalog:) func removeFriendCatalog(catalog: Swift.String)
+  @objc(changeFriendCatalogName:to:mergeIndicator:) func changeFriendCatalogName(oldName: Swift.String, newName: Swift.String, mergeIndicator: Swift.Bool)
+  @objc(addFriendCatalog:) func addFriendCatalog(catalog: Swift.String)
+  @objc(setGroupBan4UserInGroup:dest:comment:banTime:) func setGroupBan4UserInGroup(groupId: Swift.String, destUserId: Swift.String, comment: Swift.String, banTimeMins: Swift.Double)
+  @objc(setAllUserBanInGroup:) func setAllUserBanInGroup(groupId: Swift.String)
+  @objc(removeBanUserInGroup:dest:) func removeBanUserInGroup(groupId: Swift.String, destUserId: Swift.String)
+  @objc(checkGroupBanStatusInGroup:) func checkGroupBanStatusInGroup(groupId: Swift.String) -> Swift.Bool
+  @objc(createGroup:withName:withAnnounce:withMembers:withIsPrivate:) func createGroup(groupID: Swift.String, groupName: Swift.String, announce: Swift.String, members: Swift.Array<Swift.String>, isPriave: Swift.Bool) -> TalkCommon.OrayTalkCreateGroupResult
+  @objc(createGroup:withGroupID:withName:withAnnounce:withMembers:withIsPrivate:) func createGroup(gType: TalkCommon.OrayTalkGroupType, groupId: Swift.String, groupName: Swift.String, announce: Swift.String, members: Swift.Array<Swift.String>, isPriave: Swift.Bool) -> TalkCommon.OrayTalkCreateGroupResult
+  @objc(joinGroupFromGroupID:) func joinGroupFromGroupID(groupID: Swift.String) -> TalkCommon.OrayTalkJoinGroupResult
+  @objc(quitGroup:) func quitGroup(groupID: Swift.String)
+  @objc(deleteGroup:operatorId:) func deleteGroup(groupID: Swift.String, operatorId: Swift.String)
+  @objc(changeGroupInfo:withName:withAnnounce:) func changeGroupInfo(groupID: Swift.String, groupName: Swift.String, announce: Swift.String)
+  @objc(changeGroupMembers:members:) func changeGroupMembers(groupID: Swift.String, members: Swift.Array<Swift.String>)
+  @objc(addOrgItem:) func addOrgItem(item: TalkBase.IOrayTalkOrgItem) -> Swift.String
+  @objc(updateOrgItem:) func updateOrgItem(item: TalkBase.IOrayTalkOrgItem)
+  @objc(deleteOrgItem:) func deleteOrgItem(orgID: Swift.String)
+  @objc(sendSystemMessageToUnit:msgType:content:offlineMode:) func sendSystemMessageToUnit(receiverUnitID: Swift.String, sysMsgType: Swift.Int, content: Foundation.Data, offlineMode: Swift.Bool)
+  @objc(sendSystemMessageInOrg:containsChild:msgType:content:offlineMode:) func sendSystemMessageInOrg(orgID: Swift.String, containsChild: Swift.Bool, sysMsgType: Swift.Int, content: Foundation.Data, offlineMode: Swift.Bool)
+  @objc(changeMyStatus:) func changeMyStatus(status: TalkCommon.OrayTalkUserStatus)
+  @objc(changeMyPassword:newPwd:) func changeMyPassword(oldPwdMD5: Swift.String, newPwdMD5: Swift.String) -> TalkCommon.OrayTalkChangePasswordResult
+  @objc(changeMyBaseInfo:signature:depart:) func changeMyBaseInfo(username: Swift.String, signature: Swift.String, department: Swift.String)
+  @objc(changeMyHeadImage:image:callback:) func changeMyHeadImage(defaultHeadImageIndex: Swift.Int, customizedHeadImage: Foundation.Data, callback: @escaping ESFramework_M.ResultHandler)
+  @objc(changeMyBusinessInfo:info:notifyContacts:increaseVersion:) func changeMyBusinessInfo(key: Swift.String, info: Foundation.Data, notifyContacts: Swift.Bool, increaseVersion: Swift.Bool)
+  @objc(changeMyBusinessInfo:notifyContacts:increaseVersion:) func changeMyBusinessInfo(businessInfo: Swift.Dictionary<Swift.String, Foundation.Data>, notifyContacts: Swift.Bool, increaseVersion: Swift.Bool)
+  @objc(requestOfflineMessage) func requestOfflineMessage()
+  @objc(requestOfflineFile) func requestOfflineFile()
+  @objc(changeUnitCommentName:commentName:) func changeUnitCommentName(unitID: Swift.String, commentName: Swift.String)
+  @objc(deleteUser:) func deleteUser(userID: Swift.String) -> Swift.Bool
+  @objc(syncUserBaseInfoByID:) func syncUserBaseInfoByID(userID: Swift.String)
+  @objc(syncUserBaseInfoInBackgroundByID:) func syncUserBaseInfoInBackgroundByID(userID: Swift.String)
+  @objc(findUser:) func findUser(idOrName: Swift.String) -> Swift.Array<TalkBase.IOrayTalkUser>
+  @objc(findGroup:) func findGroup(idOrName: Swift.String) -> Swift.Array<TalkBase.IOrayTalkGroup>
+  @objc(getUserPhone:) func getUserPhone(userID: Swift.String) -> Swift.String
+  @objc(sendSmsCode:smsCodeType:) func sendSmsCode(phone: Swift.String, smsCodeType: TalkCommon.SmsCodeCommand) -> Swift.Bool
+  @objc(getSmsCode:) func getSmsCodeByPhone(phone: Swift.String) -> Swift.String
+  @objc(changeMyPhone:) func changeMyPhone(phoneNumber: Swift.String) -> TalkCommon.ChangeMyPhoneResult
+  @objc(createGroupID) func createGroupID() -> Swift.String
+  @objc(resetPassword:) func resetPassword(contract: TalkBase.ResetPasswordContract) -> Swift.Int
+}
+@_inheritsConvenienceInitializers @objc public class TalkBaseHelper : ObjectiveC.NSObject, TalkBase.ITalkBaseHelper {
+  @objc public func doCreateGroup(creatorId: Swift.String, groupId: Swift.String, groupName: Swift.String, announce: Swift.String, members: [Swift.String], isPrivate: Swift.Bool) -> TalkBase.IOrayTalkGroup
+  @objc public var key4MessageEncrypt: Swift.String? {
+    @objc get
+  }
+  @objc public func recognizeByUnitId(unitId: Swift.String) -> TalkCommon.OrayTalkUnitType
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public protocol BaseGlobalCacheDelegate {
+  @objc(myBusinessInfoChanged:) optional func myBusinessInfoChanged(info: Swift.Dictionary<Swift.String, Foundation.Data>)
+  @objc optional func myBaseInfoChanged()
+  @objc optional func myStatusChanged()
+  @objc(myselfDeleted:) optional func myselfDeleted(operatorID: Swift.String)
+  @objc(friendAdded:) optional func friendAdded(sourceUser: TalkBase.IOrayTalkUser)
+  @objc(addFriendSucceed:) optional func addFriendSucceed(sourceUser: TalkBase.IOrayTalkUser)
+  @objc(userRegistered:) optional func userRegistered(user: TalkBase.IOrayTalkUser)
+  @objc(userDeleted:) optional func userDeleted(user: TalkBase.IOrayTalkUser)
+  @objc(groupChanged:withChangeType:byOperator:targetUser:) optional func groupChanged(group: TalkBase.IOrayTalkGroup, type: TalkCommon.OrayTalkGroupChangedType, operatorId: Swift.String?, targetUserId: Swift.String?)
+  @objc(userBusinessInfoChanged:changedInfo:) optional func userBusinessInfoChanged(userInfo: TalkBase.IOrayTalkUser, changedInfo: Swift.Dictionary<Swift.String, Foundation.Data>)
+  @objc(userBaseInfoChanged:) optional func userBaseInfoChanged(user: TalkBase.IOrayTalkUser)
+  @objc(userStatusChanged:) optional func userStatusChanged(user: TalkBase.IOrayTalkUser)
+  @objc(friendRemoved:) optional func friendRemoved(friendUserId: Swift.String)
+  @objc(unitCommentNameChanged:) optional func unitCommentNameChanged(unit: TalkBase.IOrayTalkUnit)
+  @objc(addFriendCatalog:) optional func addFriendCatalog(catalog: Swift.String)
+  @objc(moveFriendCatalog:from:to:) optional func moveFriendCatalog(friendId: Swift.String, oldCatalog: Swift.String, newCatalog: Swift.String)
+}
+@_hasMissingDesignatedInitializers public class BaseGlobalCache_Swift<TUser, TGroup, TOrg> where TUser : TalkBase.IOrayTalkUser, TGroup : TalkBase.IOrayTalkGroup, TOrg : TalkBase.IOrayTalkOrgItem {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChatMessageRecord : ObjectiveC.NSObject {
+  @objc public var speakerId: Swift.String
+  @objc public var audienceId: Swift.String
+  @objc public var unitType: TalkCommon.OrayTalkUnitType
+  @objc public var content: Foundation.Data?
+  @objc public var occureTime: Foundation.Date?
+  @objc public var chatMessageType: TalkCommon.ChatMessageType
+  @objc override dynamic public init()
+  @objc(initFromSpeaker:toAudience:unitType:content:messageType:occurTime:) public init(speakerId: Swift.String, audienceId: Swift.String, unitType: TalkCommon.OrayTalkUnitType, content: Foundation.Data, chatMessageType: TalkCommon.ChatMessageType, occurTime: Foundation.Date)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChatRecordPage : ObjectiveC.NSObject {
+  @objc public var totalCount: Swift.Int32
+  @objc public var pageIndex: Swift.Int32
+  @objc public var content: Swift.Array<TalkBase.ChatMessageRecord>?
+  @objc override dynamic public init()
+  @objc(initWithTotal:index:page:) public init(total: Swift.Int32, index: Swift.Int32, page: Swift.Array<TalkBase.ChatMessageRecord>)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc open class OrayTalkGroupBase : ObjectiveC.NSObject, TalkBase.IOrayTalkUnit, TalkBase.IOrayTalkGroup {
+  @objc public var groupId: Swift.String
+  @objc public var groupType: TalkCommon.OrayTalkGroupType
+  @objc public var name: Swift.String
+  @objc public var creatorId: Swift.String
+  @objc public var createTime: Foundation.Date?
+  @objc public var announce: Swift.String
+  @objc public var isPrivate: Swift.Bool
+  @objc public var version: Swift.Int32
+  @objc public var commentName: Swift.String?
+  @objc open var lastWordsRecord: TalkBase.LastWordsRecord?
+  @objc public var ID: Swift.String {
+    @objc get
+  }
+  @objc public var unitType: TalkCommon.OrayTalkUnitType {
+    @objc get
+  }
+  @objc public var isUser: Swift.Bool {
+    @objc get
+  }
+  @objc public var displayName: Swift.String {
+    @objc get
+  }
+  @objc public var memberList: Swift.Array<Swift.String> {
+    @objc get
+  }
+  @objc public var members: Swift.String {
+    @objc get
+    @objc set
+  }
+  @objc(addMember:) public func addMember(userId: Swift.String)
+  @objc(removeMember:) public func removeMember(userId: Swift.String)
+  @objc public func getIdName() -> TalkBase.OrayTalkParameter<Foundation.NSString, Foundation.NSString>
+  @objc(changeMember:) public func changeMember(members: [Swift.String])
+  @objc(replaceOldUnit:) public func replaceOldUnit(old: TalkBase.IOrayTalkUnit)
+  @objc(updateBusinessInfo:) public func updateBusinessInfo(businessInfo: Swift.Dictionary<Swift.String, Foundation.Data>)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OrayTalkGroupEntity : TalkBase.OrayTalkGroupBase, TalkBase.IOrayTalkEntity, Foundation.NSCoding {
+  @objc override public var lastWordsRecord: TalkBase.LastWordsRecord? {
+    @objc get
+    @objc set
+  }
+  @objc public var lastChatBoxContent: ESFrameworkBoots_M.ChatBoxContent? {
+    @objc get
+  }
+  @objc public func getPKeyValue() -> Swift.AnyObject?
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc override dynamic public var description: Swift.String {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc(initWithID:withName:withCreator:withAnnounce:withMember:withIsPrivate:) public init(groupId: Swift.String, groupName: Swift.String, creator: Swift.String, announce: Swift.String, members: Swift.String, privateFlag: Swift.Bool)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OrayTalkOrganization : ObjectiveC.NSObject, TalkBase.IOrayTalkEntity, TalkBase.IOrayTalkOrgItem, Foundation.NSCoding, ESFramework_M.ICompactlySerializable {
+  @objc public func getPKeyValue() -> Swift.AnyObject?
+  @objc public func getNoSaveName() -> Swift.String
+  @objc(setNoSaveName:) public func setNoSaveName(value: Swift.String)
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc(replaceOldUnit:) public func replaceOldUnit(old: TalkBase.IOrayTalkUnit)
+  @objc(updateBusinessInfo:) public func updateBusinessInfo(businessInfo: Swift.Dictionary<Swift.String, Foundation.Data>)
+  @objc public func getIdName() -> TalkBase.OrayTalkParameter<Foundation.NSString, Foundation.NSString>
+  @objc public var ID: Swift.String {
+    @objc get
+  }
+  @objc public var name: Swift.String {
+    @objc get
+    @objc set
+  }
+  @objc public var version: Swift.Int32
+  @objc public var unitType: TalkCommon.OrayTalkUnitType {
+    @objc get
+  }
+  @objc public var isUser: Swift.Bool {
+    @objc get
+  }
+  @objc public var commentName: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc public var displayName: Swift.String {
+    @objc get
+  }
+  @objc public var lastWordsRecord: TalkBase.LastWordsRecord?
+  @objc public var orgId: Swift.String
+  @objc public var orgFullPath: Swift.String
+  @objc public var orgLevel: Swift.Int32
+  @objc public var parentId: Swift.String
+  @objc override dynamic public var description: Swift.String {
+    @objc get
+  }
+  @objc(initWithName:fullPath:) public init(name: Swift.String, fullPath: Swift.String)
+  @objc override dynamic public init()
+  @objc public func getUnserializedProperties() -> [Swift.String]
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ImageHelper : ObjectiveC.NSObject {
+  @objc(convertToGreyFromImage:) public static func convertToGreyFromImage(origin: UIKit.UIImage!) -> UIKit.UIImage?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class GlobalResourceManager : ObjectiveC.NSObject {
+  @objc(headImageGreyAtIndex:) public static func headImageGreyAtIndex(index: Swift.UInt32) -> UIKit.UIImage?
+  @objc(getHeadImageByUser:isMine:) public static func getHeadImageByUser(user: TalkBase.IOrayTalkUser, mine: Swift.Bool) -> UIKit.UIImage?
+  @objc(getHeadImageByUser:) public static func getHeadImageByUser(user: TalkBase.IOrayTalkUser) -> UIKit.UIImage?
+  @objc(getHeadImageByUnit:) public static func getHeadImageByUnit(unit: TalkBase.IOrayTalkUnit) -> UIKit.UIImage?
+  @objc(getHeadImageOnlineByUser:) public static func getHeadImageOnlineByUser(user: TalkBase.IOrayTalkUser?) -> UIKit.UIImage?
+  @objc public static let emotionImagesDictionary: [Swift.UInt32 : UIKit.UIImage]
+  @objc public static func getUserStatusName(status: TalkCommon.OrayTalkUserStatus) -> Swift.String
+  @objc(headImageAtIndex:) public static func headImageAtIndex(index: Swift.UInt32) -> UIKit.UIImage?
+  @objc public static func playNotificationAsync()
+  @objc public static func playCallInAudioAsync()
+  @objc public static func stopCallInAudio()
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class FileHelper : ObjectiveC.NSObject {
+  @objc(getOffspringFilesInPath:) public static func getOffspringFilesInPath(path: Swift.String) -> [Swift.String]
+  @objc public static func createDirectoryForPath(path: Swift.String) throws
+  @objc public static func directoryExistsForPath(path: Swift.String) -> Swift.Bool
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(DBChatMessageRecord) public class DBChatMessageRecord : CoreData.NSManagedObject {
+  @objc override dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
+  @objc deinit
+}
+extension TalkBase.DBChatMessageRecord {
+  @nonobjc public class func fetchRequest() -> CoreData.NSFetchRequest<TalkBase.DBChatMessageRecord>
+  @objc @NSManaged dynamic public var audienceID: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var chatMessageType: Swift.Int16 {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var content: Foundation.Data? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var occureTime: Foundation.Date? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var speakerID: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var unitType: Swift.Int16 {
+    @objc get
+    @objc set
+  }
+}
+@_inheritsConvenienceInitializers @objc(DBOrayConfiguration) public class DBOrayConfiguration : CoreData.NSManagedObject {
+  @objc override dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
+  @objc deinit
+}
+extension TalkBase.DBOrayConfiguration {
+  @nonobjc public class func fetchRequest() -> CoreData.NSFetchRequest<TalkBase.DBOrayConfiguration>
+  @objc @NSManaged dynamic public var orayKey: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var orayValue: Swift.String? {
+    @objc get
+    @objc set
+  }
+}
+@_inheritsConvenienceInitializers @objc(DBOrayGroup) public class DBOrayGroup : CoreData.NSManagedObject {
+  @objc override dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
+  @objc deinit
+}
+extension TalkBase.DBOrayGroup {
+  @nonobjc public class func fetchRequest() -> CoreData.NSFetchRequest<TalkBase.DBOrayGroup>
+  @objc @NSManaged dynamic public var announce: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var commentName: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var createTime: Foundation.Date? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var creatorID: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var groupID: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var groupType: Swift.Int16 {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var members: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var name: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var version: Swift.Int32 {
+    @objc get
+    @objc set
+  }
+}
+@_inheritsConvenienceInitializers @objc(DBOrayOrganization) public class DBOrayOrganization : CoreData.NSManagedObject {
+  @objc override dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
+  @objc deinit
+}
+extension TalkBase.DBOrayOrganization {
+  @nonobjc public class func fetchRequest() -> CoreData.NSFetchRequest<TalkBase.DBOrayOrganization>
+  @objc @NSManaged dynamic public var orgFullPath: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var orgID: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var orgLevel: Swift.Int32 {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var orgName: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var parentID: Swift.String? {
+    @objc get
+    @objc set
+  }
+}
+@_inheritsConvenienceInitializers @objc(DBOrayUser) public class DBOrayUser : CoreData.NSManagedObject {
+  @objc override dynamic public init(entity: CoreData.NSEntityDescription, insertInto context: CoreData.NSManagedObjectContext?)
+  @objc deinit
+}
+extension TalkBase.DBOrayUser {
+  @nonobjc public class func fetchRequest() -> CoreData.NSFetchRequest<TalkBase.DBOrayUser>
+  @objc @NSManaged dynamic public var commentName: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var commentNames: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var createTime: Foundation.Date? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var friends: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var groups: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var headImageData: Foundation.Data? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var headImageIndex: Swift.Int32 {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var name: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var orgID: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var passwordMD5: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var signature: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var userID: Swift.String? {
+    @objc get
+    @objc set
+  }
+  @objc @NSManaged dynamic public var version: Swift.Int32 {
+    @objc get
+    @objc set
+  }
+}

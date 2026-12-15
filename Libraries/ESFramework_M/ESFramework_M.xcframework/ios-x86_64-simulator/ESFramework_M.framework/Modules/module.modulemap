@@ -1,0 +1,6 @@
+framework module ESFramework_M {
+  umbrella header "ESFramework_M.h"
+
+  export *
+  module * { export * }
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="21279" systemVersion="21G115" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="DBChatMessageRecord" representedClassName="DBChatMessageRecord" syncable="YES" codeGenerationType="class">
+        <attribute name="audienceID" optional="YES" attributeType="String"/>
+        <attribute name="chatMessageType" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="content" optional="YES" attributeType="Binary"/>
+        <attribute name="messageId" optional="YES" attributeType="String"/>
+        <attribute name="occureTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="speakerID" optional="YES" attributeType="String"/>
+        <attribute name="unitType" optional="YES" attributeType="Integer 16" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="DBOrayConfiguration" representedClassName="DBOrayConfiguration" syncable="YES" codeGenerationType="class">
+        <attribute name="orayKey" optional="YES" attributeType="String"/>
+        <attribute name="orayValue" optional="YES" attributeType="String"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="orayKey"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="DBOrayGroup" representedClassName="DBOrayGroup" syncable="YES" codeGenerationType="class">
+        <attribute name="announce" optional="YES" attributeType="String"/>
+        <attribute name="commentName" optional="YES" attributeType="String"/>
+        <attribute name="createTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="creatorID" optional="YES" attributeType="String"/>
+        <attribute name="groupID" optional="YES" attributeType="String"/>
+        <attribute name="groupType" optional="YES" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="members" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="version" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="groupID"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="DBOrayOrganization" representedClassName="DBOrayOrganization" syncable="YES" codeGenerationType="class">
+        <attribute name="orgFullPath" optional="YES" attributeType="String"/>
+        <attribute name="orgID" optional="YES" attributeType="String"/>
+        <attribute name="orgLevel" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="orgName" optional="YES" attributeType="String"/>
+        <attribute name="parentID" optional="YES" attributeType="String"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="orgID"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="DBOrayUser" representedClassName="DBOrayUser" syncable="YES" codeGenerationType="class">
+        <attribute name="commentName" optional="YES" attributeType="String"/>
+        <attribute name="commentNames" optional="YES" attributeType="String"/>
+        <attribute name="createTime" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="friends" optional="YES" attributeType="String"/>
+        <attribute name="groups" optional="YES" attributeType="String"/>
+        <attribute name="headImageData" optional="YES" attributeType="Binary"/>
+        <attribute name="headImageIndex" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="orgID" optional="YES" attributeType="String"/>
+        <attribute name="passwordMD5" optional="YES" attributeType="String"/>
+        <attribute name="signature" optional="YES" attributeType="String"/>
+        <attribute name="userID" attributeType="String"/>
+        <attribute name="version" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="userID"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+</model>

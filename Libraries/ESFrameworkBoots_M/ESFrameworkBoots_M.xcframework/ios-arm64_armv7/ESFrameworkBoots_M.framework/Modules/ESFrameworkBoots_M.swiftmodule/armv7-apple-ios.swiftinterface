@@ -1,0 +1,415 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 5.4 (swiftlang-1205.0.26.9 clang-1205.0.19.55)
+// swift-module-flags: -target armv7-apple-ios10.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -module-name ESFrameworkBoots_M
+@_exported import ESFrameworkBoots_M
+import ESFramework_M
+import Foundation
+import OMCSFramework
+import Swift
+import UIKit
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class GroupContract : ObjectiveC.NSObject {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class Information : ObjectiveC.NSObject {
+  @objc deinit
+}
+public enum ESFrameworkError : Swift.Error {
+  case ArgumentOutOfRangeError(parameterName: Swift.String)
+  case ArgumentNullError(parameterName: Swift.String)
+  case ArgumentError(paramterName: Swift.String)
+  case CommonError(description: Swift.String)
+}
+@objc public protocol DynamicGroupDelegate {
+  @objc(someoneJoinGroup:memberId:) optional func someoneJoinGroup(groupId: Swift.String!, memberId: Swift.String!)
+  @objc(someoneQuitGroup:memberId:) optional func someoneQuitGroup(groupId: Swift.String!, memberId: Swift.String!)
+  @objc(groupmateOfflineWitId:) optional func groupmateOffline(memberId: Swift.String!)
+  @objc(broadcastReceivedFrom:inGroup:broadcastType:content:) optional func broadcastReceived(broadcasterId: Swift.String?, groupId: Swift.String!, broadcast type: Swift.Int32, broadcastContent: Foundation.Data!)
+}
+@objc public protocol IDynamicGroupOutter {
+  @objc(broadcastWithGroupId:broadcastType:content:action:) func broadcast(groupId: Swift.String!, broadcastType: Swift.Int32, broadcastContent: Foundation.Data?, action: ESFramework_M.ActionTypeOnChannelIsBusy)
+  @objc(joinGroupWithId:) func joinGroup(groupId: Swift.String!)
+  @objc(recruitToGroup:withMember:) func recruit(groupId: Swift.String!, memberId: Swift.String!) -> Swift.Bool
+  @objc(fireInGroup:withMember:) func fire(groupId: Swift.String!, memberId: Swift.String!)
+  @objc(quitInGroup:) func quitGroup(groupId: Swift.String!)
+  @objc(destroyGroupWithId:) func destroyGroup(groupId: Swift.String!)
+  @objc(getMembersWithGroup:) func getGroupMembers(groupId: Swift.String!) -> [Swift.String]
+  @objc(getMemberFromServerWithGroup:error:) func getGroupMembersFromServer(groupId: Swift.String!) throws -> [Swift.String]
+  @objc(broadcastBlobToGroup:broadcastType:content:fragmentSize:error:) func broadcastBlob(groupId: Swift.String!, broadcastType: Swift.Int32, blobContent: Foundation.Data?, fragmentSize: Swift.Int32) throws
+  @objc(braodcastToGroup:broadcastType:content:) func broadcast(groupId: Swift.String!, broadcastType: Swift.Int32, broadcastContent: Foundation.Data?)
+  @objc var dynamicGroupDelegate: ESFrameworkBoots_M.DynamicGroupDelegate? { get set }
+}
+@_inheritsConvenienceInitializers @objc public class GroupResultContract : ObjectiveC.NSObject {
+  @objc override dynamic public init()
+  public init(_result: Swift.Int32)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class GroupNotifyContract : ObjectiveC.NSObject {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class DynamicGroupOutter : ObjectiveC.NSObject, ESFrameworkBoots_M.IDynamicGroupOutter, ESFramework_M.RapidPassiveEngineDelegate {
+  @objc(broadcastWithGroupId:broadcastType:content:action:) public func broadcast(groupId: Swift.String!, broadcastType: Swift.Int32, broadcastContent: Foundation.Data?, action: ESFramework_M.ActionTypeOnChannelIsBusy)
+  @objc(broadcastBlobToGroup:broadcastType:content:fragmentSize:error:) public func broadcastBlob(groupId: Swift.String!, broadcastType: Swift.Int32, blobContent: Foundation.Data?, fragmentSize: Swift.Int32) throws
+  @objc(braodcastToGroup:broadcastType:content:) public func broadcast(groupId: Swift.String!, broadcastType: Swift.Int32, broadcastContent: Foundation.Data?)
+  @objc public var initialized: Swift.Bool {
+    get
+  }
+  @objc(onBroadcastBlobFrom:group:braodcastType:content:) public func onBroadcastBlob(broadcasterId: Swift.String?, groupId: Swift.String, broadcastType: Swift.Int32, broadcastContent: Foundation.Data)
+  @objc(setRapidEngine:) public func setRapidEngine(engine: ESFramework_M.RapidPassiveEngine)
+  @objc(initializeWithCurrentUser:) public func initialize(currentUserId: Swift.String)
+  @objc override dynamic public init()
+  @objc(connectionInterrupted:) public func connectionInterrupted(_ error: Swift.Error!)
+  @objc(joinGroupWithId:) public func joinGroup(groupId: Swift.String!)
+  @objc(recruitToGroup:withMember:) public func recruit(groupId: Swift.String!, memberId: Swift.String!) -> Swift.Bool
+  @objc(fireInGroup:withMember:) public func fire(groupId: Swift.String!, memberId: Swift.String!)
+  @objc(quitInGroup:) public func quitGroup(groupId: Swift.String!)
+  @objc(destroyGroupWithId:) public func destroyGroup(groupId: Swift.String!)
+  @objc(getMembersWithGroup:) public func getGroupMembers(groupId: Swift.String!) -> [Swift.String]
+  @objc(getMemberFromServerWithGroup:error:) public func getGroupMembersFromServer(groupId: Swift.String!) throws -> [Swift.String]
+  @objc weak public var dynamicGroupDelegate: ESFrameworkBoots_M.DynamicGroupDelegate?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class BroadcastContract : ObjectiveC.NSObject {
+  @objc dynamic public var broadcastId: Foundation.NSString
+  @objc dynamic public var groupId: Foundation.NSString
+  @objc dynamic public var informationType: Swift.Int32
+  @objc dynamic public var content: Foundation.Data
+  @objc dynamic public var actionTypeOnChannelIsBusy: Swift.Int32
+  @objc override dynamic public init()
+  public init(broadcastId: Foundation.NSString, groupId: Foundation.NSString, infoType: Swift.Int32, info: Foundation.NSData, action: ESFramework_M.ActionTypeOnChannelIsBusy)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class ChatBoxContent : ObjectiveC.NSObject {
+  @objc final public let FIELD_NAME_CHATBOXCONTENT: Swift.String
+  @objc(setInformationType4OfflineMsg:) public func setInformationType4OfflineMsg(value: Swift.Int32)
+  @objc public func getInformationType4OfflineMsg() -> Swift.Int32
+  @objc(setMessageChatTime:) public func setMessageChatTime(date: Foundation.NSDate)
+  @objc public func getMessageChatTime() -> Foundation.NSDate
+  @objc public func getOfflineMessageFlag() -> Swift.Bool
+  @objc(setOfflineMessageFlag:) public func setOfflineMessageFlag(flag: Swift.Bool)
+  @objc public var contentData: Foundation.Data {
+    @objc get
+  }
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class TextChatBoxContent : ESFrameworkBoots_M.ChatBoxContent {
+  @objc override dynamic public init()
+  @objc public var text: Swift.String?
+  @objc public var font: UIKit.UIFont?
+  @objc public var color: UIKit.UIColor?
+  @objc public var nonTextItemDictionary: Swift.Dictionary<Swift.UInt32, ESFrameworkBoots_M.NonTextItem>?
+  @objc public var nonTextItemPosition: Swift.Array<Swift.UInt32> {
+    @objc get
+  }
+  @objc(init:font:color:) convenience public init(text: Swift.String, font: UIKit.UIFont, color: UIKit.UIColor)
+  @objc public func isEmpty() -> Swift.Bool
+  @objc public func containsForeignImage() -> Swift.Bool
+  @objc(addForeignImageToPos:img:) public func addForeignImage(pos: Swift.UInt32, img: UIKit.UIImage)
+  @objc(addEmotion:emotionIndex:) public func addEmotion(pos: Swift.UInt32, emotionIndex: Swift.UInt32)
+  @objc(addLinkFileWithPos:path:) public func addLinkFile(pos: Swift.UInt32, path: Swift.String)
+  @objc(addLinkTextWithPos:linkText:) public func addLinkText(pos: Swift.UInt32, linkText: ESFrameworkBoots_M.LinkText)
+  @objc(getTextWithPicPlaceholder:) public func getTextWithPicPlaceholder(placeholder: Swift.String) -> Swift.String
+  @objc public func hasAddedNonTextItem() -> Swift.Bool
+  @objc public func getAttributedText() -> Foundation.NSAttributedString?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class SnapChatReadBoxContent : ESFrameworkBoots_M.ChatBoxContent {
+  @objc public var messageId: Swift.String?
+  @objc public var sourceCreatorId: Swift.String?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class SnapChatMessageBoxContent : ESFrameworkBoots_M.ChatBoxContent {
+  @objc override dynamic public init()
+  @objc public var id: Swift.String?
+  @objc public var creatorId: Swift.String?
+  @objc public var tag: Swift.String?
+  @objc public var chatBoxContent: ESFrameworkBoots_M.TextChatBoxContent?
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class FileChatBoxContent : ESFrameworkBoots_M.ChatBoxContent {
+  @objc public var fileInfo: ESFrameworkBoots_M.FileModelEntity?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class AudioChatBoxContent : ESFrameworkBoots_M.ChatBoxContent {
+  @objc public var audioMessage: OMCSFramework.AudioMessage?
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class BlobFragmentContract : ObjectiveC.NSObject {
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class SortedArray<T> : ESFrameworkBoots_M.SortedArray2<T>, Swift.Equatable where T : Swift.Comparable, T : Swift.Hashable {
+  public static func == (lhs: ESFrameworkBoots_M.SortedArray<T>, rhs: ESFrameworkBoots_M.SortedArray<T>) -> Swift.Bool
+  public func compare(x: T, y: T) -> Swift.Int
+  public init()
+  public init(collection: Swift.Array<T>!)
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class SortedArrayPair<TKey, TValue> : ESFrameworkBoots_M.SortedArrayPair2<TKey, TValue>, ESFrameworkBoots_M.IComparer where TKey : Swift.Comparable, TKey : Swift.Hashable {
+  public func compare(x: TKey, y: TKey) -> Swift.Int
+  public typealias compareType = TKey
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class LinkText : ObjectiveC.NSObject {
+  @objc public var text: Swift.String
+  @objc public var url: Swift.String
+  @objc override dynamic public init()
+  @objc(initWithText:url:) public init(text: Swift.String, url: Swift.String)
+  @objc deinit
+}
+public struct KeyValuePair<TKey, TValue> {
+  public var key: TKey! {
+    get
+  }
+  public var value: TValue! {
+    get
+  }
+  public init(key: TKey, value: TValue)
+}
+extension UIImage {
+  @objc dynamic public func getContent() -> ESFrameworkBoots_M.TextChatBoxContent
+  @objc(imageCompressForWidthScale:) dynamic public func imageCompressForWidthScale(defineWidth: CoreGraphics.CGFloat) -> UIKit.UIImage
+  @objc(calculateCompressSize:) dynamic public func calculateCompressSize(defineWidth: CoreGraphics.CGFloat) -> CoreGraphics.CGSize
+}
+@objc public protocol IIntegratedCustomizeHandler : ESFramework_M.CustomizeHandlerDelegate {
+  @objc(canHandleByType:) func canHandle(informationType: Swift.Int32) -> Swift.Bool
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class RecruitOrFireContract : ObjectiveC.NSObject {
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers public class DynamicGroupPassiveHandler : ObjectiveC.NSObject, ESFrameworkBoots_M.IIntegratedCustomizeHandler, ESFramework_M.CustomizeHandlerDelegate {
+  public var groupInfoTypes: ESFrameworkBoots_M.GroupInfoTypes
+  public func initialize(outter: ESFrameworkBoots_M.DynamicGroupOutter)
+  @objc(canHandleByType:) public func canHandle(informationType: Swift.Int32) -> Swift.Bool
+  public func handleInformation(fromSourceUser sourceUserID: Swift.String!, informationType type: Swift.Int32, requestInformation info: Foundation.Data!)
+  public func handleQuery(fromSourceUser sourceUserID: Swift.String!, informationType type: Swift.Int32, requestInformation info: Foundation.Data!) -> Foundation.Data!
+  @objc override dynamic public init()
+  @objc deinit
+}
+public protocol IComparer {
+  associatedtype compareType : Swift.Comparable
+  func compare(x: Self.compareType, y: Self.compareType) -> Swift.Int
+}
+public typealias compareMethod<T> = (T, T) -> Swift.Int where T : Swift.Comparable
+extension Array {
+  public static func sort<TKey, TValue>(keys: inout Swift.Array<TKey>, items: inout Swift.Array<TValue>, index: Swift.Int, length: Swift.Int, comparer: ESFrameworkBoots_M.compareMethod<TKey>?) throws where TKey : Swift.Comparable
+  public static func sort<TKey, TValue>(keys: inout Swift.Array<TKey>, items: inout Swift.Array<TValue>, comparer: ESFrameworkBoots_M.compareMethod<TKey>?) throws where TKey : Swift.Comparable
+}
+@_hasMissingDesignatedInitializers public class SortedArrayPair2<TKey, TVal> where TKey : Swift.Comparable, TKey : Swift.Hashable {
+  public var count: Swift.Int {
+    get
+  }
+  public var lastRequireReadTime: Foundation.Date? {
+    get
+  }
+  public var lastRequireWriteTime: Foundation.Date? {
+    get
+  }
+  public subscript(key: TKey) -> TVal? {
+    get
+  }
+  public func indexOfKey(key: TKey) throws -> Swift.Int
+  public func containsKey(_ t: TKey) throws -> Swift.Bool
+  public func indexOfKey(_ t: TKey) throws -> Swift.Int
+  public func tryGet(_ key: TKey, _ value: inout TVal) -> Swift.Bool
+  public func addSafely(key: TKey?, val: TVal) throws
+  public func add(key: TKey?, val: TVal) throws
+  public func add(dictionary: Swift.Dictionary<TKey, TVal>?) throws
+  public func removeAt(index: Swift.Int)
+  public func removeByKey(_ key: TKey) throws
+  public func remove(_ key: TKey) throws
+  public func removeByKeys(keys: Swift.Array<TKey>?) throws
+  public func clear()
+  public func removeBetween(minIndex: Swift.Int, maxIndex: Swift.Int)
+  public func removeBetween(minKey: TKey, minClosed: Swift.Bool, maxKey: TKey, maxClosed: Swift.Bool) throws
+  public func getBetween(minIndex: Swift.Int, maxIndex: Swift.Int, resultKey: inout Swift.Array<TKey>, resultVal: inout Swift.Array<TVal>)
+  public func getAt(index: Swift.Int) -> ESFrameworkBoots_M.KeyValuePair<TKey, TVal>
+  public func getByKeyScope(minKey: TKey, minClosed: Swift.Bool, maxKey: TKey, maxClosed: Swift.Bool, resultKey: inout Swift.Array<TKey>, resultVal: inout Swift.Array<TVal>) throws
+  public func getByKeyScope(minKey: TKey, minClosed: Swift.Bool, maxKey: TKey, maxClosed: Swift.Bool) throws -> Swift.Array<TVal>
+  public func getGreater(minKey: TKey, closed: Swift.Bool, resultKey: inout Swift.Array<TKey>, resultValue: inout Swift.Array<TVal>) throws
+  public func getMaxKey() throws -> TKey
+  public func getMinKey() throws -> TKey
+  public func getGreater(minKey: TKey, includEqual: Swift.Bool) throws -> Swift.Array<TVal>
+  public func getSmaller(maxKey: TKey, closed: Swift.Bool, resultKey: inout Swift.Array<TKey>, resultVal: inout Swift.Array<TVal>) throws
+  public func getSmaller(maxKey: TKey, includEqual: Swift.Bool) throws -> Swift.Array<TVal>
+  public func getValNotInKeyScope(minKey: TKey, maxKey: TKey) throws -> Swift.Array<TVal>
+  public func getByKeys(keyCollection: Swift.Array<TKey>?) throws -> Swift.Array<TVal>
+  public func getValNotInKeys(keyCollection: Swift.Array<TKey>?) throws -> Swift.Array<TVal>
+  public func getAllReadonly() -> Swift.Array<TVal>
+  public func getAllValueList() -> Swift.Array<TVal>
+  public func getAll() -> Swift.Array<TVal>
+  public func getAllKeyList() -> Swift.Array<TKey>
+  public func get(key: TKey) throws -> TVal?
+  public func tryGetMaxKey(key: inout TKey) -> Swift.Bool
+  public func tryGetMaxKey(key: inout TKey, value: inout TVal) -> Swift.Bool
+  public func tryGetMinKey(key: inout TKey) -> Swift.Bool
+  public func tryGetMinKey(key: inout TKey, value: inout TVal) -> Swift.Bool
+  public func toDictionary() -> Swift.Dictionary<TKey, TVal>
+  public var description: Swift.String {
+    get
+  }
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class OrayTextAttachment : UIKit.NSTextAttachment {
+  @objc public var emotionIndex: Swift.Int32
+  @available(iOS 7.0, *)
+  @objc override dynamic public init(data contentData: Foundation.Data?, ofType uti: Swift.String?)
+  @objc required dynamic public init?(coder: Foundation.NSCoder)
+  @objc deinit
+}
+extension NSString {
+  @objc dynamic open func isEmpty() -> Swift.Bool
+}
+extension String {
+  public static var empty: Swift.String {
+    get
+  }
+}
+extension NSObject {
+  public static func withStaticLock(_ lock: Foundation.NSLock, f: () -> Swift.Void)
+  open func withLock(_ lock: Foundation.NSLock, f: () -> Swift.Void)
+  open func withRead(rwlock: Swift.UnsafeMutablePointer<Darwin.pthread_rwlock_t>, f: () -> Swift.Void)
+  open func withWrite(rwlock: Swift.UnsafeMutablePointer<Darwin.pthread_rwlock_t>, f: () -> Swift.Void)
+}
+@_inheritsConvenienceInitializers @objc public class ComplexCustomizeHandler : ObjectiveC.NSObject, ESFrameworkBoots_M.IIntegratedCustomizeHandler, ESFramework_M.CustomizeHandlerDelegate {
+  @objc public var handlerList: Swift.Array<ESFrameworkBoots_M.IIntegratedCustomizeHandler> {
+    get
+  }
+  @objc(canHandleByType:) public func canHandle(informationType: Swift.Int32) -> Swift.Bool
+  @objc override dynamic public init()
+  @objc(initBySingleHandle:) public func initWith(singleHandle: ESFrameworkBoots_M.IIntegratedCustomizeHandler)
+  @objc(initByEnumerableList:) public func initWith(handles: [ESFrameworkBoots_M.IIntegratedCustomizeHandler])
+  public func initWith(variadic: ESFrameworkBoots_M.IIntegratedCustomizeHandler...)
+  public func initWith(loginFlag: Swift.Bool, variadic: ESFrameworkBoots_M.IIntegratedCustomizeHandler...)
+  @objc(initByHandleArrayWithLoginFlag:handles:) public func initWith(loginFlag: Swift.Bool, handles: [ESFrameworkBoots_M.IIntegratedCustomizeHandler])
+  @objc public func handleInformation(fromSourceUser sourceUserID: Swift.String!, clientType cType: ESFramework_M.ClientTypeEnum, informationType type: Swift.Int32, requestInformation info: Foundation.Data!)
+  @objc public func handleQuery(fromSourceUser sourceUserID: Swift.String!, clientType cType: ESFramework_M.ClientTypeEnum, informationType type: Swift.Int32, requestInformation info: Foundation.Data!) -> Foundation.Data!
+  @objc deinit
+}
+@objc public class GroupRequestContract : ObjectiveC.NSObject, Foundation.NSCoding {
+  @objc public static let FIELD_NAME_REQUESTID: Swift.String
+  @objc public static let FIELD_NAME_GROUPIDREQUESTED: Swift.String
+  @objc public static let FIELD_NAME_REQUESTDATE: Swift.String
+  @objc public func encode(with coder: Foundation.NSCoder)
+  @objc required public init?(coder: Foundation.NSCoder)
+  @objc public var requestId: Swift.String?
+  @objc public var groupIdRequested: Swift.String?
+  @objc public var requestDate: Foundation.Date?
+  @objc(initWithRequestId:withGroupId:requestDate:) public init(requestId: Swift.String, groupId: Swift.String, requestDate: Foundation.Date)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc public class UserContract : ObjectiveC.NSObject {
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class GroupInfoTypes : ESFramework_M.BaseInformationTypes {
+  @objc dynamic public var destroyGroup: Swift.Int32
+  @objc dynamic public var join: Swift.Int32
+  @objc dynamic public var quitGroup: Swift.Int32
+  @objc dynamic public var someoneJoinGroupNotify: Swift.Int32
+  @objc dynamic public var someoneQuitGroupNotify: Swift.Int32
+  @objc dynamic public var groupmateOfflineNotify: Swift.Int32
+  @objc dynamic public var getGroupMembers: Swift.Int32
+  @objc dynamic public var broadcast: Swift.Int32
+  @objc dynamic public var broadcastByServer: Swift.Int32
+  @objc dynamic public var recruit: Swift.Int32
+  @objc dynamic public var fire: Swift.Int32
+  @objc dynamic public var broadcastBlob: Swift.Int32
+  @objc dynamic public var broadcastBlobByServer: Swift.Int32
+  @objc dynamic public var p2PChannelOpen: Swift.Int32
+  @objc dynamic public var p2PChannelClose: Swift.Int32
+  @objc override dynamic public init()
+  @objc(initWithStartKey:) public init(startKey: Swift.Int)
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc public class NonTextItem : ObjectiveC.NSObject {
+  @objc public var nonTextItemType: ESFrameworkBoots_M.ChatBoxElementType
+  @objc public var linkText: ESFrameworkBoots_M.LinkText?
+  @objc public var innerEmotionIndex: Swift.UInt32
+  @objc public var foreignImage: UIKit.UIImage?
+  @objc public var filePath: Swift.String?
+  @objc override dynamic public init()
+  @objc(initWithText:) public init(text: ESFrameworkBoots_M.LinkText)
+  @objc(initWithIndex:) public init(index: Swift.UInt32)
+  @objc(initWithImage:) public init(image: UIKit.UIImage)
+  public init(path: Swift.String)
+  @objc deinit
+}
+@objc public enum ChatBoxElementType : Swift.Int32 {
+  case InnerEmotion
+  case ForeignImage = 100000
+  case FileLink = 200000
+  case LinkText = 300000
+  public init?(rawValue: Swift.Int32)
+  public typealias RawValue = Swift.Int32
+  public var rawValue: Swift.Int32 {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc public class FileModelEntity : ObjectiveC.NSObject {
+  @objc public var projectId: Swift.String?
+  @objc public var fileName: Swift.String?
+  @objc public var fileSize: Swift.UInt64
+  @objc public var recumedProjectItem: ESFramework_M.ResumedProjectItem?
+  @objc public var savedPath: Swift.String?
+  @objc public var fileTransferStatus: ESFrameworkBoots_M.FileTransferStatus
+  @objc public var disrupptedType: ESFramework_M.FileTransDisrupttedType
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc public enum FileTransferStatus : Swift.Int32 {
+  case NotStartingAccept = 0
+  case StartingAccept = 1
+  case FailedAccept = 2
+  case CompletedAccept = 3
+  case NotStartingSend = 4
+  case StartingSend = 5
+  case FailedSend = 6
+  case CompletedSend = 7
+  public init?(rawValue: Swift.Int32)
+  public typealias RawValue = Swift.Int32
+  public var rawValue: Swift.Int32 {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers public class SortedArray2<T> where T : Swift.Comparable, T : Swift.Hashable {
+  public var count: Swift.Int {
+    get
+  }
+  public var lastRequireReadTime: Foundation.Date? {
+    get
+  }
+  public var lastRequireWriteTime: Foundation.Date? {
+    get
+  }
+  public subscript(index: Swift.Int) -> T? {
+    get
+  }
+  public func indexOf(t: T!) throws -> Swift.Int
+  public func contains(_ t: T!) throws -> Swift.Bool
+  public func add(_ t: T!) throws
+  public func add(_ t: T!, posIndex: inout Swift.Int) throws
+  public func add(collection: Swift.Array<T>?)
+  public func add(collection: Swift.Array<T>?, checkRepeat: Swift.Bool)
+  public func removeAt(index: Swift.Int)
+  public func remove(_ t: T?) throws
+  public func removeBetween(minIndex: Swift.Int, maxIndex: Swift.Int)
+  public func getBetween(minIndex: Swift.Int, maxIndex: Swift.Int) -> Swift.Array<T>
+  public func getMax() -> T?
+  public func getMin() -> T?
+  public func getAll() -> Swift.Array<T>
+  public func getAllReadonly() -> Swift.Array<T>?
+  public func clear()
+  public var description: Swift.String {
+    get
+  }
+  @objc deinit
+}
+extension ESFrameworkBoots_M.ChatBoxElementType : Swift.Equatable {}
+extension ESFrameworkBoots_M.ChatBoxElementType : Swift.Hashable {}
+extension ESFrameworkBoots_M.ChatBoxElementType : Swift.RawRepresentable {}
+extension ESFrameworkBoots_M.FileTransferStatus : Swift.Equatable {}
+extension ESFrameworkBoots_M.FileTransferStatus : Swift.Hashable {}
+extension ESFrameworkBoots_M.FileTransferStatus : Swift.RawRepresentable {}

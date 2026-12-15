@@ -1,0 +1,68 @@
+workspace 'GGTalkSolution.xcworkspace'
+platform :ios, '12.0'
+inhibit_all_warnings!
+use_frameworks!
+
+
+target :'GGTalk' do
+  project 'GGTalk/GGTalk.xcodeproj'
+  pod 'Toast', '~> 4.0.0'
+  pod 'Masonry', '~> 1.0.2'
+  pod 'RATreeView', '~> 2.1.2'
+  pod 'MBProgressHUD', '~> 1.0.0'
+  pod 'SVProgressHUD', :git => 'https://github.com/SVProgressHUD/SVProgressHUD.git'
+  pod 'MJRefresh'
+  pod 'YLGIFImage'
+  pod 'MagicalRecord', :git => 'https://github.com/magicalpanda/MagicalRecord'
+  pod 'SnapKit', '~> 5.6.0'
+  pod 'Toast-Swift', '~> 5.0.1'
+  pod 'CryptoSwift', '~> 1.4.1'
+  pod 'TPNS-iOS'
+  pod 'ELCImagePickerController', '~> 0.2.0'
+  pod 'IQKeyboardManagerSwift'
+  pod 'SnapKitExtend'
+end
+
+
+target :'TalkBase' do
+  project 'TalkBase/TalkBase.xcodeproj'
+  pod 'CryptoSwift', '~> 1.4.1'
+  pod 'MagicalRecord', :git => 'https://github.com/magicalpanda/MagicalRecord'
+end
+
+#target :'ESFrameworkBoots_M' do
+#  project '../ESFrameworkBoots/ESFrameworkBoots.xcodeproj'
+#  pod 'SnapKit', '~> 5.0.0'
+#end
+#target :'OMCSBoots' do
+#  project '../OMCSBoots/OMCSBoots.xcodeproj'
+#  pod 'SnapKit', '~> 5.6.0'
+#  pod 'SVProgressHUD', :git => 'https://github.com/SVProgressHUD/SVProgressHUD.git'
+#  pod 'Toast-Swift', '~> 5.0.1'
+#  pod 'IQKeyboardManagerSwift'
+#  pod 'SnapKitExtend'
+#end
+
+target :'GGTalkGUI' do
+  project 'GGTalkGUI/GGTalkGUI.xcodeproj'
+  pod 'RATreeView', '~> 2.1.2'
+  pod 'SnapKit', '~> 5.6.0'
+  pod 'SnapKitExtend'
+  pod 'ELCImagePickerController', '~> 0.2.0'
+  pod 'Toast', '~> 4.0.0'
+  pod 'MJRefresh'
+end
+
+#post_install do |installer|
+#  installer.pods_project.build_configurations.each do |config|
+#    config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
+#  end
+#end
+#
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
+    end
+  end
+end
