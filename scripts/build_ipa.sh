@@ -20,12 +20,12 @@ INFO_PLIST="GGTalkSolution/GGTalk/GGTalk/Info.plist"
 
 mkdir -p build dist
 
-echo "==> 1/7 写入服务器配置 ${SERVER_IP}:${SERVER_PORT} (OMCS ${OMCS_PORT})"
+echo "==> 1/8 写入服务器配置 ${SERVER_IP}:${SERVER_PORT} (OMCS ${OMCS_PORT})"
 /usr/libexec/PlistBuddy -c "Set :'Address of Rapid Engine' ${SERVER_IP}" "${INFO_PLIST}"
 /usr/libexec/PlistBuddy -c "Set :'Port of Rapid Engine' ${SERVER_PORT}" "${INFO_PLIST}"
 /usr/libexec/PlistBuddy -c "Set :'Port of OMCS' ${OMCS_PORT}" "${INFO_PLIST}"
 
-echo "==> 2/7 校验 Pods 完整性"
+echo "==> 2/8 校验 Pods 完整性"
 if [ ! -d "GGTalkSolution/Pods" ]; then
   echo "错误：Pods 目录缺失。仓库应已包含 Pods；若确实缺失，请执行 pod install。" >&2
   exit 1
@@ -35,10 +35,25 @@ if ! diff -q "GGTalkSolution/Podfile.lock" "GGTalkSolution/Pods/Manifest.lock" >
   exit 1
 fi
 
-echo "==> 3/7 列出可用 scheme（诊断用）"
+echo "==> 3/8 抬高 Pods 部署目标（Xcode 15+ 已移除 libarclite）"
+# Xcode 15 起 SDK 不再包含 libarclite，部署目标低于 12.0 的 Pod 会在链接时报
+# "SDK does not contain 'libarclite'"。Pods.xcodeproj 内含 8.0/8.3/9.0/10.0 的旧值，
+# 这里统一抬到 12.0。主工程本身已是 12.0+，不受影响。
+PODS_PBX="GGTalkSolution/Pods/Pods.xcodeproj/project.pbxproj"
+if [ -f "${PODS_PBX}" ]; then
+  BEFORE=$(grep -c "IPHONEOS_DEPLOYMENT_TARGET = \(8\|9\|10\)\." "${PODS_PBX}" || true)
+  sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = (8|9|10)\.[0-9]+/IPHONEOS_DEPLOYMENT_TARGET = 12.0/g' "${PODS_PBX}"
+  AFTER=$(grep -c "IPHONEOS_DEPLOYMENT_TARGET = \(8\|9\|10\)\." "${PODS_PBX}" || true)
+  echo "    修正 ${BEFORE} 处旧部署目标，剩余 ${AFTER} 处"
+  grep -o "IPHONEOS_DEPLOYMENT_TARGET = [0-9.]*" "${PODS_PBX}" | sort -u | sed 's/^/    /'
+else
+  echo "    未找到 ${PODS_PBX}，跳过"
+fi
+
+echo "==> 4/8 列出可用 scheme（诊断用）"
 xcodebuild -workspace "${WORKSPACE}" -list || true
 
-echo "==> 4/7 预构建依赖框架（GGTalk target 未声明显式依赖，需先产出 BUILT_PRODUCTS_DIR 中的框架）"
+echo "==> 5/8 预构建依赖框架（GGTalk target 未声明显式依赖，需先产出 BUILT_PRODUCTS_DIR 中的框架）"
 DERIVED_DATA="build/DerivedData"
 rm -rf "${ARCHIVE_PATH}" "${DERIVED_DATA}"
 : > build/xcodebuild.log
@@ -64,7 +79,7 @@ for dep_scheme in TalkBase TalkCommon GGTalkGUI; do
     }
 done
 
-echo "==> 5/7 编译归档（禁用代码签名）"
+echo "==> 6/8 编译归档（禁用代码签名）"
 xcodebuild archive \
   -workspace "${WORKSPACE}" \
   -scheme "${SCHEME}" \
@@ -91,7 +106,7 @@ if [ ! -d "${APP_PATH}" ]; then
   exit 1
 fi
 
-echo "==> 6/7 伪签名（越狱设备 + AppSync Unified 场景）"
+echo "==> 7/8 伪签名（越狱设备 + AppSync Unified 场景）"
 if command -v ldid >/dev/null 2>&1; then
   ldid -S "${APP_PATH}/GGTalk"
   while IFS= read -r fw; do
@@ -107,7 +122,7 @@ else
   codesign --force --sign - --deep "${APP_PATH}" || true
 fi
 
-echo "==> 7/7 打包 IPA"
+echo "==> 8/8 打包 IPA"
 rm -rf "${EXPORT_DIR}"
 mkdir -p "${EXPORT_DIR}/Payload"
 cp -R "${APP_PATH}" "${EXPORT_DIR}/Payload/"
