@@ -1,6 +1,19 @@
 name: diag
-
-on:/n  workflow_dispatch:/n/njobs:/n  t:/n    runs-on: ubuntu-latest
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+jobs:
+  ubuntu-test:
+    runs-on: ubuntu-latest
     timeout-minutes: 5
-    steps:/n      - name: hello
-        run: echo "diag ok"
+    steps:
+      - name: hello
+        run: echo "ubuntu diag ok"
+  macos-test:
+    runs-on: macos-14
+    timeout-minutes: 5
+    steps:
+      - name: hello
+        run: echo "macos diag ok"
