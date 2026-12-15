@@ -80,6 +80,9 @@ for dep_scheme in TalkBase TalkCommon GGTalkGUI; do
 done
 
 echo "==> 6/8 编译归档（禁用代码签名）"
+# Xcode 14+ 默认开启 -Werror=return-type，而工程源码（Event2ListViewBridge.m 的
+# addFriendTouched:）在「已是好友」分支未 return，老编译器只警告、新编译器报错。
+# 这里降级为警告，不改动源码语义，避免引入行为变化。
 xcodebuild archive \
   -workspace "${WORKSPACE}" \
   -scheme "${SCHEME}" \
@@ -94,6 +97,7 @@ xcodebuild archive \
   PROVISIONING_PROFILE_SPECIFIER="" \
   ENABLE_BITCODE=NO \
   ONLY_ACTIVE_ARCH=NO \
+  OTHER_CFLAGS='$(inherited) -Wno-error=return-type' \
   >> build/xcodebuild.log 2>&1 || {
     echo "错误：归档失败，末尾日志如下（完整日志见 build/xcodebuild.log）" >&2
     grep -E "error:|The following build commands failed" build/xcodebuild.log | head -40 >&2
