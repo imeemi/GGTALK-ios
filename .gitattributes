@@ -1,0 +1,27 @@
+# 强制 shell 脚本与工作流使用 LF。
+# 这些文件会在 macOS runner 上执行，若被转成 CRLF 会直接报
+# "bad interpreter" 或语法错误，导致 CI 失败。
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# plist / pbxproj 等 Xcode 文件保持原样，避免 Git 改写引发工程损坏
+*.plist text eol=lf
+*.pbxproj text eol=lf
+*.xcscheme text eol=lf
+*.xcworkspacedata text eol=lf
+
+# 二进制文件不做任何换行或 diff 处理
+*.a binary
+*.framework binary
+*.xcframework binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.mp3 binary
+*.wav binary
+*.caf binary
+*.zip binary
+*.ipa binary
