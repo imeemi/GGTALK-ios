@@ -27,6 +27,7 @@ on:
       - 'Libraries/**'
       - 'scripts/**'
       - '.github/workflows/build-ios.yml'
+      - 'bundle/**'
 
 jobs:
   build:
@@ -40,6 +41,40 @@ jobs:
         with:
           # Pods 已随仓库提交，无需 submodules；保留完整历史便于排查
           fetch-depth: 1
+
+      - name: 解压工程包（网页上传场景）
+        run: |
+          set -e
+          # 仓库根目录若已有完整工程（命令行推送方式），跳过解压
+          if [ -d "GGTalkSolution/Pods" ] && [ -d "Libraries" ]; then
+            echo "检测到完整工程，跳过解压"
+            exit 0
+          fi
+          if ! ls bundle/project.zip.part* >/dev/null 2>&1; then
+            echo "错误：既无完整工程，也未找到 bundle/project.zip.part*"
+            exit 1
+          fi
+          echo "--- 分卷 ---"
+          ls -lh bundle/
+          echo "--- 合并 ---"
+          cat bundle/project.zip.part* > /tmp/project.zip
+          ls -lh /tmp/project.zip
+          echo "--- 解压 ---"
+          unzip -q /tmp/project.zip -d .
+          rm -f /tmp/project.zip
+          echo "--- 解压结果 ---"
+          ls -1
+          # 网页上传会忽略 .gitattributes，这里强制修正脚本换行符
+          for f in scripts/*.sh; do
+            [ -f "$f" ] || continue
+            if grep -q $'\r' "$f" 2>/dev/null; then
+              echo "修正 CRLF: $f"
+              perl -pi -e 's/\r\n/\n/g' "$f"
+            fi
+            chmod +x "$f"
+          done
+          echo "--- 脚本换行符检查 ---"
+          file scripts/*.sh
 
       - name: 选择 Xcode 版本
         run: |
