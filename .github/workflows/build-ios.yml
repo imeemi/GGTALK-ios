@@ -32,7 +32,9 @@ on:
 jobs:
   build:
     # macOS runner 是 iOS 编译的唯一可行环境
-    runs-on: macos-14
+    # 注意：实测该账号下 macos-14 / macos-13 无法分配 runner（作业瞬间 cancelled），
+    # macos-15 与 macos-latest 可用，故固定用 macos-15
+    runs-on: macos-15
     timeout-minutes: 60
 
     steps:
