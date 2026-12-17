@@ -223,17 +223,29 @@ if [ ! -d "${APP_PATH}" ]; then
   exit 1
 fi
 
-echo "==> 9/10 清理冲突的 Swift runtime + 签名（越狱/AppSync Unified 场景）"
-# 【闪退根因】工程内嵌了一份【老版本】Swift runtime（libswift*.dylib，来自
-# 老的预编译 xcframework / 历史残留），其中 libswiftCore.dylib 只有
-# swift_conformsToProtocol，缺少 Swift 5 ABI 符号 swift50override_conformsToProtocol。
-# 而 ESFrameworkBoots_M 等 framework（SDK 15.5 编译）依赖 @rpath/libswiftCore.dylib
-# 并引用该新符号，dyld 在启动阶段解析失败：
-#   Symbol not found: __ZN5swift34swift50override_conformsToProtocol...
-#   Referenced from: ESFrameworkBoots_M.framework   Expected in: ...
-#   terminated at launch (DYLD / Symbol missing) → 启动即闪退。
-# iOS 12.2+ 系统自带 ABI 稳定的 Swift runtime，符号齐全。目标设备 iOS 16.7，
-# 因此删除内嵌的老 Swift dylib，让 dyld 回退到 /usr/lib/swift/ 下的系统版本。
+echo "==> 9/10 修复 Swift 符号绑定 + 清理冲突 runtime + 签名（越狱/AppSync Unified 场景）"
+# 【闪退真正根因】ESFrameworkBoots_M / OMCSBoots 等 2022 年预编译 framework
+# （BUILD_LIBRARY_FOR_DISTRIBUTION 模式编译）把 Swift 5 ABI 符号
+#   swift50override_conformsToProtocol
+# 的 undefined 引用错误记录成从「第一个 Swift 依赖」解析：
+#   ESFrameworkBoots_M -> SnapKit (ordinal 1)
+#   OMCSBoots          -> IQKeyboardManagerSwift (ordinal 3)
+# 崩溃日志铁证：Expected in: SnapKit.framework；二进制 n_desc ordinal=1 完全吻合。
+# 旧 Xcode（Swift 5.0~5.2）编译的这些 Pod 会 re-export 该符号，故当年能跑；
+# Xcode 16 重编后不再导出 → dyld 启动期 Symbol missing → 闪退。
+#
+# 修复分两步（顺序不可颠倒，都必须在 codesign 之前）：
+#   a) 把这些 framework 里该符号的 library ordinal 改指各自的 libswiftCore.dylib；
+#   b) 删除内嵌的老 Swift runtime，让 @rpath/libswiftCore.dylib 回退到系统
+#      /usr/lib/swift/libswiftCore.dylib（iOS 12.2+ ABI 稳定版，含该符号）。
+# 注意：codesign 必须在最后，否则会签到 patch 前的字节。也不要再用 ldid -S 叠加。
+python3 scripts/patch_swift_ordinal.py "${APP_PATH}" || {
+  echo "错误：Swift 符号 ordinal patch 失败" >&2
+  exit 1
+}
+
+# 工程曾内嵌一份老版本 Swift runtime（libswift*.dylib），其 libswiftCore 缺少
+# swift50override_conformsToProtocol。保留删除，确保加载系统 ABI 稳定版本。
 SWIFT_DYLIB_CNT=$(find "${APP_PATH}/Frameworks" -maxdepth 1 -name 'libswift*.dylib' 2>/dev/null | wc -l | tr -d ' ')
 if [ "${SWIFT_DYLIB_CNT}" -gt 0 ]; then
   echo "    删除 ${SWIFT_DYLIB_CNT} 个内嵌 Swift runtime dylib（改用系统自带版本）"
