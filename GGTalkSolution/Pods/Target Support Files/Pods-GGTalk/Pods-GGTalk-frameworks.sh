@@ -41,7 +41,10 @@ install_framework()
 
   if [ -L "${source}" ]; then
     echo "Symlinked..."
-    source="$(readlink "${source}")"
+    # readlink 返回的是相对链接所在目录的路径；直接交给 rsync 会相对脚本
+    # 工作目录展开而指向 repo 外。拼上链接所在目录的绝对路径后 .. 才正确。
+    _lnkdir="$(cd "$(dirname "${source}")" && pwd -P)"
+    source="${_lnkdir}/$(readlink "${source}")"
   fi
 
   if [ -d "${source}/${BCSYMBOLMAP_DIR}" ]; then

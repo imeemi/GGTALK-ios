@@ -50,7 +50,7 @@ else
   echo "    未找到 ${PODS_PBX}，跳过"
 fi
 
-echo "==> 4/10 修复 Pods 脚本执行权限"
+echo "==> 4/10 修复 Pods 脚本执行权限与符号链接解析"
 # 仓库从 Windows 打包上传，git 不保留 POSIX 执行位（除非显式声明），导致
 # "[CP] Embed Pods Frameworks" 阶段报
 #   Pods-GGTalk-frameworks.sh: Permission denied
@@ -69,6 +69,35 @@ if [ -d "GGTalkSolution/Pods/Target Support Files" ]; then
       echo "    修正 CRLF: $(basename "$f")"
     fi
   done < <(find "GGTalkSolution/Pods/Target Support Files" -name "*.sh" -type f)
+
+  # 修复 CocoaPods 老版本的符号链接解析 bug：
+  # archive 阶段 ${BUILT_PRODUCTS_DIR}/X.framework 是指向
+  # ../../../IntermediateBuildFilesPath/UninstalledProducts/... 的【相对】符号链接。
+  # 老脚本 readlink 后把这个相对路径直接交给 rsync，却没 cd 到链接所在目录，
+  # 结果相对脚本工作目录 GGTalkSolution/GGTalk 展开后指向 repo 外，报
+  #   rsync: .../UninstalledProducts/iphoneos/CryptoSwift.framework: (l)stat: No such file or directory
+  #   child exited with status 23  → set -e 中断
+  # 拼上链接所在目录的绝对路径后，.. 会正确解析到 ArchiveIntermediates 下真实的 framework。
+  python3 - <<'PY'
+import glob, os
+
+NEEDLE = '    source="$(readlink "${source}")"'
+REPL = ('    _lnkdir="$(cd "$(dirname "${source}")" && pwd -P)"\n'
+        '    source="${_lnkdir}/$(readlink "${source}")"')
+MARK = '_lnkdir="$(cd "$(dirname "${source}")"'
+
+for f in glob.glob("GGTalkSolution/Pods/Target Support Files/*/*-frameworks.sh"):
+    try:
+        s = open(f, encoding="utf-8").read()
+    except Exception:
+        continue
+    if MARK in s:
+        print("    符号链接解析已是修复版: %s" % os.path.basename(f))
+        continue
+    if NEEDLE in s:
+        open(f, "w", encoding="utf-8", newline="\n").write(s.replace(NEEDLE, REPL))
+        print("    已修复符号链接解析: %s" % os.path.basename(f))
+PY
 else
   echo "    未找到 Pods Target Support Files，跳过"
 fi
