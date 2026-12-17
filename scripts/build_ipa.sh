@@ -223,7 +223,25 @@ if [ ! -d "${APP_PATH}" ]; then
   exit 1
 fi
 
-echo "==> 9/10 签名（越狱/AppSync Unified 场景）"
+echo "==> 9/10 清理冲突的 Swift runtime + 签名（越狱/AppSync Unified 场景）"
+# 【闪退根因】工程内嵌了一份【老版本】Swift runtime（libswift*.dylib，来自
+# 老的预编译 xcframework / 历史残留），其中 libswiftCore.dylib 只有
+# swift_conformsToProtocol，缺少 Swift 5 ABI 符号 swift50override_conformsToProtocol。
+# 而 ESFrameworkBoots_M 等 framework（SDK 15.5 编译）依赖 @rpath/libswiftCore.dylib
+# 并引用该新符号，dyld 在启动阶段解析失败：
+#   Symbol not found: __ZN5swift34swift50override_conformsToProtocol...
+#   Referenced from: ESFrameworkBoots_M.framework   Expected in: ...
+#   terminated at launch (DYLD / Symbol missing) → 启动即闪退。
+# iOS 12.2+ 系统自带 ABI 稳定的 Swift runtime，符号齐全。目标设备 iOS 16.7，
+# 因此删除内嵌的老 Swift dylib，让 dyld 回退到 /usr/lib/swift/ 下的系统版本。
+SWIFT_DYLIB_CNT=$(find "${APP_PATH}/Frameworks" -maxdepth 1 -name 'libswift*.dylib' 2>/dev/null | wc -l | tr -d ' ')
+if [ "${SWIFT_DYLIB_CNT}" -gt 0 ]; then
+  echo "    删除 ${SWIFT_DYLIB_CNT} 个内嵌 Swift runtime dylib（改用系统自带版本）"
+  find "${APP_PATH}/Frameworks" -maxdepth 1 -name 'libswift*.dylib' -delete
+else
+  echo "    未发现内嵌 Swift dylib，跳过"
+fi
+
 # iOS 16+ 对动态库加载做 library validation，纯 ldid 空签名且缺少
 # _CodeSignature/CodeResources 时，dyld 可能在启动阶段拒绝加载内嵌框架而闪退。
 # 改用 codesign ad-hoc 生成完整签名结构（由内到外：dylib → framework → 主程序），
