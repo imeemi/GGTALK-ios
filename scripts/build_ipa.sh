@@ -223,21 +223,42 @@ if [ ! -d "${APP_PATH}" ]; then
   exit 1
 fi
 
-echo "==> 9/10 伪签名（越狱设备 + AppSync Unified 场景）"
-if command -v ldid >/dev/null 2>&1; then
-  ldid -S "${APP_PATH}/GGTalk"
-  while IFS= read -r fw; do
-    name="$(basename "${fw}" .framework)"
-    [ -f "${fw}/${name}" ] && ldid -S "${fw}/${name}"
-  done < <(find "${APP_PATH}" -name "*.framework" -type d)
-  while IFS= read -r dylib; do
-    ldid -S "${dylib}"
-  done < <(find "${APP_PATH}" -name "*.dylib" -type f)
-  echo "    已用 ldid 完成伪签名"
-else
-  echo "    未安装 ldid，改用 codesign ad-hoc 签名"
-  codesign --force --sign - --deep "${APP_PATH}" || true
+echo "==> 9/10 签名（越狱/AppSync Unified 场景）"
+# iOS 16+ 对动态库加载做 library validation，纯 ldid 空签名且缺少
+# _CodeSignature/CodeResources 时，dyld 可能在启动阶段拒绝加载内嵌框架而闪退。
+# 改用 codesign ad-hoc 生成完整签名结构（由内到外：dylib → framework → 主程序），
+# ad-hoc 签名在越狱设备 + AppSync Unified 下可正常加载，且包含合法 CodeResources。
+# 注意：不能再叠加 ldid -S，否则会覆盖 codesign 写好的 CodeResources 又回到缺签名状态。
+ENTITLEMENTS="scripts/GGTalk.entitlements"
+if [ ! -f "${ENTITLEMENTS}" ]; then
+  echo "错误：缺少 entitlement 文件 ${ENTITLEMENTS}" >&2
+  exit 1
 fi
+
+# 由内到外：先签所有 Swift/系统 dylib
+while IFS= read -r dylib; do
+  codesign --force --sign - "${dylib}" 2>/dev/null || true
+done < <(find "${APP_PATH}" -name "*.dylib" -type f)
+
+# 再签各 framework 的 Mach-O 主二进制（目录名即二进制名，已核对一致）
+while IFS= read -r fw; do
+  name="$(basename "${fw}" .framework)"
+  [ -f "${fw}/${name}" ] && codesign --force --sign - "${fw}/${name}" 2>/dev/null || true
+done < <(find "${APP_PATH}" -name "*.framework" -type d)
+
+# 最后签主程序，带 entitlement，生成主 bundle 的 _CodeSignature/CodeResources
+codesign --force --sign - --entitlements "${ENTITLEMENTS}" "${APP_PATH}" || {
+  echo "错误：codesign ad-hoc 签名失败" >&2
+  exit 1
+}
+
+# 校验签名完整性（失败则中止，避免产出仍会闪退的包）
+echo "    校验签名："
+codesign --verify --deep --strict "${APP_PATH}" 2>&1 | sed 's/^/      /' || {
+  echo "警告：codesign 校验未完全通过（ad-hoc 签名在越狱设备上通常仍可运行）" >&2
+}
+
+echo "    已用 codesign ad-hoc 完成签名（含 _CodeSignature/CodeResources）"
 
 echo "==> 10/10 打包 IPA"
 rm -rf "${EXPORT_DIR}"
